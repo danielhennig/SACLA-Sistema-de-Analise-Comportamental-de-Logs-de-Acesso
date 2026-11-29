@@ -1372,3 +1372,50 @@ a parte de todos os alarmes falsos do detector com deriva que cai nessas janelas
 5. **Mesmo autor:** o mesmo autor desenhou as mudanças, as regras e o modelo. A tabela "afeta"
    da D55, escrita antes, mostra que o catálogo também tinha mudanças desfavoráveis ao IF. Elas
    de fato o afetaram, mas pouco.
+
+## 14. Casos de alerta para a apresentação (Fase 10)
+
+**D57 — Casos ilustrativos para a banca: análise descritiva de saídas já gravadas.** Para a
+defesa, números agregados mostram pouco do que o SACLA faz. `python tasks.py cases` gera, em
+`results/apresentacao/<exp_id>/`, exemplos concretos de alerta da semana de teste da simulação
+de referência (`casos.md`, `casos.csv`) e o placar por tipo e intensidade (`placar.csv`).
+
+*Natureza:* descritiva. Nada é treinado, ajustado nem decidido com o teste. As entradas já
+existiam e estão versionadas:
+- o relatório da semente 0, com limiar 0,5332 escolhido na validação: `episodios.csv` e
+  `anexo_episodios_vs_manifesto.csv`;
+- os escores de teste das 10 sementes do modelo e a regra combinada (`test_scores.parquet`);
+- os limiares por semente (`test_seeds.csv`);
+- o manifesto versionado, que continua sendo a única fonte de rótulos.
+
+Os resultados do TCC e o artigo não mudam.
+
+*Regra de seleção, fixada antes de olhar os casos:*
+1. **Um caso detectado por tipo**, inclusive o inédito: o episódio de maior escore que contém
+   um cenário do tipo. Empate: o menor número de episódio. Do episódio, o cenário daquele tipo
+   de menor identificador.
+2. **Um alarme falso:** o episódio sem cenário de maior escore.
+3. **Um caso não detectado:** entre os cenários com janelas no teste que não aparecem em nenhum
+   episódio, o de maior intensidade (alta, média, baixa; `config/model.yaml`, `cases`).
+   Empate: o que começa primeiro.
+
+O caso de cada tipo é o mais evidente, não o típico. Por isso o `casos.md` traz, junto, o
+placar do tipo inteiro: detectados na semente 0, média das 10 sementes, regras e combinação.
+
+*Conferências:*
+- os escores gravados reproduzem o relatório, com as mesmas 295 janelas sinalizadas e os
+  mesmos cenários detectados; o comando falha se não reproduzirem;
+- o placar por tipo e intensidade é idêntico a `test_scenarios_by_type.csv` (diferença máxima
+  0 nos três detectores);
+- o alarme falso escolhido é o lote noturno do `svc_batch` (episódio 177, 1º no ranking), o
+  mesmo citado na D43.
+
+*Resultado:* 7 casos detectados, todos de intensidade alta, exceto o inédito, de intensidade
+média.
+- Os sete são detectados em 10 de 10 sementes do modelo.
+- O caso inédito não é detectado pelas regras.
+- O caso não detectado é uma falha de autenticação de intensidade alta: 40 tentativas em
+  2 janelas.
+  - O escore máximo foi 0,5183, abaixo do limiar.
+  - O Isolation Forest o detecta em 3 de 10 sementes, e as regras o pegam.
+  - É um exemplo da complementaridade relatada na D53.

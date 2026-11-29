@@ -32,6 +32,7 @@ Ações do painel que mudam o estado de uma fonte (limpar, reprocessar) usam `St
 (conjunto rotulado em `data/features/`) · `evaluate` (resultados em `results/experimentos/`)
 · `robustness --exp-id ID` · `confirm --exp-id ID` (validação confirmatória pré-registrada, D52)
 · `ablation --exp-id ID` (ablação na validação) · `drift --exp-id ID` (tráfego não estacionário, D55) · `report` (relatório do teste e figuras)
+· `cases --exp-id ID` (casos de alerta para a apresentação, D57; `results/apresentacao/`)
 · `monografia` (texto do TCC em .docx ABNT e PDF de conferência; `docs/monografia/`)
 · `artigo` (artigo no modelo LaTeX da UNIJUÍ; PDF e .zip do Overleaf em `data/artigo/`) · `fit`/`score` (SACLA
 no uso real, sem rótulos) · `dashboard`/`dashboard-stop` (monitor + painel em

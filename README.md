@@ -185,6 +185,7 @@ O visual (cores, tipografia e modo escuro) fica em `.streamlit/config.toml` (D51
 | `results/ablacao/<exp_id>/` | ablação de atributos na validação, por grupo e por tipo de cenário | sim |
 | `results/deriva/<exp_id>/` | tráfego não estacionário: perdas, hipóteses, alarmes falsos por mudança e figuras | sim |
 | `results/historico/` | primeira avaliação (v1), guardada para comparação | sim |
+| `results/apresentacao/<exp_id>/` | casos de alerta para a banca e placar por tipo (`python tasks.py cases`, D57) | sim |
 
 As figuras (PNG 300 dpi e PDF) e as legendas sugeridas (`figuras/legendas.md`) estão prontas
 para a monografia.

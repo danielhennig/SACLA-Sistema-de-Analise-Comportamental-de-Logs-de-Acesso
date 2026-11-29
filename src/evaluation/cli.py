@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from evaluation.ablation import run_ablation
+from evaluation.cases import run_cases
 from evaluation.confirmatory import run_confirmatory
 from evaluation.dataset import build_dataset, dataset_name
 from evaluation.drift import WITH, load_drift_eval, planned_runs, run_drift
@@ -55,6 +56,8 @@ def main(argv: list[str] | None = None) -> int:
     p_rob.add_argument("--run-ids", nargs="+", required=True, help="execuções adicionais")
     p_rep = sub.add_parser("report", help="relatório de anomalias do teste e figuras")
     p_rep.add_argument("--exp-id", help="pasta em results/experimentos (padrão: a única)")
+    p_cases = sub.add_parser("cases", help="casos de alerta para a apresentação (D57)")
+    p_cases.add_argument("--exp-id", help="pasta em results/experimentos (padrão: a única)")
     args = parser.parse_args(argv)
     setup_logging()
 
@@ -131,6 +134,22 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(summary, indent=2, ensure_ascii=False))
             print(f"{len(figures)} arquivos de figura em {exp_dir / 'figuras'}")
             return 0
+        if args.command == "cases":
+            settings = load_settings()
+            model = load_model_config(settings=settings)
+            exp_dir = _experiment_dir(PROJECT_ROOT / model.results_dir, args.exp_id)
+            cases = model.raw["cases"]
+            out = run_cases(
+                exp_dir,
+                PROJECT_ROOT / sim["results_dir"],
+                PROJECT_ROOT / cases["results_dir"] / exp_dir.name,
+                list(model.evaluation_seeds),
+                list(cases["intensity_order"]),
+                settings.features.timezone,
+                _panel_source(exp_dir),
+            )
+            print(out.read_text(encoding="utf-8"))
+            return 0
         if args.command == "robustness":
             out = run_robustness(
                 PROJECT_ROOT / load_model_config().results_dir / args.exp_id,
@@ -178,6 +197,15 @@ def _experiment_dir(results: Path, exp_id: str | None) -> Path:
         names = [p.name for p in found]
         raise ConfigError(f"informe --exp-id; experimentos em {results}: {names}")
     return found[0]
+
+
+def _panel_source(exp_dir: Path) -> str | None:
+    """Nome, no painel, da fonte que reproduz o log desta simulação (config/monitor.yaml)."""
+    run_id = json.loads((exp_dir / "metrics.json").read_text(encoding="utf-8"))["run_id"]
+    for source in load_yaml(CONFIG_DIR / "monitor.yaml").get("sources", []):
+        if f"/{run_id}/" in f"/{source.get('logs', '')}/":
+            return str(source.get("name", source["id"]))
+    return None
 
 
 def _run_id(sim: dict[str, Any], seed: Any) -> str:

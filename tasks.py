@@ -200,6 +200,11 @@ def report(extra: list[str]) -> None:
     run([*ANALYSIS, "python", "-m", "evaluation.cli", "report", *extra])
 
 
+def cases(extra: list[str]) -> None:
+    """Casos de alerta para a apresentação, em results/apresentacao/ (D57; --exp-id <pasta>)."""
+    run([*ANALYSIS, "python", "-m", "evaluation.cli", "cases", *extra])
+
+
 def fit(extra: list[str]) -> None:
     """SACLA (uso real): ajusta o detector com o log de um período normal (--logs --model)."""
     run([*ANALYSIS, "python", "-m", "sacla.cli", "fit", *extra])
@@ -300,6 +305,7 @@ TASKS: dict[str, Callable[[list[str]], None]] = {
     "ablation": ablation,
     "drift": drift,
     "report": report,
+    "cases": cases,
     "monografia": monografia,
     "artigo": artigo,
     "fit": fit,

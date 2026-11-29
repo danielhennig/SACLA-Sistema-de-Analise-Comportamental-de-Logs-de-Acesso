@@ -92,6 +92,13 @@ drift:
     - {id: H4, test: did_t, metric: f1, a: isolation_forest, b: regras}
     - {id: H5, test: mcnemar, metric: scenarios, subset: all, a: if_mais_regras, b: regras}
 
+# Casos de alerta para a apresentação (D57; descritivo). Só saídas já gravadas do teste da
+# simulação de referência: o relatório (semente 0), os escores por semente e o manifesto.
+cases:
+  results_dir: results/apresentacao
+  # Cenário não detectado mostrado: o de maior intensidade (nesta ordem); empate, o primeiro.
+  intensity_order: [alta, media, baixa]
+
 results_dir: results/experimentos
 models_dir: data/models              # modelos treinados (não versionados)
 
