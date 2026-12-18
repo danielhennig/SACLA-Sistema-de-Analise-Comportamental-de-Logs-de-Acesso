@@ -43,18 +43,19 @@ O trabalho seguiu sete etapas, cada uma concluída com uma revisão antes da seg
 \end{enumerate}
 
 As métricas são as usuais para detectores binários com classes desbalanceadas: precisão,
-recall e F1 por janela de tempo, área sob as curvas ROC e precisão--recall, e a fração de
+\textit{recall} e F1 por janela de tempo, área sob as curvas ROC e precisão--\textit{recall}, e a fração de
 cenários anômalos detectados, em que um cenário conta como detectado se ao menos uma de suas
 janelas gera alerta. Para as comparações entre detectores, usam-se intervalos de confiança de
 95\% por \textit{bootstrap}, testes de McNemar e de permutação pareada e a correção de Holm para
 comparações múltiplas, descritos no Referencial Teórico.
 
-O pré-registro consistiu em fixar, num \textit{commit} datado do repositório do projeto e antes
-de gerar qualquer dado novo, a configuração congelada do modelo, as sementes das simulações, as
-hipóteses, os testes e o nível de significância, com o compromisso de relatar os resultados
-como saíssem \cite{nosek2018}. Todo o processamento roda em contêineres com versões fixadas, as
-sementes aleatórias são fixas e o código tem 206 testes automatizados; a cada etapa, os números
-das etapas anteriores foram reproduzidos exatamente, com diferença máxima da ordem de
-$10^{-16}$. Um assistente de IA generativa foi usado como apoio na implementação, na execução
-dos comandos e na redação, conforme a declaração ao final do trabalho; os resultados vêm da
-execução do código e podem ser reproduzidos pelos comandos do Apêndice B.
+O pré-registro consistiu em fixar, num \textit{commit} datado do repositório do projeto e antes de
+gerar qualquer dado novo, a configuração congelada do modelo, as sementes das simulações, as
+hipóteses, os testes e o nível de significância, com o compromisso de relatar os resultados como
+saíssem \cite{nosek2018}. Todo o processamento roda em contêineres com versões fixadas, no ambiente
+descrito no Desenvolvimento (arquitetura do ambiente de testes), as sementes aleatórias são fixas e
+o código tem 206 testes automatizados; a cada etapa, os números das etapas anteriores foram
+reproduzidos exatamente, com diferença máxima da ordem de $10^{-16}$. Um assistente de IA
+generativa (Claude Code, com o modelo Claude Opus 5.5, da Anthropic) foi usado como apoio na
+implementação, na execução dos comandos e na redação, conforme a declaração ao final do trabalho;
+os resultados vêm da execução do código e podem ser reproduzidos pelos comandos do Apêndice B.

@@ -4,7 +4,9 @@ Projeto LaTeX do trabalho em formato de artigo, a partir do modelo do curso
 ([dornelles/tcc-artigo-template-latex](https://github.com/dornelles/tcc-artigo-template-latex),
 *commit* `b4f7dce`, de 17/08/2026). Os arquivos `unijui.sty`, `abntex2cite.sty` e
 `figuras/00-capa/logo_unijui.png` são do modelo, sem alterações de conteúdo (o repositório guarda
-os `.sty` com fim de linha LF, e o original usa CRLF). O conteúdo é o mesmo da monografia (`docs/monografia/`), condensado.
+os `.sty` com fim de linha LF, e o original usa CRLF), com uma exceção: duas linhas do
+`abntex2cite.sty` voltaram ao original do abnTeX2 para as citações entre parênteses seguirem a
+NBR 10520:2023 (ver Convenções e a D58 de `docs/decisoes.md`). O conteúdo é o mesmo da monografia (`docs/monografia/`), condensado.
 
 ## Compilar
 
@@ -25,9 +27,9 @@ os `.sty` com fim de linha LF, e o original usa CRLF). O conteúdo é o mesmo da
 |---|---|
 | `main.tex` | dados do trabalho, resumo, abstract, siglas e a ordem dos capítulos |
 | `capitulos/01-introducao.tex` a `05-consideracoes-finais.tex` | texto, na estrutura do modelo |
-| `apendices/apendice-a.tex`, `apendice-b.tex` | configuração de log e reprodução do experimento |
+| `apendices/apendice-a.tex` a `apendice-c.tex` | configuração de log, reprodução do experimento e resultados por semente |
 | `declaracoes/declaracao-uso-ia.tex` | declaração sobre o uso de IA generativa |
-| `referencias.bib` | 27 referências, conferidas na fonte |
+| `referencias.bib` | 27 referências, conferidas na fonte, e a opção de citação `sacla-cite-style` |
 | `figuras/04-desenvolvimento/` | figuras do Desenvolvimento, copiadas de `results/` e de `docs/monografia/figuras/` |
 
 Os números do texto vêm de `results/` (os mesmos da monografia).
@@ -41,8 +43,9 @@ Os campos entre colchetes são do autor e não estão no repositório:
   - os e-mails institucionais;
   - `\professordabanca` e `\datadabanca`.
 - `main.tex`, texto de apresentação: conferir com o(a) orientador(a).
-- `declaracoes/declaracao-uso-ia.tex`: conferir se a descrição corresponde ao uso feito e
-  acrescentar a versão do modelo, se o curso exigir.
+- `declaracoes/declaracao-uso-ia.tex`: conferir se a descrição corresponde ao uso feito e, se
+  a coordenação tiver um modelo próprio de termo, usá-lo (recomendação da banca).
+- Correções da banca ainda abertas: `docs/REVISAO-BANCA.md`.
 
 ## Convenções
 
@@ -59,3 +62,17 @@ Os campos entre colchetes são do autor e não estão no repositório:
 - `\iforest` escreve *Isolation Forest* em itálico.
 - Autores institucionais no `.bib` usam `{\relax Nome}`, que deixa a referência em maiúsculas e
   a citação em caixa mista (NBR 6023 e NBR 10520).
+- Citações conforme a NBR 10520:2023: `\cite` dá "(Bertino; Sandhu, 2005)" e `\citeonline`,
+  "Bertino e Sandhu (2005)". Para isso:
+  - o `main.tex` passa a opção `sacla-cite-style` ao `abntex2cite`;
+  - essa opção é uma entrada `@ABNT-options` do `referencias.bib`, que liga o estilo
+    `(Author, YEAR)` do `abntex2-alf.bst`;
+  - a entrada pronta do abnTeX2 (`abnt-cite-style=AuthorYEAR`) não serve: o BibTeX a recusa
+    como repetição de `abnt-cite-style=AUTHORYEAR`, porque compara chaves sem distinguir
+    maiúsculas;
+  - no `abntex2cite.sty`, o `\cite` voltou a usar o rótulo IMPL ("Autor; Autor"), que o modelo
+    tinha trocado pelo EXPL ("Autor e Autor").
+- Referências conforme a NBR 6023:2018: sem o pacote backref ("Citado na página...") e com o
+  endereço eletrônico sem `< >`. Os eventos usam `organization`, `conference-number`,
+  `conference-year` e `conference-location`, e o `booktitle` é "Proceedings [\ldots]". Quando
+  não há lugar de publicação, o campo `address` leva `[S. l.]`.

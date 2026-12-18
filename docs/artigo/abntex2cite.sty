@@ -626,7 +626,7 @@
          %
          % here, a tricky \let\@citename\"b@\@citekey++IMPL"
          \expandafter\let\expandafter\@citename%
-             \csname b@\@citekey++EXPL\endcsname% IMPL - changed to -> EXPL
+             \csname b@\@citekey++IMPL\endcsname% SACLA: IMPL restaurado (no modelo, EXPL); com abnt-cite-style=AuthorYEAR o rótulo sai "Bertino; Sandhu" (NBR 10520:2023)
          \expandafter\let\expandafter\@citeyear%
              \csname b@\@citekey++YEAR\endcsname%
          \ifx\@citeprevious\@empty%
@@ -640,7 +640,7 @@
          % writing on aux file
          \if@filesw\immediate\write\@auxout{\string\citation{\@citekey}}\fi%
          % if undefined bibitem
-         \@ifundefined{b@\@citekey++EXPL}% IMPL - changed to -> EXPL
+         \@ifundefined{b@\@citekey++IMPL}% SACLA: IMPL restaurado (ver acima)
            {% if undefined
                {\bfseries??}% echoing ?
             \G@refundefinedtrue%

@@ -221,6 +221,76 @@ cliente fica sem evento, a ordem cronológica é preservada e o manifesto é coe
 simulação de referência, as 207.769 linhas de cliente foram remapeadas, e as contagens de linhas
 dos planos coincidiram com as recebidas pelo cliente em 94.174 comparações.
 
+\subsubsection{Arquitetura do ambiente de testes}
+\label{sec:ambiente-testes}
+
+Todos os testes rodaram em um único computador, descrito no \autoref{qdr:ambiente}. O ambiente é
+definido por um arquivo do Docker Compose no repositório do projeto, com cada imagem fixada por
+versão e por resumo criptográfico (\textit{digest}), e pode ser recriado pelos comandos do
+Apêndice B. No Windows, o Docker Desktop executa os contêineres em uma máquina virtual Linux do
+WSL 2, com a configuração padrão: os 16 processadores lógicos do computador e cerca de metade da
+memória.
+
+\begin{quadro}[htb]
+    \centering
+    \ABNTEXfontereduzida
+    \begin{minipage}{\textwidth}
+        \caption{\label{qdr:ambiente}Ambiente em que os testes foram executados}
+        \begin{tabular}{|L{3.6cm}|L{11.5cm}|}
+            \hline
+            \textbf{Componente} & \textbf{Versão ou configuração} \\
+            \hline
+            Computador & AMD Ryzen 7 7800X3D (8 núcleos, 16 processadores lógicos), 32 GB de
+            memória RAM e SSD NVMe de 1 TB \\
+            \hline
+            Sistema operacional & Windows 11 Pro \\
+            \hline
+            Virtualização & Docker Desktop com WSL 2: máquina virtual Linux (núcleo
+            6.18.54.1) com 16 processadores lógicos e cerca de 15 GiB de memória \\
+            \hline
+            Banco de dados & PostgreSQL 18.6 com a base Pagila (imagem
+            \texttt{pgvector/pgvector:0.8.7-pg18-bookworm}) \\
+            \hline
+            Linguagem & Python 3.13.17 (imagem \texttt{python:3.13.17-slim-bookworm}) \\
+            \hline
+            Bibliotecas & scikit-learn 1.9.1, NumPy 2.5.4, pandas 3.0.6, PyArrow 26.0.0,
+            psycopg 3.3.6 e PyYAML 6.0.3 \\
+            \hline
+            Redes Docker & \texttt{rede\_lan} (172.30.10.0/24), \texttt{rede\_app}
+            (172.30.20.0/24) e \texttt{rede\_externa} (172.30.30.0/24); servidor no endereço
+            final .10 e executor no .50 de cada rede \\
+            \hline
+        \end{tabular}
+        \legend{Fonte: Própria do autor (2026).}
+        \legend{Nota: o núcleo Linux e as versões do Python e das bibliotecas são os registrados
+        pelo próprio experimento, junto com os resultados.}
+    \end{minipage}
+\end{quadro}
+
+A \autoref{fig:arquitetura-testes} mostra os três contêineres que participam do experimento. O
+contêiner \texttt{db} executa o PostgreSQL com a base Pagila e a configuração de log do
+Apêndice A; ele grava o \textit{jsonlog} no volume \texttt{pglogs} e os dados no volume
+\texttt{pgdata}. O contêiner \texttt{sacla} executa o simulador: conecta-se ao banco como cada
+usuário simulado, pela rede Docker que o perfil do usuário indica (local, de aplicação ou
+externa), e por isso o IP de origem registrado no log varia como em uma rede real. Esse
+contêiner também lê o \textit{jsonlog}, só para leitura, remapeia os horários e grava cada
+execução na pasta do projeto: o log remapeado, única entrada do SACLA, e o manifesto com os
+rótulos. O contêiner \texttt{analise} usa a mesma imagem Python, mas não tem acesso ao banco: lê o
+log remapeado e o manifesto, executa o SACLA e a avaliação e grava os resultados, que são
+versionados no repositório junto com o \textit{commit} que os gerou. Os contêineres do monitor,
+do painel e da geração dos documentos não participam da avaliação.
+
+\begin{figure}[htb]
+    \centering
+    \begin{minipage}{\textwidth}
+        \caption{\label{fig:arquitetura-testes}Arquitetura do ambiente de testes: computador,
+        máquina virtual, contêineres, redes e volumes}
+        \includegraphics[width=\textwidth]{figuras/04-desenvolvimento/arquitetura_testes.png}
+        \par
+        \legend{Fonte: Própria do autor (2026).}
+    \end{minipage}
+\end{figure}
+
 \subsubsection{Arquitetura do SACLA}
 
 O SACLA tem quatro módulos: leitura, eventos, atributos e modelo. O módulo de leitura percorre os
@@ -337,6 +407,8 @@ def out_of_day_relative(history, settings):
                 frame[days == day], baselines, settings))
     return pd.concat(parts).loc[history.index]
 \end{lstlisting}
+\vspace{-0.5\baselineskip}
+\legend{Fonte: Própria do autor (2026).}
 
 A terceira decisão é a separação entre o sistema e o laboratório. O pacote do SACLA não importa o
 simulador nem a avaliação, e um teste de arquitetura falha se isso acontecer; os rótulos vêm só
@@ -386,7 +458,7 @@ teste da simulação de referência, na versão corrigida (v2).
         \caption{\label{tab:teste}Desempenho no teste da simulação de referência}
         \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrr}
             \toprule
-            \textbf{Detector} & \textbf{Precisão} & \textbf{Recall} & \textbf{F1} &
+            \textbf{Detector} & \textbf{Precisão} & \textbf{\textit{Recall}} & \textbf{F1} &
             \textbf{FP} & \textbf{Cenários} & \textbf{ROC-AUC} & \textbf{PR-AUC} \\
             \midrule
             IF ajustado     & 76,5 $\pm$ 3,7 & 61,7 $\pm$ 4,3 & 68,1 $\pm$ 2,0 & 65 & 75,5 $\pm$ 4,7 & 0,953 & 0,700 \\
@@ -396,9 +468,10 @@ teste da simulação de referência, na versão corrigida (v2).
             \bottomrule
         \end{tabular*}
         \legend{Fonte: Própria do autor (2026).}
-        \legend{Nota: média $\pm$ desvio-padrão nas dez sementes do modelo; as regras são
-        determinísticas. FP: falsos positivos, em janelas. A prevalência de janelas anômalas,
-        7,2\%, é a PR-AUC de um detector aleatório.}
+        \legend{Nota: média $\pm$ desvio-padrão amostral nas dez sementes do modelo
+        (\autoref{eq:desvio}; valores por semente no Apêndice C); as regras são determinísticas.
+        FP: média de falsos positivos, em janelas. A prevalência de janelas anômalas, 7,2\%, é a
+        PR-AUC de um detector aleatório.}
     \end{minipage}
 \end{table}
 
@@ -416,9 +489,36 @@ teste da simulação de referência, na versão corrigida (v2).
 O \iforest{} ajustado obteve F1 de 68,1\%, com PR-AUC de 0,700, quase dez vezes a prevalência.
 As regras tiveram F1 maior, 80,2\%, sustentado por uma precisão de 96,7\%: apenas oito falsos
 positivos em toda a semana. A combinação teve F1 equivalente ao das regras, com outro perfil:
-recall bem maior (79,3\% contra 68,5\%) e a maior cobertura, 86,2\% dos cenários. O IF sem
+\textit{recall} bem maior (79,3\% contra 68,5\%) e a maior cobertura, 86,2\% dos cenários. O IF sem
 rótulos ficou bem abaixo (F1 de 39,3\%), mas não por ordenar mal as janelas, já que o ROC-AUC é
-alto (0,918): sem rótulos, o limiar sinaliza poucas janelas e perde recall.
+alto (0,918): sem rótulos, o limiar sinaliza poucas janelas e perde \textit{recall}.
+
+O desvio-padrão da \autoref{tab:teste} mede quanto o resultado do \iforest{} muda com a semente
+do modelo, mantidos os dados. A simulação é a mesma nas dez execuções; muda só a semente
+aleatória do algoritmo (o parâmetro \texttt{random\_state} do scikit-learn), que define as
+subamostras de 1.024 janelas de cada árvore, os atributos sorteados para ela e os valores de
+corte. Para cada semente $k = 0, 1, \dots, 9$, o modelo foi treinado nas semanas 1 e 2, o limiar
+foi escolhido na validação como o de maior F1 para aquela semente, e as métricas foram
+calculadas na semana de teste. Com os dez valores $x_0, \dots, x_9$ de uma métrica, a tabela
+mostra a média $\bar{x}$ e o desvio-padrão amostral $s$:
+\begin{equation}
+    \bar{x} = \frac{1}{n}\sum_{k=0}^{n-1} x_k,
+    \qquad
+    s = \sqrt{\frac{1}{n-1}\sum_{k=0}^{n-1} \left(x_k - \bar{x}\right)^2},
+    \qquad n = 10.
+    \label{eq:desvio}
+\end{equation}
+
+\noindent No F1, os dez valores vão de 63,6\% (semente 7) a 70,5\% (semente 2), com média de
+68,1\% e $s = 2{,}0$ pontos percentuais; os valores de cada semente estão no Apêndice C
+(\autoref{tab:sementes}). O divisor $n-1$ (correção de Bessel) evita subestimar a variância com
+uma amostra pequena; com divisor $n$, o desvio do F1 seria de 1,9 ponto. O IF sem rótulos segue o
+mesmo cálculo, também com dez sementes. Na combinação, cada semente une os alertas do seu
+\iforest{} aos das regras; como as regras são determinísticas, todo o desvio vem do modelo. As
+colunas FP, ROC-AUC e PR-AUC mostram só a média; no IF ajustado, os desvios são de 16,0 janelas
+(de 32 a 87 falsos positivos), 0,003 e 0,017. Esse desvio não mede a variação entre conjuntos de
+dados, que aparece na reavaliação em três simulações e na validação confirmatória, com cinco
+simulações novas.
 
 \subsubsection{Desempenho por tipo de anomalia}
 
@@ -471,7 +571,8 @@ troca cobertura por carga de trabalho: com 1 minuto, a validação tem 82,0\% do
 detectados e 422 alertas; com 5 minutos, 70,2\% e 191; com 15 minutos, 67,8\% e 106. A janela de
 5 minutos foi mantida como equilíbrio. Reavaliada em duas simulações novas, com outras sementes,
 a configuração congelada teve, nas três simulações, F1 de 67,2 $\pm$ 1,6 para o \iforest{} e de
-78,8 $\pm$ 4,2 para as regras: o modelo depende menos da simulação. O SACLA processa as quatro
+78,8 $\pm$ 4,2 para as regras (média e desvio-padrão amostral dos três resultados, cada um já
+resumido pela média das dez sementes): o modelo depende menos da simulação. O SACLA processa as quatro
 semanas de log, com 207.769 linhas de cliente, em cerca de 10 segundos (5,7~s de leitura, 3,5~s
 de agregação, 0,17~s de treino e 0,6~s de relatório); o custo relevante é o do registro de log
 no servidor.
@@ -503,7 +604,7 @@ reproduziram os números publicados, com diferença máxima de $5{,}6 \times 10^
         \caption{\label{tab:confirmatorio}Desempenho no agregado das simulações confirmatórias}
         \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr}
             \toprule
-            \textbf{Detector} & \textbf{Precisão} & \textbf{Recall} & \textbf{F1} &
+            \textbf{Detector} & \textbf{Precisão} & \textbf{\textit{Recall}} & \textbf{F1} &
             \textbf{Cenários} & \textbf{Tipo inédito} \\
             \midrule
             IF ajustado      & 74,6 [71,4; 78,0] & 59,6 [56,2; 62,8] & 66,3 [63,4; 68,9] & 69,0 [65,9; 71,9] & 50,7 [39,3; 62,0] \\
@@ -574,7 +675,7 @@ detectores.
 \textbf{H1 foi confirmada.} Em 87 dos 780 cenários, só a combinação detectou; em nenhum, só as
 regras. A combinação nunca perde um cenário das regras, por construção; o teste mostra que o
 ganho não é acaso, e o intervalo dá o seu tamanho, cerca de 11 pontos. \textbf{H2 não mostrou
-diferença}, como esperado: a precisão cai 15,9 pontos e o recall sobe 11,4, e o F1 por janela
+diferença}, como esperado: a precisão cai 15,9 pontos e o \textit{recall} sobe 11,4, e o F1 por janela
 fica igual. Para quem faz a triagem, a escolha é entre cerca de um alerta falso a cada cinco, com
 84,4\% dos cenários cobertos, e um a cada dezenove, com 73,5\%. \textbf{H3 não foi confirmada.}
 No tipo inédito, os acertos se dividem: 20 cenários só o modelo detectou e 15 só as regras,

@@ -1,0 +1,46 @@
+% ==============================================================================
+% APÊNDICE C
+% ==============================================================================
+
+\section{Resultados do \textit{Isolation Forest} por semente}
+\label{apd:apendice-c}
+
+Valores do \iforest{} ajustado na semana de teste da simulação de referência, para cada uma das
+dez sementes do modelo. A média e o desvio-padrão da \autoref{tab:teste} são calculados sobre
+estas dez linhas, como descrito na seção de resultados. O limiar de cada semente foi escolhido na
+validação, como o de maior F1; os valores saem do arquivo \nolinkurl{tables/test_seeds.csv} do
+experimento, no repositório do projeto.
+
+\begin{table}[htb]
+    \centering
+    \ABNTEXfontereduzida
+    \setlength{\tabcolsep}{4pt}
+    \begin{minipage}{\textwidth}
+        \caption{\label{tab:sementes}Desempenho do \iforest{} ajustado no teste, por semente do
+        modelo}
+        \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrr}
+            \toprule
+            \textbf{Semente} & \textbf{Limiar} & \textbf{Precisão} & \textbf{\textit{Recall}} &
+            \textbf{F1} & \textbf{FP} & \textbf{Cenários} & \textbf{ROC-AUC} & \textbf{PR-AUC} \\
+            \midrule
+            0 & 0,5332 & 72,2 & 63,2 & 67,4 & 82 & 75,0 & 0,950 & 0,681 \\
+            1 & 0,5405 & 77,9 & 60,8 & 68,3 & 58 & 74,4 & 0,955 & 0,712 \\
+            2 & 0,5363 & 78,3 & 64,1 & 70,5 & 60 & 78,8 & 0,956 & 0,725 \\
+            3 & 0,5278 & 71,8 & 65,9 & 68,7 & 87 & 78,2 & 0,949 & 0,679 \\
+            4 & 0,5406 & 74,4 & 62,0 & 67,6 & 72 & 77,6 & 0,952 & 0,683 \\
+            5 & 0,5390 & 77,1 & 60,8 & 68,0 & 61 & 74,4 & 0,953 & 0,699 \\
+            6 & 0,5352 & 73,8 & 66,2 & 69,8 & 79 & 82,7 & 0,952 & 0,703 \\
+            7 & 0,5639 & 84,3 & 51,0 & 63,6 & 32 & 64,7 & 0,956 & 0,721 \\
+            8 & 0,5370 & 79,3 & 62,6 & 70,0 & 55 & 76,3 & 0,953 & 0,706 \\
+            9 & 0,5422 & 76,0 & 60,2 & 67,2 & 64 & 73,1 & 0,951 & 0,689 \\
+            \midrule
+            Média & 0,5396 & 76,5 & 61,7 & 68,1 & 65,0 & 75,5 & 0,953 & 0,700 \\
+            Desvio-padrão & 0,0095 & 3,7 & 4,3 & 2,0 & 16,0 & 4,7 & 0,003 & 0,017 \\
+            \bottomrule
+        \end{tabular*}
+        \legend{Fonte: Própria do autor (2026).}
+        \legend{Nota: precisão, \textit{recall}, F1 e cenários detectados em porcentagem; FP em
+        janelas. Desvio-padrão amostral, com divisor $n - 1 = 9$. A semana de teste tem 4.662
+        janelas, 337 delas anômalas, e 156 cenários.}
+    \end{minipage}
+\end{table}

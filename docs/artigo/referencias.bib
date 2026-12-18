@@ -5,7 +5,19 @@
 %% Mantenha os bibtex em ordem alfabetica crescente pela chave de citação
 %%
 %% Todas as referências abaixo foram conferidas na fonte (DOI, volume, número e páginas).
+%% Formato da NBR 6023:2018: eventos com organization (nome do evento), conference-number,
+%% conference-year e conference-location; artigos numerados sem páginas usam "n, art. N" no
+%% campo number; [S. l.] quando o documento não traz o lugar de publicação.
 %% =============================================================================
+
+%% Opção do estilo abntex2-alf para as citações da NBR 10520:2023, como (Bertino; Sandhu, 2005).
+%% A entrada pronta do abntex2-options.bib (abnt-cite-style=AuthorYEAR) não funciona: o BibTeX
+%% compara chaves sem distinguir maiúsculas e a recusa como repetição de
+%% abnt-cite-style=AUTHORYEAR. Ativada pela opção sacla-cite-style do abntex2cite (main.tex).
+@ABNT-options{sacla-cite-style,
+  abnt-cite-style = {(Author, YEAR)},
+  key             = {aaaa}
+}
 
 @article{bertino2005,
   author  = {Bertino, Elisa and Sandhu, Ravi},
@@ -20,8 +32,10 @@
 
 @misc{brasil2018,
   author        = {Brasil},
-  title         = {Lei n\textsuperscript{o} 13.709, de 14 de agosto de 2018: dispõe sobre a proteção de dados pessoais e altera a Lei n\textsuperscript{o} 12.965, de 23 de abril de 2014 (Marco Civil da Internet)},
-  howpublished  = {Brasília, DF: Presidência da República},
+  title         = {Lei n\textsuperscript{o} 13.709, de 14 de agosto de 2018},
+  furtherresp   = {Dispõe sobre a proteção de dados pessoais e altera a Lei n\textsuperscript{o} 12.965, de 23 de abril de 2014 (Marco Civil da Internet)},
+  address       = {Brasília, DF},
+  publisher     = {Presidência da República},
   year          = {2018},
   url           = {https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm},
   urlaccessdate = {26 out. 2026}
@@ -32,6 +46,7 @@
   title     = {The {CERT} guide to insider threats},
   subtitle  = {how to prevent, detect, and respond to information technology crimes (theft, sabotage, fraud)},
   publisher = {Addison-Wesley},
+  address   = {Upper Saddle River},
   year      = {2012}
 }
 
@@ -40,8 +55,7 @@
   title   = {Anomaly detection: a survey},
   journal = {ACM Computing Surveys},
   volume  = {41},
-  number  = {3},
-  pages   = {art. 15},
+  number  = {3, art. 15},
   year    = {2009},
   doi     = {10.1145/1541880.1541882}
 }
@@ -70,8 +84,7 @@
   title   = {A survey on concept drift adaptation},
   journal = {ACM Computing Surveys},
   volume  = {46},
-  number  = {4},
-  pages   = {art. 44},
+  number  = {4, art. 44},
   year    = {2014},
   doi     = {10.1145/2523813}
 }
@@ -131,14 +144,18 @@
 }
 
 @inproceedings{liu2008,
-  author    = {Liu, Fei Tony and Ting, Kai Ming and Zhou, Zhi-Hua},
-  title     = {Isolation forest},
-  booktitle = {Proceedings of the 8th IEEE International Conference on Data Mining (ICDM)},
-  address   = {Pisa},
-  publisher = {IEEE},
-  pages     = {413--422},
-  year      = {2008},
-  doi       = {10.1109/ICDM.2008.17}
+  author              = {Liu, Fei Tony and Ting, Kai Ming and Zhou, Zhi-Hua},
+  title               = {Isolation forest},
+  organization        = {IEEE International Conference on Data Mining},
+  conference-number   = {8},
+  conference-year     = {2008},
+  conference-location = {Pisa},
+  booktitle           = {Proceedings\textnormal{ [\ldots]}},
+  address             = {Los Alamitos},
+  publisher           = {IEEE Computer Society},
+  pages               = {413--422},
+  year                = {2008},
+  doi                 = {10.1109/ICDM.2008.17}
 }
 
 @article{liu2012,
@@ -146,23 +163,25 @@
   title   = {Isolation-based anomaly detection},
   journal = {ACM Transactions on Knowledge Discovery from Data},
   volume  = {6},
-  number  = {1},
-  pages   = {art. 3},
+  number  = {1, art. 3},
   year    = {2012},
   doi     = {10.1145/2133360.2133363}
 }
 
 @inproceedings{mathew2010,
-  author    = {Mathew, Sunu and Petropoulos, Michalis and Ngo, Hung Q. and Upadhyaya, Shambhu},
-  title     = {A data-centric approach to insider attack detection in database systems},
-  booktitle = {Recent Advances in Intrusion Detection: 13th International Symposium (RAID 2010)},
-  series    = {Lecture Notes in Computer Science},
-  volume    = {6307},
-  address   = {Berlin},
-  publisher = {Springer},
-  pages     = {382--401},
-  year      = {2010},
-  doi       = {10.1007/978-3-642-15512-3_20}
+  author              = {Mathew, Sunu and Petropoulos, Michalis and Ngo, Hung Q. and Upadhyaya, Shambhu},
+  title               = {A data-centric approach to insider attack detection in database systems},
+  organization        = {International Symposium on Recent Advances in Intrusion Detection},
+  conference-number   = {13},
+  conference-year     = {2010},
+  conference-location = {Ottawa},
+  booktitle           = {Proceedings\textnormal{ [\ldots]}},
+  address             = {Berlin},
+  publisher           = {Springer},
+  pages               = {382--401},
+  year                = {2010},
+  note                = {(Lecture Notes in Computer Science, v. 6307)},
+  doi                 = {10.1007/978-3-642-15512-3_20}
 }
 
 @book{noreen1989,
@@ -188,7 +207,8 @@
 @misc{pagila2026,
   key           = {Pagila},
   title         = {Pagila: {PostgreSQL} sample database},
-  howpublished  = {GitHub},
+  address       = {[S. l.]},
+  publisher     = {GitHub},
   year          = {2026},
   url           = {https://github.com/devrimgunduz/pagila},
   urlaccessdate = {26 out. 2026}
@@ -206,6 +226,7 @@
 @manual{postgresql2025a,
   author        = {{\relax PostgreSQL Global Development Group}},
   title         = {{PostgreSQL} 18 documentation: 19.8 error reporting and logging},
+  address       = {[S. l.]},
   year          = {2025},
   url           = {https://www.postgresql.org/docs/18/runtime-config-logging.html},
   urlaccessdate = {26 out. 2026}
@@ -214,6 +235,7 @@
 @manual{postgresql2025b,
   author        = {{\relax PostgreSQL Global Development Group}},
   title         = {{PostgreSQL} 18 documentation: F.3 auto\_explain: log execution plans of slow queries},
+  address       = {[S. l.]},
   year          = {2025},
   url           = {https://www.postgresql.org/docs/18/auto-explain.html},
   urlaccessdate = {26 out. 2026}
@@ -253,29 +275,38 @@
 @manual{scikitlearn2026,
   author        = {{\relax Scikit-learn Developers}},
   title         = {sklearn.ensemble.{IsolationForest}: scikit-learn 1.9 documentation},
+  address       = {[S. l.]},
   year          = {2026},
   url           = {https://scikit-learn.org/1.9/modules/generated/sklearn.ensemble.IsolationForest.html},
   urlaccessdate = {26 out. 2026}
 }
 
 @inproceedings{shebaro2013,
-  author    = {Shebaro, Bilal and Sallam, Asmaa and Kamra, Ashish and Bertino, Elisa},
-  title     = {{PostgreSQL} anomalous query detector},
-  booktitle = {Proceedings of the International Conference on Extending Database Technology (EDBT 2013)},
-  address   = {New York},
-  publisher = {ACM},
-  pages     = {741--744},
-  year      = {2013},
-  doi       = {10.1145/2452376.2452469}
+  author              = {Shebaro, Bilal and Sallam, Asmaa and Kamra, Ashish and Bertino, Elisa},
+  title               = {{PostgreSQL} anomalous query detector},
+  organization        = {International Conference on Extending Database Technology},
+  conference-number   = {16},
+  conference-year     = {2013},
+  conference-location = {Genoa},
+  booktitle           = {Proceedings\textnormal{ [\ldots]}},
+  address             = {New York},
+  publisher           = {ACM},
+  pages               = {741--744},
+  year                = {2013},
+  doi                 = {10.1145/2452376.2452469}
 }
 
 @inproceedings{sommer2010,
-  author    = {Sommer, Robin and Paxson, Vern},
-  title     = {Outside the closed world: on using machine learning for network intrusion detection},
-  booktitle = {Proceedings of the IEEE Symposium on Security and Privacy},
-  address   = {Oakland},
-  publisher = {IEEE},
-  pages     = {305--316},
-  year      = {2010},
-  doi       = {10.1109/SP.2010.25}
+  author              = {Sommer, Robin and Paxson, Vern},
+  title               = {Outside the closed world: on using machine learning for network intrusion detection},
+  organization        = {IEEE Symposium on Security and Privacy},
+  conference-number   = {31},
+  conference-year     = {2010},
+  conference-location = {Oakland},
+  booktitle           = {Proceedings\textnormal{ [\ldots]}},
+  address             = {Los Alamitos},
+  publisher           = {IEEE Computer Society},
+  pages               = {305--316},
+  year                = {2010},
+  doi                 = {10.1109/SP.2010.25}
 }

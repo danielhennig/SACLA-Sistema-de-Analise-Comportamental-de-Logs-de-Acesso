@@ -1372,3 +1372,72 @@ a parte de todos os alarmes falsos do detector com deriva que cai nessas janelas
 5. **Mesmo autor:** o mesmo autor desenhou as mudanças, as regras e o modelo. A tabela "afeta"
    da D55, escrita antes, mostra que o catálogo também tinha mudanças desfavoráveis ao IF. Elas
    de fato o afetaram, mas pouco.
+
+## 15. Correções pedidas pela banca (Fase 11)
+
+A seção 14 e a D57 estão na branch `fase-10-apresentacao`, ainda não integrada.
+
+**D58 — Recomendações da banca aplicadas ao artigo.** A banca fez seis recomendações. Todas as
+mudanças estão em `docs/` (artigo, diagrama e este registro). Não houve simulação, treino ou
+nova consulta ao teste: os números novos foram lidos de resultados já versionados.
+
+1. **ABNT.** Mudou só o que depende do autor. O que vem do modelo do curso foi deixado para o
+   orientador decidir (lista em `docs/REVISAO-BANCA.md`).
+   - **Citações (NBR 10520:2023).** Entre parênteses: "(Bertino; Sandhu, 2005)". Na narrativa:
+     "Bertino e Sandhu (2005)".
+     - O modelo do curso trocou, no `abntex2cite.sty`, o rótulo do `\cite` de IMPL para EXPL.
+       Com isso saía "(Bertino e Sandhu, 2005)". As duas linhas voltaram a IMPL, como no
+       abnTeX2 original.
+     - O estilo `(Author, YEAR)` do `abntex2-alf.bst` deixa o rótulo IMPL em caixa mista. Ele é
+       ligado por uma entrada `@ABNT-options{sacla-cite-style}` no `referencias.bib`.
+     - A entrada pronta (`abnt-cite-style=AuthorYEAR`, do `abntex2-options.bib`) falhou. O
+       BibTeX compara chaves sem distinguir maiúsculas. Saída: "Repeated entry---line 11 of
+       file abntex2-options.bib".
+   - **Referências (NBR 6023:2018).**
+     - Sem o backref ("Citado N vezes nas páginas...") e com o endereço eletrônico sem `< >`.
+     - Eventos: "In: NOME DO EVENTO, n., ano, local. Proceedings [...]. Local: Editora, ano.
+       p.". Número, local e editora de cada evento conferidos em busca na web (DBLP, Springer,
+       Crossref):
+       - ICDM 2008: 8.ª, Pisa, IEEE Computer Society;
+       - RAID 2010: 13.ª, Ottawa, Springer, LNCS 6307;
+       - EDBT 2013: 16.ª, Genoa, ACM;
+       - S&P 2010: 31.ª, Oakland, IEEE Computer Society.
+     - "Los Alamitos", lugar das duas editoras IEEE Computer Society, vem do selo editorial dessa
+       sociedade. A busca não o confirmou para esses volumes. Se o orientador preferir, troque por
+       "[S. l.]".
+     - Lei com ementa e "Brasília, DF: Presidência da República, 2018".
+     - "[S. l.]" na grafia de 2018.
+     - Artigos com número de artigo como "n. 3, art. 15".
+     - Série no fim (Lecture Notes in Computer Science, v. 6307).
+   - **Outros pontos:**
+     - palavras-chave com nomes próprios em maiúscula (NBR 6028:2021);
+     - Código 1 com título acima e fonte abaixo (NBR 14724);
+     - *recall* em itálico;
+     - no sumário, a declaração de IA e os apêndices como no texto ("APÊNDICE A – ...").
+2. **Desvio-padrão da Tabela 2.** É o desvio-padrão amostral, com divisor n − 1, nas dez
+   sementes do modelo (`evaluation_seeds` em `config/model.yaml`; `std()` do pandas, que usa
+   `ddof=1`).
+   - Conferido em `tables/test_seeds.csv`: no F1, 0,0195 com n − 1 e 0,0185 com n. A tabela
+     mostra 2,0, logo o divisor é n − 1.
+   - O texto ganhou a Equação 5 e o Apêndice C, com os valores de cada semente, gerados do
+     mesmo CSV.
+   - O "67,2 ± 1,6" da robustez é outra conta: o desvio entre as três simulações, cada uma
+     resumida pela média das dez sementes (`robustness_summary.csv`).
+3. **Arquitetura dos testes.** Nova subseção "Arquitetura do ambiente de testes", com:
+   - o Quadro 5: hardware, mais o núcleo e as versões dos pacotes registrados em `env.json`
+     pelo experimento;
+   - a Figura 2: função `arquitetura` em `docs/monografia/diagramas.py`, convertida para RGB.
+4. **Termo de uso de IA.**
+   - A declaração foi refeita pela orientação do modelo da UNIJUÍ: ferramenta, versão,
+     finalidade e etapas.
+   - Ela entrou no sumário, e a Metodologia agora nomeia a ferramenta.
+   - Pendente: o modelo de termo da coordenação, se houver.
+5. **Partes do texto com marcas de IA.** Não foram reescritas pelo assistente. A lista dos
+   trechos está em `docs/REVISAO-BANCA.md`, para o autor reescrever.
+6. **Perguntas não respondidas na banca.** Aguardando a lista do autor.
+
+Evidência: `python tasks.py artigo` gera 41 páginas, com um único aviso, o esperado da capa.
+O texto extraído do PDF tem:
+- citações com ";";
+- nenhum "Citado";
+- nenhum `<http`.

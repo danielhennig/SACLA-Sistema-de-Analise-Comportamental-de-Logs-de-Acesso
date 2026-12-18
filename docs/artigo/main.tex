@@ -29,8 +29,14 @@
 % \usepackage{lmodern}          % comentado: a fonte agora está definida no arquivo unijui.sty
 
 % --- Pacotes de citações ---
-\usepackage[brazilian,hyperpageref]{backref}  % páginas com as citações na bibl
-\usepackage[alf,bibjustif]{abntex2cite}        % citações padrão ABNT (bibjustif = referências justificadas)
+% Citações conforme a NBR 10520:2023: autor em maiúsculas e minúsculas e ";" entre autores
+% dentro dos parênteses, como em (Bertino; Sandhu, 2005), e "e" na citação narrativa, como em
+% Bertino e Sandhu (2005). O pacote backref ("Citado na página...") foi retirado: a lista de
+% páginas não é elemento da referência na NBR 6023:2018.
+% (sacla-cite-style é uma entrada de referencias.bib que liga o estilo "(Author, YEAR)")
+\usepackage[alf,bibjustif,abnt-url-package=url,sacla-cite-style]{abntex2cite}
+% NBR 6023:2018: o endereço eletrônico vem sem os sinais < >
+\AtBeginDocument{\def\UrlLeft{}\def\UrlRight{}}
 
 % --- Pacotes matemáticos ---
 \usepackage{amsmath}
@@ -66,26 +72,10 @@
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 % --- Legenda das listagens de código em português ---
 \renewcommand{\lstlistingname}{Código}
+% --- Rótulo dos apêndices no sumário ("APÊNDICE A -- "), usado em apendicesenv ---
+\newcommand{\apendicenumberline}[1]{\appendixname~#1~--~}
 % --- Nomes próprios que não devem ser hifenizados ---
 \hyphenation{Padoin Hennig}
-
-% ==============================================================================
-% CONFIGURAÇÕES DO PACOTE BACKREF
-% ==============================================================================
-% Configurações do pacote backref
-% Usado sem a opção hyperpageref de backref
-\renewcommand{\backrefpagesname}{Citado na(s) página(s):~}
-% Texto padrão antes do número das páginas
-\renewcommand{\backref}{}
-% Define os textos da citação
-\renewcommand*{\backrefalt}[4]{
-    \ifcase #1 %
-        Nenhuma citação no texto.%
-    \or
-        Citado na página #2.%
-    \else
-        Citado #1 vezes nas páginas #2.%
-    \fi}%
 
 % ==============================================================================
 % CONFIGURAÇÕES DE LISTAGENS DE CÓDIGO
@@ -103,7 +93,7 @@
     frame=single,
     rulecolor=\color{black},
     tabsize=2,
-    captionpos=b,
+    captionpos=t,                   % NBR 14724: título da ilustração acima; a fonte vai abaixo
     breaklines=true,
     breakatwhitespace=false,
     keywordstyle=\color{blue}\bfseries,
@@ -194,7 +184,8 @@
    acessos anômalos.
 }
 % Instrução: Use letras minúsculas para as palavras-chave, separe-as com ponto e vírgula (;) e encerre a última com um ponto (.)
-\palavraschaveemportugues{detecção de anomalias; isolation forest; postgresql; segurança de banco de dados; aprendizado não supervisionado.}
+% NBR 6028:2021: as exceções às minúsculas são os nomes próprios (Isolation Forest, PostgreSQL).
+\palavraschaveemportugues{detecção de anomalias; \textit{Isolation Forest}; PostgreSQL; segurança de banco de dados; aprendizado não supervisionado.}
 
 \resumoemingles{
    Many improper database accesses are made by people who already hold valid credentials,
@@ -216,7 +207,7 @@
    as support for identifying anomalous accesses.
 }
 % Instruction: Use lowercase letters for keywords, separate them with semicolons (;) and end the last one with a period (.).
-\palavraschaveemingles{anomaly detection; isolation forest; postgresql; database security; unsupervised learning.}
+\palavraschaveemingles{anomaly detection; Isolation Forest; PostgreSQL; database security; unsupervised learning.}
 
 
 
@@ -335,7 +326,7 @@
     \item[LGPD] Lei Geral de Proteção de Dados Pessoais
     \item[MAD] Desvio absoluto mediano (\textit{Median Absolute Deviation})
     \item[p.p.] Pontos percentuais
-    \item[PR-AUC] Área sob a curva precisão--recall
+    \item[PR-AUC] Área sob a curva precisão--\textit{recall}
     \item[RBAC] Controle de acesso baseado em papéis (\textit{Role-Based Access Control})
     \item[ROC] \textit{Receiver Operating Characteristic}
     \item[SACLA] Sistema de Análise Comportamental de Logs de Acesso
@@ -390,12 +381,18 @@
 
 % --- Apêndices ---
 \begin{apendicesenv}
+    % NBR 6027: no sumário, o apêndice aparece como no texto, "APÊNDICE A -- TÍTULO"
+    % (o modelo esconde os números no sumário redefinindo \numberline; aqui ele volta
+    % a escrever "Apêndice" e a letra).
+    \addtocontents{toc}{\protect\renewcommand{\protect\numberline}{\protect\apendicenumberline}}
     % %Imprime uma página indicando o início dos apêndices
     % \partapendices
 
     \input{apendices/apendice-a}
     \newpage
     \input{apendices/apendice-b}
+    \newpage
+    \input{apendices/apendice-c}
 \end{apendicesenv}
 
 % --- Índice remissivo (opcional) ---

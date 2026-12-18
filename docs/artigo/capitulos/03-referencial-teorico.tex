@@ -47,7 +47,7 @@ classes, a deriva do comportamento normal ao longo do tempo \cite{gama2014} e a 
 o laboratório e o uso real \cite{sommer2010}.
 
 O \iforest{} parte da ideia de que anomalias são ``poucas e diferentes'' e, por isso, mais fáceis
-de isolar \cite{liu2008,liu2012}. Cada árvore é construída sobre uma subamostra de $\psi$
+de isolar (Liu; Ting; Zhou, \citeyear{liu2008,liu2012}). Cada árvore é construída sobre uma subamostra de $\psi$
 observações: em cada nó, sorteiam-se um atributo e um valor de corte entre o mínimo e o máximo
 desse atributo, até isolar cada observação. Uma observação atípica tende a ser isolada perto da
 raiz, com um caminho curto. O comprimento médio do caminho é normalizado pelo de uma busca
@@ -79,10 +79,10 @@ o mínimo e o máximo do treino, o escore satura para valores muito acima do obs
 \subsection{Avaliação de detectores}
 \label{sec:avaliacao-detectores}
 
-A partir da matriz de confusão, a precisão é a fração dos alertas que eram anomalias, o recall é
+A partir da matriz de confusão, a precisão é a fração dos alertas que eram anomalias, o \textit{recall} é
 a fração das anomalias que geraram alerta e o F1 é a média harmônica dos dois. Quando o detector
-produz um escore, as áreas sob as curvas ROC e precisão--recall (PR-AUC) o avaliam sem fixar um
-limiar; com classes desbalanceadas, a curva precisão--recall é mais informativa
+produz um escore, as áreas sob as curvas ROC e precisão--\textit{recall} (PR-AUC) o avaliam sem fixar um
+limiar; com classes desbalanceadas, a curva precisão--\textit{recall} é mais informativa
 \cite{saito2015}.
 
 Para comparar detectores, não basta a diferença entre médias. O \textit{bootstrap} percentil
