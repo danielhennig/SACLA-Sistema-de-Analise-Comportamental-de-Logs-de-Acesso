@@ -400,8 +400,8 @@ título acadêmico (Me. ou Dr.) não foi informado; se houver, acrescente-o como
 
 ### O que falta para entregar
 
-- [ ] **Data da banca** na folha de aprovação (`docs/artigo/main.tex:148`, hoje
-  "XX de XXX de XXXX").
+- [x] **Data da banca** na folha de aprovação (`docs/artigo/main.tex:148`): 16 de dezembro de
+  2026 (às 19h10; o modelo não imprime a hora).
 - [ ] Modelo de termo de IA da coordenação, se houver.
 - [ ] Ler o PDF final (`data/artigo/SACLA-artigo.pdf`) e mudar o que não soar como você. A folga
   é de 2 linhas: se um trecho crescer, corte no mesmo parágrafo.

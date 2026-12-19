@@ -1580,8 +1580,8 @@ nova consulta ao teste: os números novos foram lidos de resultados já versiona
      seção 8 de `docs/REVISAO-BANCA.md`. Nenhum número, resultado ou conclusão mudou, a não ser os
      que os itens corrigem.
 10. **Redação, banca e limite (decisões do autor, 19/12/2026).**
-    - **Membro da banca:** Prof. Gerson Battisti, na folha de aprovação. A data da banca não foi
-      informada e continua como marcador.
+    - **Banca:** Prof. Gerson Battisti, em 16/12/2026, às 19h10. A folha de aprovação mostra o
+      nome e "Santa Rosa/RS, 16 de dezembro de 2026"; o modelo não imprime a hora.
     - **Trechos com marcas de texto gerado.** O autor pediu que o assistente os reescrevesse na
       sua voz. Isso substitui a decisão do item 9 de deixar a reescrita com o autor. Saíram, no
       artigo inteiro:

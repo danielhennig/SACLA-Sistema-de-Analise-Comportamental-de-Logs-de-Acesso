@@ -54,7 +54,6 @@ O artigo deve ter **no máximo 35 páginas** (orientação recebida na Fase 11; 
 
 ## O que falta preencher
 
-- `main.tex`: `\datadabanca` (dia, mês e ano da banca).
 - `main.tex`, texto de apresentação: conferir com o(a) orientador(a).
 - `declaracoes/declaracao-uso-ia.tex`: se a coordenação tiver um modelo próprio de termo,
   usá-lo (recomendação da banca).
