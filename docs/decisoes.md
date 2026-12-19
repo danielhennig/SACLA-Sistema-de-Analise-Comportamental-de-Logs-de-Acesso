@@ -1411,7 +1411,10 @@ nova consulta ao teste: os números novos foram lidos de resultados já versiona
      - Série no fim (Lecture Notes in Computer Science, v. 6307).
    - **Outros pontos:**
      - palavras-chave com nomes próprios em maiúscula (NBR 6028:2021);
-     - Código 1 com título acima e fonte abaixo (NBR 14724);
+     - códigos com título acima e fonte abaixo (NBR 14724). Cada código fica num bloco que não
+       se parte entre páginas: o float `blococodigo` no corpo (`\newfloat` do memoir, como o
+       quadro do modelo) e uma `minipage` no Apêndice D, onde o float deixava um código por
+       página;
      - *recall* em itálico;
      - no sumário, a declaração de IA e os apêndices como no texto ("APÊNDICE A – ...").
 2. **Desvio-padrão da Tabela 2.** É o desvio-padrão amostral, com divisor n − 1, nas dez
@@ -1419,8 +1422,8 @@ nova consulta ao teste: os números novos foram lidos de resultados já versiona
    `ddof=1`).
    - Conferido em `tables/test_seeds.csv`: no F1, 0,0195 com n − 1 e 0,0185 com n. A tabela
      mostra 2,0, logo o divisor é n − 1.
-   - O texto ganhou a Equação 5 e o Apêndice C, com os valores de cada semente, gerados do
-     mesmo CSV.
+   - O texto ganhou a equação do desvio (Equação 6 depois do item 6) e o Apêndice C, com os
+     valores de cada semente, gerados do mesmo CSV.
    - O "67,2 ± 1,6" da robustez é outra conta: o desvio entre as três simulações, cada uma
      resumida pela média das dez sementes (`robustness_summary.csv`).
 3. **Arquitetura dos testes.** Nova subseção "Arquitetura do ambiente de testes", com:
@@ -1434,10 +1437,40 @@ nova consulta ao teste: os números novos foram lidos de resultados já versiona
    - Pendente: o modelo de termo da coordenação, se houver.
 5. **Partes do texto com marcas de IA.** Não foram reescritas pelo assistente. A lista dos
    trechos está em `docs/REVISAO-BANCA.md`, para o autor reescrever.
-6. **Perguntas não respondidas na banca.** Aguardando a lista do autor.
+6. **Perguntas não respondidas na banca.** Lista do autor: F1, dados da ferramenta, partes do
+   código, funcionamento do laboratório e do SACLA, arquitetura e por que um dia de fora. O que
+   entrou no artigo:
+   - **F1:** matriz de confusão e Equação 3 no Referencial; nos Resultados, o F1 calculado com as
+     contagens da semente 0 (213 VP, 82 FP, 124 FN, de `tables/test_seeds.csv`) e das regras
+     (231, 8, 106, de `tables/test_comparison.csv`), e a acurácia de cada um (95,6%, 97,6% e
+     92,8% para quem nunca alerta).
+   - **Laboratório:** as seis etapas do `simulate`, com os números de
+     `results/simulacao/sim-s42-28d/simulation_report.json`, e o Código 1
+     (`_poisson_actions`, de `simlab/behavior.py`).
+   - **SACLA e arquitetura:** os cinco módulos, os comandos `fit` e `score` e a Figura 3
+     (função `arquitetura_sacla` em `docs/monografia/diagramas.py`, convertida para RGB). As
+     setas tracejadas foram conferidas nos imports: `simlab`, `evaluation` e `dashboard` importam
+     o `sacla`, e o `sacla` não importa nenhum dos três (`tests/test_architecture.py`).
+   - **Dados da ferramenta:** Quadro 7. Linhas contadas com `wc -l` em `src/sacla/*.py`
+     (3.029 no total; 886 do monitor e do `store.py`).
+   - **Código:** Código 2 (treino, limiar e pontuação) e Apêndice D (Códigos 4 a 7). São trechos
+     reais, resumidos e reformatados, com os nomes do código.
+   - **Do log ao alerta (Quadro 8):** a janela de 23/03, 1h25, do `analista_02` (episódio 2 do
+     relatório, escore 0,6136, posição 65). A linha do log, o evento (16 linhas, seis tabelas) e
+     os escores das duas janelas do cenário 82 (0,6136 e 0,5129; limiar 0,5332) foram lidos do
+     log remapeado, de `extract_events` e de `scores/test_scores.parquet`. É uma leitura
+     descritiva de resultados já versionados: nada foi ajustado com ela.
+   - **Por que um dia de fora:** contagem nova, feita só nas 9.109 janelas de treino de
+     `data/features/sim-s42-28d/w5m.parquet`. Janelas com IP inédito: 0 com a própria janela no
+     histórico (v1), 1 deixando só a janela de fora e 83 deixando o dia (o valor guardado no
+     conjunto). As 83 são 77 do `gerente_02` em 09/03 (um dia inteiro pela rede externa), 5 do
+     cenário de treino 243 e 1 do cenário de treino 78. Para tabelas, 2 nos dois modos. A rede de
+     um usuário interativo é sorteada uma vez por dia (`interactive_day` em
+     `simlab/behavior.py`), e os turnos terminam antes da meia-noite (`config/profiles.yaml`).
 
-Evidência: `python tasks.py artigo` gera 41 páginas, com um único aviso, o esperado da capa.
-O texto extraído do PDF tem:
-- citações com ";";
-- nenhum "Citado";
-- nenhum `<http`.
+Evidência:
+- `python tasks.py artigo` gera 49 páginas (eram 41 antes do item 6), com um único aviso, o
+  esperado da capa;
+- o texto extraído do PDF tem citações com ";", nenhum "Citado", nenhum `<http` e nenhuma
+  referência quebrada ("??");
+- `python tasks.py lint`: ruff e mypy sem problemas.

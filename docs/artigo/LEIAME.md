@@ -27,7 +27,7 @@ NBR 10520:2023 (ver Convenções e a D58 de `docs/decisoes.md`). O conteúdo é 
 |---|---|
 | `main.tex` | dados do trabalho, resumo, abstract, siglas e a ordem dos capítulos |
 | `capitulos/01-introducao.tex` a `05-consideracoes-finais.tex` | texto, na estrutura do modelo |
-| `apendices/apendice-a.tex` a `apendice-c.tex` | configuração de log, reprodução do experimento e resultados por semente |
+| `apendices/apendice-a.tex` a `apendice-d.tex` | configuração de log, reprodução do experimento, resultados por semente e trechos do código do SACLA |
 | `declaracoes/declaracao-uso-ia.tex` | declaração sobre o uso de IA generativa |
 | `referencias.bib` | 27 referências, conferidas na fonte, e a opção de citação `sacla-cite-style` |
 | `figuras/04-desenvolvimento/` | figuras do Desenvolvimento, copiadas de `results/` e de `docs/monografia/figuras/` |
@@ -59,6 +59,11 @@ Os campos entre colchetes são do autor e não estão no repositório:
   pdfTeX recomprime cada imagem em toda passada: as figuras RGBA quase dobravam o tempo de
   compilação e faziam o Overleaf gratuito estourar o tempo. Para converter uma figura nova:
   `Image.alpha_composite(Image.new("RGBA", im.size, "white"), im).convert("RGB")` (Pillow).
+- Códigos (`lstlisting`) com o título na própria listagem ("Código N", acima) e
+  `\legend{Fonte: ...}` abaixo, dentro do float `blococodigo` (definido em `main.tex` com o
+  `\newfloat` do memoir), para a listagem e a fonte não se separarem entre páginas. Esse float
+  não leva `\caption`. No Apêndice D, sem texto corrido entre os códigos, cada um fica numa
+  `minipage`. Linhas de código com até cerca de 64 caracteres, para não quebrarem.
 - `\iforest` escreve *Isolation Forest* em itálico.
 - Autores institucionais no `.bib` usam `{\relax Nome}`, que deixa a referência em maiúsculas e
   a citação em caixa mista (NBR 6023 e NBR 10520).

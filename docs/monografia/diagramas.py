@@ -2,7 +2,9 @@
 
 - fluxo.png: fluxo do experimento, do simulador ao relatório;
 - arquitetura_testes.png: computador, máquina virtual, contêineres, redes e volumes dos testes
-  (Fase 11, pedido da banca).
+  (Fase 11, pedido da banca);
+- arquitetura_sacla.png: pacotes, módulos do SACLA e arquivos entre eles (Fase 11, perguntas da
+  banca).
 
 Usa os mesmos tokens de cor e tipografia das figuras da avaliação (evaluation.plots).
 Uso (serviço `analise`): python docs/monografia/diagramas.py
@@ -243,6 +245,116 @@ def arquitetura() -> None:
     print(f"ok {ARCH_OUT}")
 
 
+# --- Arquitetura do SACLA: pacotes, módulos e arquivos ------------------------------------------
+
+SACLA_OUT = OUT.parent / "arquitetura_sacla.png"
+SACLA_HEIGHT_IN = 4.3
+SACLA_FRAME = (0.27, 0.17, 0.73, 0.975)
+CHAIN = ("leitura", "eventos", "atributos", "modelo", "relatorio")
+SACLA_BOXES = {
+    "leitura": ((0.30, 0.80, 0.70, 0.885), SACLA_FILL, "Leitura (reader.py)",
+                "lê os arquivos jsonlog, inclusive comprimidos"),
+    "eventos": ((0.30, 0.68, 0.70, 0.765), SACLA_FILL, "Eventos (events.py, sqlclass.py)",
+                "comandos, erros, falhas de login e conexões"),
+    "atributos": ((0.30, 0.56, 0.70, 0.645), SACLA_FILL, "Atributos (features.py)",
+                  "janelas de 5 min por usuário; 28 atributos"),
+    "modelo": ((0.30, 0.44, 0.70, 0.525), SACLA_FILL, "Modelo (model.py)",
+               "Isolation Forest: escore e limiar"),
+    "relatorio": ((0.30, 0.32, 0.70, 0.405), SACLA_FILL, "Relatório (explain.py, report.py)",
+                  "explicação dos alertas e episódios"),
+    "simlab": ((0.01, 0.80, 0.215, 0.975), LAB_FILL, "Pacote simlab",
+               "laboratório: simulador,\nexecutor e remapeamento"),
+    "jsonlog": ((0.01, 0.585, 0.215, 0.725), VOLUME_FILL, "jsonlog remapeado",
+                "arquivos .json.gz;\núnica entrada do SACLA"),
+    "manifesto": ((0.01, 0.37, 0.215, 0.51), VOLUME_FILL, "manifest.csv",
+                  "rótulos, gravados pelo\nsimlab fora do log"),
+    "dashboard": ((0.785, 0.80, 0.99, 0.975), LAB_FILL, "Pacote dashboard",
+                  "painel local (Streamlit),\nfora da avaliação"),
+    "detector": ((0.785, 0.42, 0.99, 0.56), VOLUME_FILL, "detector.joblib",
+                 "históricos, modelo, limiar\ne referências (sacla fit)"),
+    "saida": ((0.785, 0.20, 0.99, 0.36), VOLUME_FILL, "Relatório",
+              "sacla score: HTML e\nCSV de alertas,\nepisódios e usuários"),
+    "evaluation": ((0.01, 0.015, 0.99, 0.12), EVAL_FILL, "Pacote evaluation",
+                   "rótulos só do manifesto; ajuste na validação, teste, regras de "
+                   "especialista e estatística; monta janelas e modelos chamando o sacla"),
+}
+
+
+def sacla_box(ax: plt.Axes, key: str) -> None:
+    (x0, y0, x1, y1), fill, title, detail = SACLA_BOXES[key]
+    ax.add_patch(
+        FancyBboxPatch((x0, y0), x1 - x0, y1 - y0, boxstyle="round,pad=0,rounding_size=0.012",
+                       facecolor=fill, edgecolor=AXIS, linewidth=0.8)
+    )
+    cx, top = (x0 + x1) / 2, y1 - 0.018
+    ax.text(cx, top, title, ha="center", va="top", color=INK, fontsize=7.5, fontweight="bold")
+    ax.text(cx, top - 0.036, detail, ha="center", va="top", color=SECONDARY, fontsize=6.5,
+            linespacing=1.25)
+
+
+def sacla_edge(key: str, side: str, at: float = 0.5) -> tuple[float, float]:
+    (x0, y0, x1, y1), *_ = SACLA_BOXES[key]
+    if side in ("top", "bottom"):
+        return x0 + at * (x1 - x0), y1 if side == "top" else y0
+    return (x0 if side == "left" else x1), y0 + at * (y1 - y0)
+
+
+def arrow(ax: plt.Axes, a: tuple[float, float], b: tuple[float, float],
+          dashed: bool = False) -> None:
+    ax.add_patch(FancyArrowPatch(a, b, arrowstyle="-|>", mutation_scale=9, color=SECONDARY,
+                                 linewidth=0.9, linestyle="--" if dashed else "-",
+                                 shrinkA=1, shrinkB=1))
+
+
+def arquitetura_sacla() -> None:
+    plt.rcParams.update({"font.family": "sans-serif", "font.size": 7.5})
+    fig = plt.figure(figsize=(WIDTH_IN, SACLA_HEIGHT_IN), facecolor=SURFACE)
+    ax = fig.add_axes((0, 0, 1, 1))
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    ax.axis("off")
+    frame(ax, SACLA_FRAME, "Pacote sacla (src/sacla): o SACLA")
+    x0, y0, x1, _ = SACLA_FRAME
+    for i, line in enumerate((
+        "pipeline.py e cli.py: comandos sacla fit e sacla score",
+        "config.py: lê o config/sacla.yaml",
+        "monitor.py e store.py: monitor, fora da avaliação",
+    )):
+        ax.text((x0 + x1) / 2, y0 + 0.105 - i * 0.035, line, ha="center", va="center",
+                color=SECONDARY, fontsize=6.3)
+    for key in SACLA_BOXES:
+        sacla_box(ax, key)
+    # Cadeia de módulos, de cima para baixo.
+    for upper, lower in zip(CHAIN, CHAIN[1:], strict=False):
+        arrow(ax, sacla_edge(upper, "bottom"), sacla_edge(lower, "top"))
+    # Arquivos (setas cheias).
+    arrow(ax, sacla_edge("simlab", "bottom"), sacla_edge("jsonlog", "top"))
+    note(ax, 0.118, 0.762, "via PostgreSQL")
+    gap_left, gap_right = (0.215 + x0) / 2, (x1 + 0.785) / 2
+    jx, jy = sacla_edge("jsonlog", "right")
+    lx, ly = sacla_edge("leitura", "left")
+    elbow(ax, [(jx, jy), (gap_left, jy), (gap_left, ly), (lx, ly)])
+    my_ = sacla_edge("modelo", "right")[1]
+    arrow(ax, sacla_edge("modelo", "right"), (0.785, my_))
+    note(ax, gap_right, my_ + 0.022, "grava", ha="center")
+    rx, ry = sacla_edge("relatorio", "right")
+    sx, sy = sacla_edge("saida", "left")
+    elbow(ax, [(rx, ry), (gap_right, ry), (gap_right, sy), (sx, sy)])
+    mx, my = sacla_edge("manifesto", "bottom")
+    arrow(ax, (mx, my), (mx, sacla_edge("evaluation", "top")[1]))
+    # Dependências de código (setas tracejadas): todos importam o sacla, que não importa nenhum.
+    arrow(ax, (0.215, 0.905), (x0, 0.905), dashed=True)
+    note(ax, gap_left, 0.93, "importa", ha="center")
+    arrow(ax, (0.785, 0.905), (x1, 0.905), dashed=True)
+    note(ax, gap_right, 0.93, "importa", ha="center")
+    arrow(ax, (0.5, sacla_edge("evaluation", "top")[1]), (0.5, y0), dashed=True)
+    note(ax, 0.51, 0.145, "importa")
+    SACLA_OUT.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(SACLA_OUT, dpi=DPI, facecolor=SURFACE)
+    print(f"ok {SACLA_OUT}")
+
+
 if __name__ == "__main__":
     main()
     arquitetura()
+    arquitetura_sacla()

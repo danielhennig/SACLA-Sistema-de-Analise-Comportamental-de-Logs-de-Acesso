@@ -72,6 +72,9 @@
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 % --- Legenda das listagens de código em português ---
 \renewcommand{\lstlistingname}{Código}
+% --- Contêiner flutuante dos códigos: título, listagem e fonte ficam juntos, sem quebra de
+%     página. Não leva \caption: o número e o título vêm da própria listagem ("Código N"). ---
+\newfloat{blococodigo}{lbc}{\lstlistingname}
 % --- Rótulo dos apêndices no sumário ("APÊNDICE A -- "), usado em apendicesenv ---
 \newcommand{\apendicenumberline}[1]{\appendixname~#1~--~}
 % --- Nomes próprios que não devem ser hifenizados ---
@@ -319,6 +322,8 @@
     \item[AUC] Área sob a curva (\textit{Area Under the Curve})
     \item[DDL] Linguagem de definição de dados (\textit{Data Definition Language})
     \item[DML] Linguagem de manipulação de dados (\textit{Data Manipulation Language})
+    \item[FN] Falso negativo
+    \item[FP] Falso positivo
     \item[IC] Intervalo de confiança
     \item[IF] \textit{Isolation Forest}
     \item[IP] \textit{Internet Protocol}
@@ -333,6 +338,8 @@
     \item[SGBD] Sistema gerenciador de banco de dados
     \item[SQL] \textit{Structured Query Language}
     \item[UNIJUÍ] Universidade Regional do Noroeste do Estado do Rio Grande do Sul
+    \item[VN] Verdadeiro negativo
+    \item[VP] Verdadeiro positivo
 \end{siglas}
 
 % --- Sumário ---
@@ -393,6 +400,8 @@
     \input{apendices/apendice-b}
     \newpage
     \input{apendices/apendice-c}
+    \newpage
+    \input{apendices/apendice-d}
 \end{apendicesenv}
 
 % --- Índice remissivo (opcional) ---

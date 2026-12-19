@@ -79,11 +79,31 @@ o mínimo e o máximo do treino, o escore satura para valores muito acima do obs
 \subsection{Avaliação de detectores}
 \label{sec:avaliacao-detectores}
 
-A partir da matriz de confusão, a precisão é a fração dos alertas que eram anomalias, o \textit{recall} é
-a fração das anomalias que geraram alerta e o F1 é a média harmônica dos dois. Quando o detector
-produz um escore, as áreas sob as curvas ROC e precisão--\textit{recall} (PR-AUC) o avaliam sem fixar um
-limiar; com classes desbalanceadas, a curva precisão--\textit{recall} é mais informativa
-\cite{saito2015}.
+Um detector que decide, para cada caso, se gera ou não um alerta é comparado com os rótulos
+verdadeiros pela matriz de confusão, que conta quatro situações: verdadeiros positivos (VP),
+anomalias que geraram alerta; falsos positivos (FP), casos normais que geraram alerta; falsos
+negativos (FN), anomalias sem alerta; e verdadeiros negativos (VN), casos normais sem alerta. A
+precisão $P$ é a fração dos alertas que eram anomalias; o \textit{recall} $R$, a fração das
+anomalias que geraram alerta; e o F1, a média harmônica dos dois:
+\begin{equation}
+    P = \frac{\mathrm{VP}}{\mathrm{VP} + \mathrm{FP}},
+    \qquad
+    R = \frac{\mathrm{VP}}{\mathrm{VP} + \mathrm{FN}},
+    \qquad
+    F_1 = \frac{2PR}{P + R} = \frac{2\,\mathrm{VP}}{2\,\mathrm{VP} + \mathrm{FP} + \mathrm{FN}}.
+    \label{eq:f1}
+\end{equation}
+
+\noindent A precisão mede quanto do trabalho de quem analisa os alertas é útil, e o
+\textit{recall}, quanto das anomalias chega até essa pessoa. A média harmônica fica próxima do
+menor dos dois valores, de modo que o F1 só é alto quando ambos são altos. Por exemplo, se 7\% dos
+casos forem anomalias, um detector que alerta em todos eles tem \textit{recall} de 100\% e
+precisão de 7\%: a média aritmética seria de 53,5\%, e o F1 é de 13\%. Pelo mesmo motivo, a
+acurácia, fração dos casos classificados corretamente, não serve quando as anomalias são raras: um
+detector que nunca alerta teria 93\% de acurácia e F1 igual a zero. O F1 não usa os verdadeiros
+negativos, que são a grande maioria dos casos nessa situação. Quando o detector produz um escore,
+as áreas sob as curvas ROC e precisão--\textit{recall} (PR-AUC) o avaliam sem fixar um limiar; com
+classes desbalanceadas, a curva precisão--\textit{recall} é mais informativa \cite{saito2015}.
 
 Para comparar detectores, não basta a diferença entre médias. O \textit{bootstrap} percentil
 estima intervalos de confiança reamostrando os dados \cite{efron1993}; quando as observações são

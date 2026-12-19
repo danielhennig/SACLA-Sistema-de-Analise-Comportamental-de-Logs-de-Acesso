@@ -1,0 +1,149 @@
+% ==============================================================================
+% APÊNDICE D
+% ==============================================================================
+% Sem texto corrido entre os códigos, cada um fica em uma minipage (não se parte entre páginas)
+% em vez do float blococodigo, que aqui deixaria um código por página.
+
+\section{Trechos do código-fonte do SACLA}
+\label{apd:apendice-d}
+
+Trechos do pacote \texttt{sacla}, na ordem do processamento, que complementam os códigos da
+seção de desenvolvimento. Os trechos foram resumidos e reformatados para caber na página: os
+nomes são os do código no repositório do projeto, e os comentários indicam o que foi omitido.
+
+\bigskip
+\noindent
+\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=Python, caption={Extração de um comando concluído e do seu plano (resumido de events.py)}, label={lst:eventos}]
+# linha gravada ao fim de cada comando
+# (log_min_duration_statement = 0)
+_DURATION = re.compile(
+    r"^duration: (?P<ms>\d+(?:\.\d+)?) ms  "
+    r"(?P<kind>statement|execute [^:]*|parse [^:]*|bind [^:]*)"
+    r": (?P<sql>.*)$",
+    re.DOTALL,
+)
+
+# no laço sobre as linhas do log (extract_events)
+duration = _DURATION.match(message)
+if duration:
+    kind = duration.group("kind")
+    if kind.startswith(("parse", "bind")):
+        continue
+    sql = duration.group("sql")
+    event = new(QUERY)
+    event.sql = sql
+    event.sql_class = classify(sql)  # SELECT, INSERT, ...
+    event.duration_ms = float(duration.group("ms"))
+    event.query_id = rec.query_id or None
+    # o plano do auto_explain, gravado antes na mesma sessão,
+    # traz as linhas retornadas e afetadas e as tabelas lidas
+    plan = pending_plan.pop(sid, None)
+    if plan is not None and plan.text == sql:
+        _attach(event, plan)
+    # ... (protocolo estendido e planos sem par omitidos)
+    events.append(event)
+    continue
+\end{lstlisting}
+\vspace{-0.5\baselineskip}
+\legend{Fonte: Própria do autor (2026).}
+\end{minipage}
+
+\bigskip
+\noindent
+\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=Python, caption={Agregação dos eventos em janelas de cinco minutos (resumido de features.py)}, label={lst:janelas}]
+def aggregate_windows(events, settings):
+    window_ms = settings.features.window_minutes * MS_PER_MIN
+    ev = events.copy()
+    # início da janela: o instante arredondado para baixo,
+    # em múltiplos de 5 minutos (alinhado ao relógio)
+    ev["window_start_ms"] = ev["ts_ms"] - ev["ts_ms"] % window_ms
+    # ... (contadores de cada evento: comandos por tipo, erros,
+    # falhas de autenticação e conexões)
+    grouped = ev.groupby(["user", "window_start_ms"], sort=True)
+    out = grouped[counts].sum()
+    out["rows_returned_sum"] = grouped["rows_returned"].sum()
+    out["rows_returned_max"] = grouped["rows_returned"].max()
+    out["rows_affected_sum"] = grouped["rows_affected"].sum()
+    out["duration_mean_ms"] = grouped["duration"].mean()
+    out["duration_max_ms"] = grouped["duration"].max()
+    out["duration_p95_ms"] = grouped["duration"].quantile(0.95)
+    out["tables_set"] = grouped["tables"].agg(_union)
+    # ... (IPs, formatos de consulta, hora e fim de semana)
+    return out
+\end{lstlisting}
+\vspace{-0.5\baselineskip}
+\legend{Fonte: Própria do autor (2026).}
+\end{minipage}
+
+\bigskip
+\noindent
+\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=Python, caption={Atributos relativos ao histórico do usuário (resumido de features.py)}, label={lst:relativos}]
+for row in out.itertuples(index=False):
+    base = baselines.get(str(row.user))
+    # ... (usuário sem histórico: referência neutra, omitida)
+    rows_log = math.log1p(float(row.rows_returned_sum))
+    # z robusto de comandos e de linhas e raridade da hora
+    z_commands.append(
+        (float(row.n_commands) - base.commands_median)
+        / base.commands_scale)
+    z_rows.append(
+        (rows_log - base.rows_median) / base.rows_scale)
+    surprisal.append(-base.hour_log_prob[int(row.local_hour)])
+    # frações de tabelas, IPs e formatos de consulta nunca vistos
+    new_tables.append(_unseen_fraction(row.tables_set,
+                                       base.tables))
+    new_ips.append(_unseen_fraction(row.ips_set, base.ips))
+    new_shapes.append(_unseen_fraction(row.query_ids_set,
+                                       base.query_ids))
+
+
+def _robust_scale(values, floor):
+    median = np.median(values)
+    mad = float(np.median(np.abs(values - median)))
+    # 1,4826 x MAD (desvio-padrão sob normalidade), no mínimo 1
+    return max(MAD_TO_SIGMA * mad, floor)
+
+
+def _unseen_fraction(items, seen):
+    if not items:
+        return 0.0
+    return len(items - seen) / len(items)
+\end{lstlisting}
+\vspace{-0.5\baselineskip}
+\legend{Fonte: Própria do autor (2026).}
+\end{minipage}
+
+\bigskip
+\noindent
+\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=Python, caption={Explicação de um alerta pelo histórico do usuário (resumido de explain.py)}, label={lst:explicacao}]
+def explain(row, reference, settings):
+    found = []
+    for feature in settings.explain_features:
+        # valores do atributo no histórico do usuário, ordenados
+        history = reference.values[feature]
+        value = float(row[feature])
+        median = float(np.median(history))
+        if value <= median:
+            continue  # só desvios para cima
+        # fração do histórico com valor maior ou igual
+        tail = float(len(history) - np.searchsorted(
+            history, value, side="left")) / len(history)
+        if tail > settings.max_tail_fraction:  # 5%
+            continue
+        maximum = float(history[-1])
+        found.append(Deviation(
+            feature, value, median, maximum, tail,
+            _text(feature, row, value, median, maximum, tail,
+                  reference)))
+    # o mais raro primeiro; empate: o que mais passa do máximo
+    found.sort(key=lambda d: (d.tail, -(d.value - d.maximum)
+                              / max(abs(d.maximum), 1.0)))
+    return found[: settings.top_features]  # até 3 atributos
+\end{lstlisting}
+\vspace{-0.5\baselineskip}
+\legend{Fonte: Própria do autor (2026).}
+\end{minipage}
