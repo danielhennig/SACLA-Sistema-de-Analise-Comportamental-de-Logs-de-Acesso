@@ -84,7 +84,7 @@
 % CONFIGURAÇÕES DE LISTAGENS DE CÓDIGO
 % ==============================================================================
 \lstset{
-    basicstyle=\ttfamily\small,
+    basicstyle=\ttfamily\footnotesize,  % mesmo corpo da fonte reduzida dos quadros e tabelas
     numbers=left,
     numberstyle=\tiny\color{gray},
     stepnumber=1,
@@ -135,10 +135,10 @@
 % -- Autores para o artigo --
 \autoresartigo{
     Daniel Hennig
-    \thanks{Estudante do Curso de Ciência da Computação -- UNIJUÍ, Santa Rosa-RS, Brasil. E-mail: \texttt{daniel.hennig@sou.unijui.edu.br}}
+    \thanks{Estudante do Curso de Ciência da Computação -- UNIJUÍ, Santa Rosa/RS, Brasil. E-mail: \texttt{daniel.hennig@sou.unijui.edu.br}}
     \and
     Edson Luiz Padoin
-    \thanks{Doutor em Ciência da Computação (UFRGS). Professor do Curso de Ciência da Computação -- UNIJUÍ, Ijuí-RS, Brasil. E-mail: \texttt{padoin@unijui.edu.br}}
+    \thanks{Doutor em Ciência da Computação (UFRGS). Professor do Curso de Ciência da Computação -- UNIJUÍ, Ijuí/RS, Brasil. E-mail: \texttt{padoin@unijui.edu.br}}
 }
 
 % --- Informações específicas da UNIJUÍ (definidas no unijui.sty) ---
@@ -162,8 +162,10 @@
 \textoapresentacao{
     O presente trabalho é apresentado no formato de artigo científico, conforme o modelo
     do curso de Ciência da Computação da UNIJUÍ. O código-fonte, a configuração e os
-    resultados de todos os experimentos estão disponíveis no repositório do projeto, com os
-    comandos para reproduzi-los.
+    resultados de todos os experimentos estão disponíveis no repositório público do projeto,
+    com os comandos para reproduzi-los:
+    % \href, e não \url: dentro do argumento de \textoapresentacao o \url não quebra a linha.
+    \href{https://github.com/danielhennig/SACLA-Sistema-de-Analise-Comportamental-de-Logs-de-Acesso}{https://github.com/danielhennig/\allowbreak{}SACLA-Sistema-de-Analise-Comportamental-de-Logs-de-Acesso}.
 }
 
 % --- Resumo e Abstract ---
@@ -241,6 +243,12 @@
 \setlength{\parindent}{1.3cm}
 % Controle do espaçamento entre um parágrafo e outro:
 \setlength{\parskip}{0.2cm}  % tente também \onelineskip
+% O pé das páginas não é esticado; com a penalidade negativa padrão antes dos títulos (-300), o
+% LaTeX prefere quebrar a página antes de um título e deixa vazio o fim da página anterior. Com
+% 0, a página é preenchida; o título continua sem poder ficar separado do texto que o segue.
+\makeatletter
+\@secpenalty=0
+\makeatother
 
 
 
@@ -318,28 +326,44 @@
 \fi
 
 % --- Lista de abreviaturas e siglas ---
+% Todas as siglas usadas no texto (NBR 14724). Com o espaço entre parágrafos do documento
+% (0,2 cm) entre os itens, a lista passaria para uma segunda página; com 0,1 cm, cabe em uma, e
+% as linhas mantêm o espaçamento 1,5.
 \begin{siglas}
+    \setlength{\itemsep}{0pt}%
+    \setlength{\parsep}{0.1cm}%
+    \setlength{\parskip}{0.1cm}%
     \item[AUC] Área sob a curva (\textit{Area Under the Curve})
+    \item[CERT] \textit{Computer Emergency Response Team}
+    \item[CSV] \textit{Comma-Separated Values}
     \item[DDL] Linguagem de definição de dados (\textit{Data Definition Language})
     \item[DML] Linguagem de manipulação de dados (\textit{Data Manipulation Language})
     \item[FN] Falso negativo
     \item[FP] Falso positivo
+    \item[HTML] \textit{HyperText Markup Language}
+    \item[IA] Inteligência artificial
     \item[IC] Intervalo de confiança
     \item[IF] \textit{Isolation Forest}
     \item[IP] \textit{Internet Protocol}
     \item[JSON] \textit{JavaScript Object Notation}
     \item[LGPD] Lei Geral de Proteção de Dados Pessoais
     \item[MAD] Desvio absoluto mediano (\textit{Median Absolute Deviation})
+    \item[NVMe] \textit{Non-Volatile Memory Express}
     \item[PCA] Análise de componentes principais (\textit{Principal Component Analysis})
     \item[PR-AUC] Área sob a curva precisão--\textit{recall}
+    \item[RAM] Memória de acesso aleatório (\textit{Random Access Memory})
     \item[RBAC] Controle de acesso baseado em papéis (\textit{Role-Based Access Control})
     \item[ROC] \textit{Receiver Operating Characteristic}
     \item[SACLA] Sistema de Análise Comportamental de Logs de Acesso
     \item[SGBD] Sistema gerenciador de banco de dados
     \item[SQL] \textit{Structured Query Language}
+    \item[SSD] Unidade de estado sólido (\textit{Solid-State Drive})
     \item[UNIJUÍ] Universidade Regional do Noroeste do Estado do Rio Grande do Sul
+    \item[UTC] Tempo universal coordenado (\textit{Coordinated Universal Time})
     \item[VN] Verdadeiro negativo
     \item[VP] Verdadeiro positivo
+    \item[WSL] \textit{Windows Subsystem for Linux}
+    \item[YAML] \textit{YAML Ain't Markup Language}
 \end{siglas}
 
 % --- Sumário ---

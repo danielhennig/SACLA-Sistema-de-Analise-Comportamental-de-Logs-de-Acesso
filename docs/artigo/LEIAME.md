@@ -29,7 +29,7 @@ NBR 10520:2023 (ver Convenções e a D58 de `docs/decisoes.md`). O conteúdo é 
 | `capitulos/01-introducao.tex` a `05-consideracoes-finais.tex` | texto, na estrutura do modelo |
 | `apendices/apendice-a.tex` a `apendice-d.tex` | configuração de log, reprodução do experimento, resultados por semente e trechos do código do SACLA; **fora do PDF desta versão** (ver Limite de páginas) |
 | `declaracoes/declaracao-uso-ia.tex` | declaração sobre o uso de IA generativa |
-| `referencias.bib` | 27 referências, conferidas na fonte, e a opção de citação `sacla-cite-style`; 26 citadas no texto (`goldstein2016` ficou sem citação no corte da D58 e o BibTeX não a lista) |
+| `referencias.bib` | 29 referências, conferidas na fonte, e a opção de citação `sacla-cite-style`; 27 citadas no texto. `goldstein2016` (sem citação desde o corte da D58) e `le2021` (conferida, mas não coube) ficam fora da lista, porque o BibTeX só lista as citadas |
 | `figuras/04-desenvolvimento/` | figuras do Desenvolvimento, copiadas de `results/` e de `docs/monografia/figuras/`; o texto usa só `arquitetura_testes.png` e `arquitetura_sacla.png`, e as outras ficam para recolocar |
 
 Os números do texto vêm de `results/` (os mesmos da monografia).
@@ -42,8 +42,9 @@ O artigo deve ter **no máximo 35 páginas** (orientação recebida na Fase 11; 
 - Para caber, saíram os quatro apêndices (com os códigos do Apêndice D), oito figuras, três
   tabelas e o código do processo de Poisson, e o texto foi condensado. Tudo continua no
   repositório; a lista está em `docs/REVISAO-BANCA.md`.
-- `python tasks.py artigo` avisa ("ATENÇÃO: N páginas") quando o PDF passa de 35. Na compilação
-  da D58, a última página tinha folga de cerca de 4 linhas.
+- `python tasks.py artigo` avisa ("ATENÇÃO: N páginas") quando o PDF passa de 35. Na última
+  compilação (item 9 da D58), a última página tinha folga de cerca de 44 pt: 2 linhas de texto
+  ou 3 de referência.
 - O Overleaf usa um TeX Live mais novo que o do contêiner (2022), e as quebras de linha podem
   mudar um pouco: confira o total de páginas lá depois de enviar o .zip e depois de cada
   reescrita.
@@ -82,6 +83,14 @@ Os campos entre colchetes são do autor e não estão no repositório:
   não leva `\caption`. No Apêndice D (fora do PDF desta versão), sem texto corrido entre os
   códigos, cada um fica numa `minipage`. Linhas de código com até cerca de 64 caracteres, para
   não quebrarem.
+- Códigos em `\ttfamily\footnotesize`, o mesmo corpo da fonte reduzida dos quadros e tabelas.
+- Lista de siglas com 0,1 cm entre os itens, para as 31 caberem em uma página. A lista
+  `symbols` do memoir copia `\parsep` para `\parskip`; por isso os dois são definidos dentro
+  dela, no `main.tex`.
+- `\@secpenalty=0` no `main.tex`: sem isso, o LaTeX prefere quebrar a página antes de um título
+  e deixa em branco o fim da página anterior.
+- O endereço do repositório, na Apresentação, usa `\href` com `\allowbreak`: dentro do argumento
+  de `\textoapresentacao`, o `\url` não quebra a linha.
 - `\iforest` escreve *Isolation Forest* em itálico.
 - Autores institucionais no `.bib` usam `{\relax Nome}`, que deixa a referência em maiúsculas e
   a citação em caixa mista (NBR 6023 e NBR 10520).

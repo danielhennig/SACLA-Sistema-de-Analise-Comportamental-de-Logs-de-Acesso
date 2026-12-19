@@ -1520,6 +1520,65 @@ nova consulta ao teste: os números novos foram lidos de resultados já versiona
      um aviso.
    - **Equação 4.** "max(1,4826 · MAD; 1)": ponto e vírgula entre os argumentos, porque a vírgula
      decimal confundia a leitura.
+9. **Os outros pontos da revisão completa.** A pedido do autor ("faça tudo que falta"), os pontos
+   restantes da seção 8 de `docs/REVISAO-BANCA.md` entraram no artigo, dentro das 35 páginas. A
+   tabela de lá diz, item por item, o que mudou e onde.
+   - **Redação.** Os trechos que a banca apontou como de IA não foram reescritos para "soar
+     humanos": a banca pediu a revisão do autor, e uma reescrita do assistente seria mais texto
+     de IA. Só mudaram os que tinham erro de conteúdo ou precisavam caber:
+     - a resposta ao problema de pesquisa, que dizia "sim";
+     - "imbatíveis", nos Resultados e na Discussão;
+     - as contribuições.
+
+     O texto novo também é do assistente e está listado para o autor reescrever.
+   - **Números novos no texto, todos de arquivos versionados:**
+     - p95 e média da latência:
+       `results/ambiente/bench_auto_explain__n1000x5_seed20260302.md`. A mediana foi de 790,3 µs
+       sem registro, 821,9 µs só com o log de comandos e 865,2 µs com o `auto_explain`. O p95 foi
+       de 2.235,6 para 2.995,4 µs, e o log, de 539,2 para 10.079,0 bytes por comando;
+     - log da simulação: 427.011.802 bytes para 107.909 comandos, cerca de 4 KB por comando
+       (`results/simulacao/sim-s42-28d/simulation_report.json`);
+     - deriva da combinação e pico de movimento: `results/deriva/.../deriva.md`;
+     - alertas com atributo raro: 280 dos 295 alertas do teste (94,9%) no
+       `relatorio/alertas.csv` do experimento; os 15 restantes recebem a mensagem genérica.
+   - **Prevalência.** Uma conta descritiva sobre `tables/test_seeds.csv`, sem treino nem nova
+     consulta ao teste. Para cada semente, com a sua taxa de acerto *r* e a de alarme falso *f*:
+     precisão = *r*·π / (*r*·π + *f*·(1 − π)), com π = 0,7229%, um décimo dos 7,2287% do teste.
+     - IF: média por semente de 0,238 (0,230 com as médias da Tabela 2), contra 0,765 no teste.
+     - Regras: *r* = 0,685 e *f* = 8/4.325 = 0,00185, o que dá 0,730, contra 0,967.
+
+     O texto diz "cerca de 24%" e "73%". Não há script versionado: a conta tem uma linha e está
+     aqui.
+   - **Referências novas, conferidas no Crossref e na página da editora:**
+     - `sallam2019`: Sallam e Bertino, "Techniques and systems for anomaly detection in database
+       systems", em *Policy-based autonomic data governance* (Springer, LNCS 11550,
+       p. 113–133), DOI 10.1007/978-3-030-17277-0_7;
+     - `le2021`: Le e Zincir-Heywood, *IEEE TNSM* 18(2), p. 1152–1164, DOI
+       10.1109/TNSM.2021.3071928. Fica no `.bib` sem citação, porque não coube.
+
+     A frase sobre Goldstein e Uchida (2016) não voltou: ela não justificava a escolha do IF, e
+     a conclusão que atribuía ao artigo não foi conferida no original.
+   - **Endereço do repositório.** O remoto `danielhennig/TCC-0.1` redireciona para
+     `danielhennig/SACLA-Sistema-de-Analise-Comportamental-de-Logs-de-Acesso`, que é público. A
+     API do GitHub dá a `master` remota no commit 8aaa99f, o mesmo da `master` local. A
+     Apresentação usa `\href` com `\allowbreak`: dentro do argumento de `\textoapresentacao`, o
+     `\url` não quebrava a linha (83 pt a mais).
+   - **Siglas.** Entraram CERT, CSV, HTML, IA, NVMe, RAM, SSD, UTC, WSL e YAML (31 no total).
+     Com `\itemsep` 0, a lista ainda passava para uma segunda página, porque a lista `symbols`
+     do memoir copia `\parsep` para `\parskip` e o documento usa 0,2 cm. Com `\parsep` e
+     `\parskip` de 0,1 cm dentro da lista, as 31 cabem em uma página, e o espaçamento das linhas
+     continua 1,5.
+   - **Quebra antes dos títulos.** O memoir põe `\addpenalty\@secpenalty` (−300) antes de cada
+     título. Com `\raggedbottom`, o LaTeX preferia quebrar antes de um título e deixava em branco
+     o fim da página anterior (um terço da página 26). Com `\@secpenalty=0`, a página é
+     preenchida. O título continua preso ao texto que o segue, porque essa regra vem da
+     penalidade depois do título, que não mudou.
+   - **Fonte dos códigos.** `\ttfamily\footnotesize`, o mesmo corpo da fonte reduzida dos quadros
+     e tabelas; antes, `\small`.
+   - **Cortes para caber.** Frases de roteiro e repetições do Desenvolvimento; a terceira decisão
+     e a ferramenta de apoio foram condensadas, e as Considerações finais também. A lista está na
+     seção 8 de `docs/REVISAO-BANCA.md`. Nenhum número, resultado ou conclusão mudou, a não ser os
+     que os itens corrigem.
 
 Evidência:
 - `python tasks.py artigo` gera 49 páginas (eram 41 antes do item 6), com um único aviso, o
@@ -1540,4 +1599,20 @@ Evidência:
 
   Nas páginas renderizadas, a página 10 termina no resumo e a 11 traz o título ABSTRACT e o
   *abstract* inteiro;
-- `python tasks.py lint`: ruff e mypy sem problemas.
+- `python tasks.py lint`: ruff e mypy sem problemas;
+- depois do item 9, o PDF tem 35 páginas, com o mesmo aviso único da capa (Overfull de 12 pt) e
+  sem a mensagem de ATENÇÃO; a última página tem folga de cerca de 44 pt. No texto extraído:
+  - nenhum "??";
+  - "Sallam e Bertino (2019)" no Referencial, e a referência sai como "SALLAM, A.; BERTINO, E.
+    [...] In: CALO, S.; BERTINO, E.; VERMA, D. (Ed.). [...] Cham: Springer, 2019. p. 113–133.
+    (Lecture Notes in Computer Science, v. 11550)";
+  - o endereço do repositório na Apresentação.
+
+  Nas páginas renderizadas, as 31 siglas cabem na página 7 (a 8 é o sumário), o endereço quebra
+  num hífen do próprio nome na página 9 e os Códigos 1 e 2 (páginas 24 e 25) ficam inteiros;
+- o pacote do Overleaf tem 32 entradas, com `main.tex`, `referencias.bib`, os capítulos, a
+  declaração e os estilos;
+- o `.bib` tem 29 entradas, 27 delas citadas (`brasil2018` com `\cite[art.~46]`); `goldstein2016`
+  e `le2021` ficam sem citação e fora da lista;
+- `python tasks.py lint`: ruff e mypy sem problemas; `python tasks.py test`: 206 testes
+  passaram.

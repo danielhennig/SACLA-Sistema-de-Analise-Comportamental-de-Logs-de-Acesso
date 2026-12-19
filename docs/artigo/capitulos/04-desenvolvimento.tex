@@ -95,8 +95,8 @@ repetida cinco vezes em ordem rotativa para cada configuração (\autoref{tab:cu
     \end{minipage}
 \end{table}
 
-A configuração adotada custa cerca de 10\% na latência mediana e gera cerca de 10~KB de log por
-comando. O JSON foi preferido ao texto, apesar do volume maior, porque
+A configuração adotada custa cerca de 10\% na latência mediana e 34\% no p95 e gera cerca de
+10~KB de log por comando nessa carga, contra cerca de 4~KB na simulação de referência. O JSON foi preferido ao texto, apesar do volume maior, porque
 entrega tabelas e contagens como campos; esse custo é a principal limitação prática do registro
 de linhas, e a ablação, adiante, mede o que se perde sem ele.
 
@@ -109,8 +109,7 @@ de linhas, e a ablação, adiante, mede o que se perde sem ele.
 O fluxo completo tem três partes. O laboratório gera a agenda de acessos de usuários e
 anomalias, executa os comandos em um servidor PostgreSQL real e guarda os rótulos em um
 manifesto à parte. O servidor grava o \textit{jsonlog}, que é a única entrada do SACLA. A
-avaliação compara os alertas do SACLA com o manifesto, que só ela lê. As subseções seguintes
-descrevem o laboratório, o ambiente em que os testes rodaram e a arquitetura do SACLA.
+avaliação compara os alertas do SACLA com o manifesto, que só ela lê.
 
 \subsubsection{Laboratório de simulação}
 
@@ -242,7 +241,8 @@ nele.
             6.18.54.1) com 16 processadores lógicos e cerca de 15 GiB de memória \\
             \hline
             Banco de dados & PostgreSQL 18.6 com a base Pagila (imagem
-            \texttt{pgvector/pgvector:0.8.7-pg18-bookworm}) \\
+            \texttt{pgvector/pgvector:0.8.7-pg18-bookworm}, porque o \textit{schema} da Pagila
+            cria a extensão \texttt{vector}, que o SACLA não usa) \\
             \hline
             Linguagem & Python 3.13.17 (imagem \texttt{python:3.13.17-slim-bookworm}) \\
             \hline
@@ -263,7 +263,7 @@ nele.
 A \autoref{fig:arquitetura-testes} mostra os três contêineres que participam do experimento. O
 contêiner \texttt{db} executa o PostgreSQL com a base Pagila e a configuração de log adotada;
 ele grava o \textit{jsonlog} no volume \texttt{pglogs} e os dados no volume
-\texttt{pgdata}. O contêiner \texttt{sacla} executa o simulador: conecta-se ao banco como cada
+\texttt{pgdata}. O contêiner \texttt{sacla}, apesar do nome, executa o simulador: conecta-se ao banco como cada
 usuário simulado, pela rede Docker que o perfil do usuário indica (local, de aplicação ou
 externa), e por isso o IP de origem registrado no log varia como em uma rede real. Esse
 contêiner também lê o \textit{jsonlog}, só para leitura, remapeia os horários e grava cada
@@ -375,7 +375,8 @@ com a transformação $\ln(1+x)$ nas contagens. O escore é o oposto de \texttt{
 modo que valores maiores indicam janelas mais atípicas, e uma janela gera alerta quando o escore
 passa de um limiar explícito. Cada alerta é explicado pelos atributos mais raros para aquele
 usuário: para cada atributo, mede-se a fração das janelas do histórico com valor maior ou igual
-ao da janela, e entram até três atributos com essa fração abaixo de 5\%, em texto escrito para
+ao da janela, e entram até três atributos acima da mediana do usuário e com essa fração de no
+máximo 5\%, em texto escrito para
 quem analisa (\autoref{qdr:exemplo}). A explicação descreve o que mais foge do normal do
 usuário, e não a atribuição interna do modelo; quando nenhum atributo isolado é raro, o alerta informa que a
 combinação de valores é que é incomum. Alertas seguidos do mesmo usuário, separados por no
@@ -465,7 +466,8 @@ scores = detector.model.score(windows)
 Três decisões de implementação têm efeito direto nos resultados. A primeira é o limiar. Na
 avaliação, ele é o de melhor F1 na validação; no uso real, sem rótulos, é o escore acima do qual
 fica uma fração fixa das janelas do próprio histórico, ou seja, o analista diz quantos alertas
-aceita receber em um período normal. Na configuração avaliada, essa fração é de 2,13\%.
+aceita receber em um período normal. Na configuração avaliada, ela é de 2,13\%, tirada do limiar
+da validação rotulada (semente 0); em outra instalação, é escolhida pelo analista.
 
 A segunda decisão é a mais importante, e veio de um defeito. Na primeira versão (v1), os
 atributos relativos das janelas de treino eram calculados contra o histórico inteiro, que
@@ -511,10 +513,9 @@ def out_of_day_relative(history, settings):
 \legend{Fonte: Própria do autor (2026).}
 \end{blococodigo}
 
-A terceira decisão é a separação entre o sistema e o laboratório. O pacote do SACLA não importa o
-simulador nem a avaliação, e um teste de arquitetura falha se isso acontecer; os rótulos vêm só
-do manifesto, e os eventos extraídos são conferidos, usuário por usuário, com o que o executor
-fez. Todo o experimento é reproduzível pelos comandos descritos no repositório.
+A terceira decisão é a separação entre o sistema e o laboratório, garantida por um teste de
+arquitetura; os rótulos vêm só do manifesto, e os eventos extraídos são conferidos, usuário por
+usuário, com o que o executor fez.
 
 O \autoref{qdr:exemplo} acompanha uma janela real por todas as etapas, do log ao alerta. A janela
 é da semana de teste da simulação de referência, analisada pelo modelo da semente 0, e contém o
@@ -570,8 +571,7 @@ não recebe essa informação; o manifesto só é consultado na avaliação, na 
 \subsection{Resultados e discussões}
 \label{sec:resultados-e-discussoes}
 
-Os resultados aparecem na ordem em que foram obtidos. Salvo indicação contrária, os valores
-estão em porcentagem, e os do \iforest{} são a média de dez sementes do modelo.
+Salvo indicação contrária, os valores estão em porcentagem, e os do \iforest{} são a média de dez sementes do modelo.
 
 \subsubsection{Protocolo de avaliação}
 
@@ -582,7 +582,8 @@ janelas, 0,37\% anômalas), semana 3 para validação (4.684 janelas, 3,76\%) e 
 combinações de número de árvores, tamanho da subamostra, fração de atributos por árvore e uso da
 transformação logarítmica, cada uma com cinco sementes. A escolhida tem 200 árvores, 1.024
 amostras por árvore, 50\% dos atributos e transformação logarítmica, com F1 de 61,0\% na
-validação. No teste, cada uma das dez sementes do modelo usa o limiar escolhido na validação.
+validação. No teste, cada uma das dez sementes do modelo usa o seu próprio limiar, escolhido na
+validação.
 
 O \iforest{} ajustado foi comparado com três alternativas: o \textbf{IF sem rótulos}, com os
 parâmetros padrão e o limiar no quantil de 99\% dos escores do treino; as \textbf{regras de
@@ -671,7 +672,7 @@ que é volumoso ou foge da rotina: acessos fora do
 horário (91\% a 100\% dos cenários), rajadas médias e altas (82,5\% a 87,5\%) e volume alto
 médio e alto (94\% a 100\%). As intensidades baixas, desenhadas para ficar na faixa do ruído
 normal, são as mais difíceis; a rajada baixa, de três vezes a taxa normal, quase não é detectada
-por nenhum detector. As regras são imbatíveis quando um único evento já é sinal forte, como
+por nenhum detector. As regras levam vantagem quando um único evento já é sinal forte, como
 falhas de autenticação e erros de permissão. No tipo inédito, o \iforest{} detectou 37,5\%,
 40\% e 87,5\% dos cenários de intensidade baixa, média e alta, e a combinação, de 50\% a 92,5\%.
 
@@ -693,8 +694,7 @@ detectados e 422 alertas; com 5 minutos, 70,2\% e 191; com 15 minutos, 67,8\% e 
 5 minutos foi mantida como equilíbrio. Reavaliada em duas simulações novas, com outras sementes,
 a configuração congelada teve, nas três simulações, F1 de 67,2 $\pm$ 1,6 para o \iforest{} e de
 78,8 $\pm$ 4,2 para as regras (média e desvio-padrão amostral dos três resultados, cada um já
-resumido pela média das dez sementes): o modelo depende menos da simulação. O custo de
-processamento é pequeno (\autoref{qdr:ficha}); o relevante é o do registro de log no servidor.
+resumido pela média das dez sementes): o modelo depende menos da simulação.
 
 A correção dos atributos relativos elevou o F1 do \iforest{} no teste de 63,8\% para 68,1\% e a
 cobertura de 69,8\% para 75,5\%; nas três simulações, o F1 passou de 62,4\% para 67,2\%. O maior
@@ -716,9 +716,9 @@ blocos e 10.000 permutações.
 
 Os resultados de desenvolvimento se repetiram em dados novos. No agregado das cinco simulações
 confirmatórias, com intervalos de 95\% por \textit{bootstrap}, o F1 do \iforest{} foi de 66,3\%
-[63,4; 68,9], contra 67,3\% no agregado das simulações de desenvolvimento; o das regras, de
-79,1\% [76,3; 81,7]; e o do IF sem rótulos, de 43,2\% [39,9; 46,6]. A combinação detectou
-84,4\% [81,9; 86,7] dos cenários, contra 85,9\% no desenvolvimento. A \autoref{tab:hipoteses} reúne o
+[63,4; 68,9], contra 67,3\% no agregado das janelas das três simulações de desenvolvimento; o
+das regras, de 79,1\% [76,3; 81,7]; e o do IF sem rótulos, de 43,2\% [39,9; 46,6]. A combinação
+detectou 84,4\% [81,9; 86,7] dos cenários, contra 85,9\% no agregado do desenvolvimento. A \autoref{tab:hipoteses} reúne o
 resultado das hipóteses pré-registradas, inclusive as duas do tráfego não estacionário,
 apresentadas adiante.
 
@@ -750,13 +750,14 @@ apresentadas adiante.
         \legend{Nota: H1 a H3 nas cinco simulações confirmatórias, com Holm sobre as três; H4 e
         H5 nas dez sementes do tráfego não estacionário, com Holm sobre as duas. H1, H3 e H5:
         McNemar exato; H2: permutação pareada por blocos; H4: $t$ pareado sobre a diferença das
-        diferenças por semente.}
+        diferenças por semente. A e B são médias nas dez sementes; no McNemar, o cenário conta
+        como detectado pela maioria delas, e por isso os discordantes não reproduzem A $-$ B.}
     \end{minipage}
 \end{table}
 
 \textbf{H1 foi confirmada.} Em 87 dos 780 cenários, só a combinação detectou; em nenhum, só as
-regras. A combinação nunca perde um cenário das regras, por construção; o teste mostra que o
-ganho não é acaso, e o intervalo dá o seu tamanho, cerca de 11 pontos. \textbf{H2 não mostrou
+regras. A combinação nunca perde um cenário das regras, por construção, e o teste mostra que o
+ganho, de cerca de 11 pontos, não é acaso. \textbf{H2 não mostrou
 diferença}, como esperado: a precisão cai 15,9 pontos e o \textit{recall} sobe 11,4, e o F1 por janela
 fica igual. Para quem faz a triagem, a escolha é entre cerca de um alerta falso a cada cinco, com
 84,4\% dos cenários cobertos, e um a cada dezenove, com 73,5\%. \textbf{H3 não foi confirmada.}
@@ -769,7 +770,7 @@ sustenta é a complementaridade, já que a combinação detectou 76,7\% dos cen�
 
 Para medir a contribuição de cada grupo de atributos, cada grupo foi retirado do modelo, um de
 cada vez, com os hiperparâmetros congelados, em uma análise exploratória que usa só o treino e
-a validação das oito simulações. Com todos os atributos, o F1 de validação é de 64,9\%. Os atributos relativos ao histórico são o núcleo do modelo: sem eles,
+a validação das oito simulações (as três de desenvolvimento e as cinco confirmatórias). Com todos os atributos, o F1 de validação é de 64,9\%. Os atributos relativos ao histórico são o núcleo do modelo: sem eles,
 o F1 cai 17,0 pontos, em todas as oito simulações, o que sustenta a decisão de comparar cada
 usuário consigo mesmo. O horário vem em seguida, com queda de 10,9 pontos; a novidade contribui pouco, 2,6 pontos, mas sempre; e a
 origem não tem efeito mensurável, o que se explica pela pouca variação que três redes simuladas
@@ -777,17 +778,18 @@ produzem. Sem os atributos que dependem do \texttt{auto\_explain}, o F1 do model
 a cobertura cai 9,6 pontos. No sistema inteiro, em que as regras também perdem as duas regras de
 linhas, a combinação passa de 85,3\% para 70,2\% dos cenários detectados, com a perda
 concentrada em volume alto (de 89,0\% para 35,5\%) e DML incomum (de 69,5\% para 32,5\%). Os
-cerca de 10\% de latência do \texttt{auto\_explain} compram, portanto, cerca de 15 pontos de
-cobertura, justamente nos casos de extração de dados e de alteração em massa.
+cerca de 5\% de latência mediana do \texttt{auto\_explain} (\autoref{tab:custo}) e o log 19
+vezes maior compram, portanto, cerca de 15 pontos de cobertura, justamente nos casos de extração
+de dados e de alteração em massa.
 
 \subsubsection{Tráfego não estacionário}
 
 A principal ameaça à validade de dados sintéticos são usuários regulares demais. Um segundo
 pré-registro fixou, antes de qualquer simulação, um catálogo de sete mudanças legítimas de
-rotina: troca de turno, férias, pico de movimento, crescimento gradual do serviço web, trabalho
+rotina: troca de turno, férias, pico de movimento, crescimento do serviço web, trabalho
 remoto (\textit{home office}), uma nova rotina de relatório em tabelas nunca usadas e um plantão
 de fim de semana. O registro indicou, para cada mudança, o detector que ela deveria afetar. As
-janelas afetadas continuam rotuladas como normais. Dez sementes foram simuladas sem e com as mudanças.
+janelas afetadas continuam rotuladas como normais. Dez sementes rodaram com e sem as mudanças.
 
 \textbf{H4 foi confirmada} (\autoref{tab:hipoteses}). Com as mudanças, o F1 do \iforest{}
 passou de 66,2\% para 64,5\%, uma perda de 1,7 ponto com intervalo $t$ de 95\% que inclui zero
@@ -795,8 +797,9 @@ passou de 66,2\% para 64,5\%, uma perda de 1,7 ponto com intervalo $t$ de 95\% q
 $-$8,1), porque a sua precisão caiu de 94,0\% para 61,7\%; a diferença das diferenças foi de
 +14,2 pontos.
 \textbf{H5 também foi confirmada}: a combinação continua detectando cerca de 12 pontos a mais de
-cenários que as regras. Nenhum detector perdeu cobertura; as mudanças geram alarmes falsos, e
-não perda de detecção.
+cenários que as regras. Nenhum detector perdeu cobertura: as mudanças geram alarmes falsos, e a
+combinação herda os das regras: o seu F1 caiu de
+79,6\% para 65,3\% ($-$14,2 pontos, de $-$21,5 a $-$7,0), e a precisão, de 79,2\% para 56,7\%.
 
 A perda das regras vem quase toda de uma única mudança. Na troca de turno, a regra de hora nunca
 vista dispara em toda janela de um horário que o usuário não tinha no treino: 32,5\% das janelas
@@ -804,7 +807,8 @@ afetadas viram alarmes falsos, que respondem por 91\% dos alarmes falsos das reg
 mudanças, as regras são tão ou mais robustas que o \iforest{}, abaixo de 0,5\% em crescimento,
 \textit{home office}, nova rotina e plantão. O \iforest{} sofre um pouco mais nas mudanças que só
 ele enxerga, como previsto no pré-registro, mas com taxas de 0,8\% a 4,3\%, próximas da sua taxa
-de base de 1,9\%.
+de base de 1,9\%. A exceção é o pico de movimento: 11,0\% de alarmes falsos no \iforest{},
+10,0\% nas regras e 14,9\% na combinação. As férias não geram janelas.
 
 \subsubsection{Relatório explicado e ferramenta de apoio}
 
@@ -815,31 +819,26 @@ exatamente os escores do modelo avaliado, o que garante que o caminho de uso rea
 foi medido. Os seis episódios de maior escore são a rotina noturna legítima do serviço
 \textit{batch}, um por noite. A explicação mostra o motivo: o lote passou a ler entre 4.290 e
 4.619 linhas, acima do máximo do histórico (4.014), porque as tabelas de locações e pagamentos
-crescem ao longo da simulação. É uma deriva lenta dos dados, não uma anomalia de acesso, e a
-explicação permite descartá-la rapidamente.
+crescem ao longo da simulação. É deriva lenta dos dados, não acesso anômalo, e a explicação
+permite descartá-la.
 
-Fora da avaliação, foi construída uma ferramenta de apoio: um monitor que aplica o mesmo
-detector às janelas de cinco minutos assim que elas fecham, em lotes, e um painel local,
-acessível só na própria máquina, com os alertas explicados e a triagem de cada um. Nenhum
-número deste trabalho vem dessa ferramenta, e ela não altera o modelo avaliado. Na semana de teste
-reproduzida, o monitor gerou exatamente os mesmos alertas que o \texttt{sacla score} em lote:
-296 janelas, uma a mais que o relatório da avaliação, porque no uso real o limiar é definido sem
-rótulos.
+Fora da avaliação, e sem alterar o modelo, foi construída uma ferramenta de apoio: um monitor
+que aplica o detector a cada janela de cinco minutos que fecha e um painel local com os alertas
+explicados e a triagem. Na semana de teste, o monitor gerou os mesmos 296 alertas que o
+\texttt{sacla score}, um a mais que o relatório da avaliação, porque o limiar vem do histórico.
 
 \subsubsection{Discussão e ameaças à validade}
 
 Os resultados não sustentam trocar regras simples por aprendizado de máquina, e sim combinar as
-duas abordagens. Regras de limiar fixo são imbatíveis para sinais inequívocos, como falhas de
-autenticação em série e tentativas sem permissão: custam pouco, quase não erram e qualquer
-administrador as entende. O \iforest{} acrescenta o que as regras não foram escritas para ver,
+duas abordagens. Regras de limiar fixo são a melhor escolha para sinais inequívocos, como falhas de
+autenticação em série e tentativas sem permissão: custam pouco e quase não erram. O \iforest{} acrescenta o que as regras não foram escritas para ver,
 como rajadas moderadas, leituras fora do padrão e combinações incomuns de atributos, e degrada de
 forma mais suave quando a rotina muda. Uma regra de ``hora nunca vista'' é razoável enquanto os
 horários são estáveis e vira fonte de alarmes falsos assim que a escala muda. Em relação aos
 trabalhos que modelam o papel a partir da sintaxe das consultas
 \cite{kamra2008,shebaro2013,ronao2016}, o SACLA capta volume, horário, origem e falhas de
-autenticação, que não aparecem no texto de uma consulta; em contrapartida, não verifica se a
-consulta é típica do papel, o que esses trabalhos fazem. Os números não são diretamente
-comparáveis, porque cada trabalho usa dados e anomalias próprios.
+autenticação, mas não verifica se a consulta é típica do papel; os números não são comparáveis,
+porque cada trabalho usa dados próprios.
 
 As principais ameaças à validade são cinco. Os \textbf{dados sintéticos}: usuários reais variam
 mais, o que tende a reduzir a precisão de qualquer detector; o cenário com mudanças confirmou
@@ -849,7 +848,9 @@ inédito e as expectativas registradas antes dos dados mitigam, mas não elimina
 favorece as regras. A \textbf{execução sequencial}: não há concorrência real entre sessões, e as
 durações são medidas sem contenção. A \textbf{validade externa}: uma base pequena, um único SGBD
 e dez usuários, enquanto organizações reais têm centenas de usuários, credenciais compartilhadas
-por aplicações e padrões sazonais mais longos que quatro semanas. E a \textbf{validade de
+por aplicações e padrões sazonais mais longos que quatro semanas; com um décimo da prevalência
+do teste (7,2\%) e as mesmas taxas de acerto e de alarme falso, a precisão cairia para cerca de
+24\% no \iforest{} e 73\% nas regras. E a \textbf{validade de
 conclusão}: os intervalos por \textit{bootstrap} tratam as simulações como estratos fixos; no
 tipo inédito, só 35 discordantes não permitem distinguir uma diferença de nove pontos do acaso,
-e a ausência de significância não prova que os detectores sejam iguais.
+e a falta de significância não prova que sejam iguais.

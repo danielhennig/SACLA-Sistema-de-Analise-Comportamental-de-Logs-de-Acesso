@@ -5,41 +5,38 @@
 \section{Considerações finais}
 \label{sec:consideracoes}
 
-Este trabalho apresentou o SACLA, um sistema que lê o log nativo do PostgreSQL e aponta, com
-explicação, janelas de cinco minutos em que um usuário se comporta de forma atípica em relação
-ao próprio histórico, usando um único algoritmo de aprendizado não supervisionado, o \iforest{}.
+Este trabalho apresentou o SACLA, que aponta no log nativo do PostgreSQL, com explicação e com
+o \iforest{}, janelas de cinco minutos em que um usuário foge do próprio histórico.
 O problema de pesquisa perguntava se isso é possível com desempenho comparável ao de regras de
-especialista e com alertas interpretáveis. A resposta é sim, com uma ressalva importante: o
-modelo não supera as regras sozinho, mas as complementa.
+especialista e com alertas interpretáveis. Sozinho, o modelo fica cerca de 12 pontos de F1
+abaixo das regras; combinado com elas, tem o mesmo F1 e detecta mais cenários. Os alertas vêm
+explicados, mas a sua utilidade para um analista não foi avaliada com usuários reais.
 
-Os objetivos específicos foram cumpridos. O registro de log foi configurado e o seu custo
-medido, cerca de 10\% de latência mediana com o registro de linhas. O laboratório reproduz
-quatro semanas de acessos de dez usuários sobre a base Pagila, com anomalias cujos rótulos
-ficam fora do log. O \iforest{}, ajustado só na validação, obteve F1 de 68,1\% na simulação de
-referência e de 66,3\% em cinco simulações confirmatórias nunca vistas; as regras, escritas
-conhecendo os tipos de anomalia, ficaram perto de 80\%. A combinação dos dois detectou de 84\% a
-86\% dos cenários, cerca de 11 pontos a mais que as regras sozinhas, o que foi confirmado com
-teste estatístico em hipóteses registradas antes dos dados. Quando a rotina dos usuários muda
-de forma legítima, as regras perdem 15,9 pontos de F1, quase todos por causa de trocas de turno,
-e o \iforest{} perde 1,7.
+Os objetivos específicos foram cumpridos. O registro de log custa cerca de 10\% de latência
+mediana. O laboratório reproduz quatro semanas de acessos de dez usuários, com os rótulos fora
+do log. O \iforest{}, ajustado só na validação, obteve F1 de 68,1\% na simulação de referência e
+de 66,3\% em cinco simulações confirmatórias, e as regras, perto de 80\%. A combinação detectou
+de 84\% a 86\% dos cenários, de 11 a 13 pontos acima das regras, com confirmação estatística.
+Com mudanças legítimas de rotina, as regras perdem 15,9 pontos de F1, e o \iforest{}, 1,7.
 
-As contribuições do trabalho são cinco: um detector que usa só o log nativo, sem extensões de
-auditoria nem alterações no SGBD, com o custo da instrumentação medido; os atributos relativos ao
-histórico de cada usuário, calculados no treino deixando um dia de fora, sem o que as frações de
-novidade não têm efeito no modelo; os alertas explicados pelos atributos mais raros para o
-usuário e agrupados em episódios, o que tornou rápido descartar alarmes falsos como o da rotina
-\textit{batch}; um laboratório reprodutível, com ruído legítimo, anomalias em três intensidades,
-um tipo inédito e mudanças de rotina; e uma avaliação com linha de base explícita, teste usado
-uma vez, réplicas, pré-registro e relato dos resultados que não se confirmaram.
+O trabalho contribui com um detector que usa só o log nativo, com custo medido; com atributos
+relativos ao histórico calculados no treino deixando um dia de fora, sem o que a novidade não
+tem efeito no modelo; com alertas explicados e agrupados em episódios; com um laboratório
+reprodutível, com ruído, um tipo inédito e mudanças de rotina; e com uma avaliação com
+linha de base, teste fora do ajuste, réplicas, pré-registro e relato do que não se confirmou.
 
 As principais limitações são os dados sintéticos, desenhados pelo mesmo autor das regras e do
 catálogo de mudanças; a base pequena, com um único SGBD; o custo de latência do registro de
-linhas; e a saturação do escore do \iforest{} acima dos valores do treino.
+linhas; a saturação do escore do \iforest{} acima dos valores do treino; a interpretabilidade
+não avaliada com analistas, embora 280 dos 295 alertas do teste (94,9\%) citem um atributo raro;
+e a ferramenta, que alerta só pelo \iforest{}. O SACLA supõe que o log é íntegro, embora um
+superusuário possa alterá-lo, e o log, com o texto de cada comando, guarda dados pessoais e exige
+controle de acesso e prazo de retenção, como pede a LGPD.
 
 Como trabalhos futuros, o passo mais importante para a validade externa é aplicar o SACLA ao log
 de um servidor em produção, mesmo sem rótulos, e analisar os alertas com quem conhece o sistema.
 Outros caminhos são alertar pela combinação do modelo com as regras, com as regras de horário
 reaprendidas após mudanças confirmadas na triagem; reajustar o modelo periodicamente com uma
-janela móvel de histórico, o que trataria a deriva lenta dos dados; avaliar o
-\texttt{auto\_explain} com amostragem de comandos; e avaliar variantes do algoritmo com cortes de
-inclinação aleatória, que reduzem os artefatos do escore em regiões sem dados \cite{hariri2021}.
+janela móvel de histórico, o que trataria a deriva lenta dos dados; amostrar comandos no
+\texttt{auto\_explain}; e testar cortes de inclinação aleatória, que reduzem os artefatos do
+escore em regiões sem dados \cite{hariri2021}.

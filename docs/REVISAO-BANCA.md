@@ -7,7 +7,7 @@ fica fora de `docs/artigo/` para não entrar no pacote do Overleaf.
 | # | Recomendação da banca | Situação |
 |---|---|---|
 | 1 | Incluir termo de uso de IA conforme orientação da coordenação | **Parcial.** Declaração refeita pela orientação do modelo da UNIJUÍ (ferramenta, versão, finalidade e etapas) e incluída no sumário; a Metodologia nomeia a ferramenta. **Falta:** o modelo de termo da coordenação, se houver. |
-| 2 | Rever o uso da IA em "partes" do texto | **Com você.** Os trechos estão listados abaixo. Não foram reescritos pelo assistente: o objetivo é que o texto seja seu. |
+| 2 | Rever o uso da IA em "partes" do texto | **Com você.** Os trechos estão listados abaixo. Não foram reescritos pelo assistente: o objetivo é que o texto seja seu. Na seção 8, três deles mudaram porque o conteúdo estava errado ou para caber nas 35 páginas, e a redação nova também é do assistente. |
 | 3 | Incorporar a arquitetura usada nos testes | **Feito.** Subseção "Arquitetura do ambiente de testes", com o Quadro 5 (hardware e versões) e a Figura 1 (contêineres, redes e volumes). |
 | 4 | Explicar como foi calculado o desvio-padrão da Tabela 2 | **Feito.** Parágrafo após a Tabela 2, com a Equação 6, a nota da tabela atualizada e os dez valores do F1, um por semente. |
 | 5 | Incorporar as perguntas não respondidas na banca | **Feito, para revisar.** As seis perguntas da sua lista entraram no texto (seção 5 abaixo). O texto novo foi redigido com o assistente e precisa da sua reescrita. |
@@ -15,7 +15,7 @@ fica fora de `docs/artigo/` para não entrar no pacote do Overleaf.
 
 Depois das correções, o artigo foi reduzido a **35 páginas** (orientação recebida depois da
 banca). O que saiu e o que foi condensado está na seção 7. A seção 8 traz a revisão completa do
-artigo, com os pontos que ainda dependem da sua redação.
+artigo, o que foi corrigido e o que ainda depende de você.
 
 ## 1. Termo de uso de IA
 
@@ -38,18 +38,18 @@ artigo, com os pontos que ainda dependem da sua redação.
 
 | Arquivo e linha | Trecho | Marca |
 |---|---|---|
-| `docs/artigo/main.tex:185` (resumo) e o *abstract* | "Conclui-se que o modelo não substitui regras simples, mas as complementa e degrada de forma mais suave" | contraste pronto e adjetivo de efeito |
+| `docs/artigo/main.tex:187` (resumo) e o *abstract* | "Conclui-se que o modelo não substitui regras simples, mas as complementa e degrada de forma mais suave" | contraste pronto e adjetivo de efeito |
 | `docs/artigo/capitulos/01-introducao.tex:16` | "Esse limite importa porque..." | abertura retórica |
 | `docs/artigo/capitulos/01-introducao.tex:26` | "não prova um ataque, mas é o tipo de sinal que merece a atenção" | contraste pronto |
 | `docs/artigo/capitulos/01-introducao.tex:42` | "Ele **auxilia** a identificação...: um alerta indica..." | dois-pontos com a conclusão |
 | `docs/artigo/capitulos/01-introducao.tex:54` | "O diferencial do trabalho está na combinação de três elementos:" | enumeração anunciada |
-| `docs/artigo/capitulos/04-desenvolvimento.tex:465` | "Três decisões de implementação... A primeira... A segunda... A terceira" | enumeração anunciada |
-| `docs/artigo/capitulos/04-desenvolvimento.tex:630` | "mas não por ordenar mal as janelas" | contraste pronto |
-| `docs/artigo/capitulos/04-desenvolvimento.tex:674` e `:832` | "As regras são imbatíveis..." | adjetivo de efeito |
-| `docs/artigo/capitulos/04-desenvolvimento.tex:836` | "degrada de forma mais suave" | adjetivo de efeito |
-| `docs/artigo/capitulos/04-desenvolvimento.tex:844` | "As principais ameaças à validade são cinco." (condensado na seção 7) | enumeração anunciada |
-| `docs/artigo/capitulos/05-consideracoes-finais.tex:12` | "o modelo não supera as regras sozinho, mas as complementa" | contraste pronto |
-| `docs/artigo/capitulos/05-consideracoes-finais.tex:26` | "As contribuições do trabalho são cinco:" (condensado na seção 7) | enumeração anunciada |
+| `docs/artigo/capitulos/04-desenvolvimento.tex:466` | "Três decisões de implementação... A primeira... A segunda... A terceira" | enumeração anunciada |
+| `docs/artigo/capitulos/04-desenvolvimento.tex:631` | "mas não por ordenar mal as janelas" | contraste pronto |
+| `docs/artigo/capitulos/04-desenvolvimento.tex:675` e `:833` | Antes "As regras são imbatíveis..."; o adjetivo saiu na seção 8. Ainda: "custam pouco e quase não erram" (`:834`) | dois-pontos com a conclusão |
+| `docs/artigo/capitulos/04-desenvolvimento.tex:835` | "degrada de forma mais suave" | adjetivo de efeito |
+| `docs/artigo/capitulos/04-desenvolvimento.tex:843` | "As principais ameaças à validade são cinco." (condensado na seção 7) | enumeração anunciada |
+| `docs/artigo/capitulos/05-consideracoes-finais.tex:11` | Antes "o modelo não supera as regras sozinho, mas as complementa"; reescrito na seção 8 para corrigir o conteúdo, mas a redação nova também é do assistente | contraste pronto |
+| `docs/artigo/capitulos/05-consideracoes-finais.tex:22` | Antes "As contribuições do trabalho são cinco:"; condensado na seção 8 em uma frase com "com... com... com..." | enumeração |
 
 ### Texto novo desta revisão, também redigido com o assistente
 
@@ -57,9 +57,9 @@ Leia e reescreva com suas palavras. Mantenha os números, as remissões e as cit
 
 Das recomendações 3, 4 e 6:
 
-- `docs/artigo/capitulos/04-desenvolvimento.tex:219` a `:284`: subseção "Arquitetura do ambiente
+- `docs/artigo/capitulos/04-desenvolvimento.tex:218` a `:284`: subseção "Arquitetura do ambiente
   de testes", com o Quadro 5 e a Figura 1.
-- `docs/artigo/capitulos/04-desenvolvimento.tex:641` a `:665`: parágrafo do desvio-padrão, com a
+- `docs/artigo/capitulos/04-desenvolvimento.tex:642` a `:666`: parágrafo do desvio-padrão, com a
   Equação 6 e os valores de cada semente.
 - `docs/artigo/capitulos/02-metodologia.tex:34` a `:44`: último parágrafo, com a ferramenta de IA
   e o ambiente de testes.
@@ -69,17 +69,17 @@ Da recomendação 5 (perguntas da banca):
 
 - `docs/artigo/capitulos/03-referencial-teorico.tex:74` a `:98`: matriz de confusão, Equação 3
   (precisão, *recall* e F1) e por que F1 e não acurácia.
-- `docs/artigo/capitulos/04-desenvolvimento.tex:109` a `:113`: abertura de "Modelagem e
+- `docs/artigo/capitulos/04-desenvolvimento.tex:109` a `:112`: abertura de "Modelagem e
   arquitetura" (as três partes).
-- `docs/artigo/capitulos/04-desenvolvimento.tex:195` a `:217`: as seis etapas do laboratório.
+- `docs/artigo/capitulos/04-desenvolvimento.tex:194` a `:216`: as seis etapas do laboratório.
 - `docs/artigo/capitulos/04-desenvolvimento.tex:286` a `:317`: os cinco módulos, os comandos
   `fit` e `score`, o sentido das dependências e a Figura 2.
-- `docs/artigo/capitulos/04-desenvolvimento.tex:390` a `:463`: abertura da Implementação,
+- `docs/artigo/capitulos/04-desenvolvimento.tex:391` a `:464`: abertura da Implementação,
   Quadro 7 (ficha técnica) e Código 1 (treino, limiar e pontuação).
-- `docs/artigo/capitulos/04-desenvolvimento.tex:479` a `:493`: por que deixar o dia de fora.
-- `docs/artigo/capitulos/04-desenvolvimento.tex:519` a `:565`: exemplo do log ao alerta e
+- `docs/artigo/capitulos/04-desenvolvimento.tex:481` a `:495`: por que deixar o dia de fora.
+- `docs/artigo/capitulos/04-desenvolvimento.tex:520` a `:566`: exemplo do log ao alerta e
   Quadro 8.
-- `docs/artigo/capitulos/04-desenvolvimento.tex:633` a `:639`: o F1 da Tabela 2 calculado com os
+- `docs/artigo/capitulos/04-desenvolvimento.tex:634` a `:640`: o F1 da Tabela 2 calculado com os
   números da semente 0 e das regras.
 - `docs/artigo/main.tex`: siglas FN, FP, VN e VP.
 
@@ -121,8 +121,12 @@ e veja se o total continua em 35 páginas (seção 7).
     Science) no fim da referência.
   - Mesmo autor e mesmo ano com letra também na lista: as duas páginas da documentação do
     PostgreSQL saem como 2025a e 2025b, como nas citações.
-- **Siglas (NBR 14724).** "p.p." saiu, porque não aparece no texto; PCA entrou. As que ainda
-  faltam estão na seção 8, item 17.
+- **Siglas (NBR 14724).** "p.p." saiu, porque não aparece no texto. Entraram PCA, CERT, CSV,
+  HTML, IA, NVMe, RAM, SSD, UTC, WSL e YAML; a lista tem todas as 31 siglas usadas e cabe em uma
+  página, com 0,1 cm entre os itens (seção 8, item 17).
+- **Lugar.** "Santa Rosa/RS" e "Ijuí/RS" nas notas dos autores, como na capa.
+- **Referências com número de artigo.** Saito e Rehmsmeier (2015) sai como "n. 3, art.
+  e0118432", como as outras.
 - **Resumo e *abstract*.** O título ABSTRACT não fica mais sozinho no pé da página; o *abstract*
   inteiro está na página seguinte.
 - **Equação 4.** Ponto e vírgula entre os argumentos de "max(1,4826 · MAD; 1)", porque a vírgula
@@ -215,29 +219,30 @@ assistente:
 - `docs/artigo/capitulos/02-metodologia.tex:22` a `:32`: as sete etapas, que eram uma lista, e o
   parágrafo das métricas.
 - `docs/artigo/capitulos/04-desenvolvimento.tex:5` a `:13`: abertura do Desenvolvimento.
-- `docs/artigo/capitulos/04-desenvolvimento.tex:199` a `:217`: as seis etapas do laboratório,
+- `docs/artigo/capitulos/04-desenvolvimento.tex:198` a `:216`: as seis etapas do laboratório,
   agora curtas.
-- `docs/artigo/capitulos/04-desenvolvimento.tex:393` a `:435`: Quadro 7, com os tempos de cada
+- `docs/artigo/capitulos/04-desenvolvimento.tex:394` a `:436`: Quadro 7, com os tempos de cada
   etapa na linha "Desempenho".
-- `docs/artigo/capitulos/04-desenvolvimento.tex:490` a `:491` e `:514` a `:517`: fim do dia de
-  fora e da terceira decisão.
-- `docs/artigo/capitulos/04-desenvolvimento.tex:667` a `:685`: desempenho por tipo, sem as figuras.
-- `docs/artigo/capitulos/04-desenvolvimento.tex:686` a `:724`: sensibilidade e validação
+- `docs/artigo/capitulos/04-desenvolvimento.tex:492` a `:495` e `:516` a `:518`: fim do dia de
+  fora e da terceira decisão (condensada de novo na seção 8).
+- `docs/artigo/capitulos/04-desenvolvimento.tex:668` a `:686`: desempenho por tipo, sem as figuras.
+- `docs/artigo/capitulos/04-desenvolvimento.tex:687` a `:728`: sensibilidade e validação
   confirmatória, com os números da tabela que saiu.
-- `docs/artigo/capitulos/04-desenvolvimento.tex:768` a `:808`: ablação e deriva, com os números
+- `docs/artigo/capitulos/04-desenvolvimento.tex:769` a `:811`: ablação e deriva, com os números
   das tabelas que saíram.
-- `docs/artigo/capitulos/04-desenvolvimento.tex:809` a `:828`: relatório e ferramenta, sem as
+- `docs/artigo/capitulos/04-desenvolvimento.tex:813` a `:828`: relatório e ferramenta, sem as
   figuras.
-- `docs/artigo/capitulos/04-desenvolvimento.tex:844` ao fim: ameaças à validade, que eram uma
+- `docs/artigo/capitulos/04-desenvolvimento.tex:843` ao fim: ameaças à validade, que eram uma
   lista.
-- `docs/artigo/capitulos/05-consideracoes-finais.tex:26` a `:45`: contribuições, limitações e
-  trabalhos futuros.
+- `docs/artigo/capitulos/05-consideracoes-finais.tex:8` ao fim: o capítulo inteiro foi
+  condensado de novo na seção 8.
 - `docs/artigo/declaracoes/declaracao-uso-ia.tex`: a lista de etapas virou um parágrafo.
 
 ### Como manter as 35 páginas
 
 - `python tasks.py artigo` avisa ("ATENÇÃO: N páginas, acima do limite de 35") quando o PDF
-  passa do limite. Na última compilação, a página 35 tinha folga de cerca de 4 linhas.
+  passa do limite. Na última compilação (seção 8), a página 35 tinha folga de cerca de 44 pt:
+  2 linhas de texto ou 3 de referência.
 - Reescrever um trecho com mais palavras pode empurrar o texto para a página 36. Se isso
   acontecer, encurte o mesmo trecho.
 - O Overleaf usa um TeX Live mais novo que o do contêiner, e as quebras de linha podem mudar um
@@ -250,7 +255,7 @@ As 35 páginas foram relidas, os números do texto foram conferidos contra os ar
 problemas são de afirmação: o texto às vezes diz mais do que os resultados sustentam, ou omite um
 número que pesa contra a conclusão. É isso que a banca tende a perguntar.
 
-### Aplicado (só forma, sem mexer na redação)
+### Aplicado na primeira rodada (só forma, sem mexer na redação)
 
 - **Referências:** letras 2025a e 2025b também na lista, no campo `year` do `referencias.bib`.
 - **Siglas:** "p.p." saiu da lista, porque não aparece no texto. PCA entrou, e o Referencial
@@ -262,208 +267,111 @@ número que pesa contra a conclusão. É isso que a banca tende a perguntar.
 
 O registro técnico está no item 8 da D58, em `docs/decisoes.md`.
 
-### Para você resolver
+### Aplicado na segunda rodada (19/12/2026)
 
-Os caminhos abaixo são relativos a `docs/artigo/capitulos/`. "Custo" é a estimativa de linhas a
-mais no PDF. A folga da página 35 é de cerca de 4 linhas: quem acrescenta texto precisa cortar em
-outro lugar (seção 7).
+Os 32 itens da revisão foram tratados no artigo, menos os marcados como **não feito** ou
+**com você**. O PDF continua com 35 páginas, com folga de cerca de 44 pt na última (2 linhas de
+texto). O registro técnico está no item 9 da D58. Os caminhos são relativos a `docs/artigo/`.
 
 #### Importantes
 
-- [ ] **1. Resposta ao problema de pesquisa.**
-  - **Onde:** `05-consideracoes-finais.tex:12` responde "sim" a "desempenho comparável ao de
-    regras".
-  - **Problema:** o IF sozinho fica 12 pontos abaixo: F1 de 68,1 contra 80,2; na validação
-    confirmatória, −12,8 [−16,2; −9,3]. O desempenho só é comparável na combinação (H2: 79,0
-    × 79,1).
-  - **Sugestão:** a resposta honesta é "sozinho, não; combinado com as regras, sim".
-  - **Custo:** 0 a 1 linha.
-- [ ] **2. "Teste usado uma vez".**
-  - **Onde:** `01-introducao.tex:49`, `02-metodologia.tex:26` e `05-consideracoes-finais.tex:32`.
-  - **Problema:** a seção de sensibilidade (`04-desenvolvimento.tex:703`) admite que a v2 usou o
-    teste da simulação de referência pela segunda vez.
-  - **Sugestão:** "uma vez por versão, com a confirmação em cinco simulações novas".
-  - **Custo:** 0 a 1 linha em cada lugar.
-- [ ] **3. A interpretabilidade é afirmada, mas não foi medida.**
-  - **Problema:** o problema de pesquisa pergunta se os alertas são interpretáveis por um
-    analista, e a conclusão diz que sim. A evidência é um exemplo (Quadro 8) e o caso do lote
-    noturno; nenhum analista avaliou as explicações.
-  - **Sugestão:** pôr como limitação. Um número descritivo ajuda: 280 dos 295 alertas do teste
-    (94,9%) citam ao menos um atributo raro na explicação; só 15 recebem a mensagem genérica de
-    "combinação incomum" (`relatorio/alertas.csv` do experimento).
-  - **Custo:** 1 a 2 linhas.
-- [ ] **4. Deriva: a combinação também perde.**
-  - **Onde:** `04-desenvolvimento.tex:792` a `:799` mostra só o IF e as regras, e a Discussão
-    recomenda combinar os dois.
-  - **Problema:** com as mudanças de rotina, o F1 da combinação cai de 79,6 para 65,3 (−14,2
-    [−21,5; −7,0]), e a precisão, de 79,2 para 56,7 (`results/deriva/.../deriva.md`).
-  - **Sugestão:** dar o número; ele reforça o trabalho futuro de reaprender as regras de horário.
-  - **Custo:** 1 a 2 linhas.
-- [ ] **5. Os 2,13% do "uso real sem rótulos" vieram de rótulos.**
-  - **Onde:** `04-desenvolvimento.tex:465` a `:468` e o Quadro 7.
-  - **Problema:** pela D40, esse valor é a fração do treino acima do limiar escolhido na validação
-    rotulada (semente 0), e o texto o apresenta como um uso sem rótulos.
-  - **Sugestão:** dizer de onde vem o valor, e que em outro ambiente ele é um orçamento de
-    alertas escolhido pelo analista. A instalação sem rótulos se parece mais com o "IF sem
-    rótulos" da Tabela 2 (F1 de 39,3%).
-  - **Custo:** 1 linha.
+| # | Problema | O que mudou | Onde |
+|---|---|---|---|
+| 1 | A conclusão respondia "sim" ao desempenho comparável às regras, mas o IF sozinho fica 12 pontos abaixo (68,1 × 80,2; na confirmatória, −12,8 [−16,2; −9,3]) | "Sozinho, o modelo fica cerca de 12 pontos de F1 abaixo das regras; combinado com elas, tem o mesmo F1 e detecta mais cenários." | `capitulos/05-consideracoes-finais.tex:11` e `:12` |
+| 2 | "Teste usado uma vez", mas a v2 usou de novo o teste da simulação de referência | Introdução: "um protocolo em que o conjunto de teste não participe do ajuste"; Metodologia: "teste usado uma vez por versão do modelo"; contribuições: "teste fora do ajuste" | `capitulos/01-introducao.tex:49`, `capitulos/02-metodologia.tex:26`, `capitulos/05-consideracoes-finais.tex:26` |
+| 3 | A interpretabilidade era afirmada, mas não foi medida | "Os alertas vêm explicados, mas a sua utilidade para um analista não foi avaliada com usuários reais"; nas limitações, o número descritivo: 280 dos 295 alertas (94,9%) citam um atributo raro | `capitulos/05-consideracoes-finais.tex:12` e `:30` a `:31` |
+| 4 | Na deriva, faltava a perda da combinação | Em H5: o F1 da combinação caiu de 79,6% para 65,3% (−14,2 [−21,5; −7,0]), e a precisão, de 79,2% para 56,7% | `capitulos/04-desenvolvimento.tex:799` a `:802` |
+| 5 | Os 2,13% do "uso real sem rótulos" vieram de rótulos | "Na configuração avaliada, ela é de 2,13%, tirada do limiar da validação rotulada (semente 0); em outra instalação, é escolhida pelo analista." | `capitulos/04-desenvolvimento.tex:469` e `:470` |
 
 #### Números e definições
 
-- [ ] **6. Duas definições de "detectado" na validação confirmatória.**
-  - **Onde:** `04-desenvolvimento.tex:711` e `:712`, a Tabela 3 e `:757` a `:764`.
-  - **Problema:** o texto define "detectado pelo IF" pela maioria das dez sementes, que é o que
-    os testes usam. Os valores A e B da Tabela 3, porém, são a média nas dez sementes. Por isso
-    a conta não fecha:
-    - em H1, 87/780 = 11,2, e a tabela diz 10,9;
-    - em H3, (20 − 15)/60 = 8,3, e a tabela diz 9,0.
+| # | Problema | O que mudou | Onde |
+|---|---|---|---|
+| 6 | Duas definições de "detectado" na Tabela 3 | Nota da tabela: "A e B são médias nas dez sementes; no McNemar, o cenário conta como detectado pela maioria delas, e por isso os discordantes não reproduzem A − B." | `capitulos/04-desenvolvimento.tex:753` e `:754` |
+| 7 | Os 10% de latência eram atribuídos ao `auto_explain` | "Os cerca de 5% de latência mediana do `auto_explain` (Tabela 1) e o log 19 vezes maior compram..." | `capitulos/04-desenvolvimento.tex:781` |
+| 8 | Faltava o p95 da latência | "custa cerca de 10% na latência mediana e 34% no p95" | `capitulos/04-desenvolvimento.tex:98` |
+| 9 | A janela de 15 minutos teve F1 maior na validação | **Não feito.** A frase entrou e saiu por falta de espaço. Se perguntarem: o F1 por janela não é comparável entre tamanhos de janela, porque a unidade e a prevalência mudam (com 15 minutos, F1 de 68,8% com 124 de 1.968 janelas anômalas, 6,3%; `tables/sensitivity_window.csv` do experimento) | — |
+| 10 | Média das três simulações × agregado | "contra 67,3% no agregado das janelas das três simulações de desenvolvimento"; "85,9% no agregado do desenvolvimento" | `capitulos/04-desenvolvimento.tex:719` e `:721` |
+| 11 | "Oito simulações" sem explicação | "(as três de desenvolvimento e as cinco confirmatórias)" | `capitulos/04-desenvolvimento.tex:773` |
+| 12 | Parecia haver um só limiar | "cada uma das dez sementes do modelo usa o seu próprio limiar, escolhido na validação" | `capitulos/04-desenvolvimento.tex:585` |
+| 13 | Regra da explicação diferente do código | "entram até três atributos acima da mediana do usuário e com essa fração de no máximo 5%" | `capitulos/04-desenvolvimento.tex:378` |
+| 14 | "Os resultados aparecem na ordem em que foram obtidos" era falso | Frase removida | `capitulos/04-desenvolvimento.tex:573` |
+| 15 | Faltava o pico de movimento na deriva | "A exceção é o pico de movimento: 11,0% de alarmes falsos no IF, 10,0% nas regras e 14,9% na combinação. As férias não geram janelas." | `capitulos/04-desenvolvimento.tex:810` e `:811` |
+| 16 | "Cerca de 11 pontos a mais" | "de 11 a 13 pontos acima das regras" | `capitulos/05-consideracoes-finais.tex:19` |
 
-    O `hypotheses.csv` confirma: `value_a` = 0,8440 é a média, e `only_a` = 87 vem da maioria.
-  - **Sugestão:** uma frase na nota da Tabela 3.
-  - **Custo:** 1 linha.
-- [ ] **7. Custo do `auto_explain`.**
-  - **Onde:** `04-desenvolvimento.tex:780` atribui ao `auto_explain` "cerca de 10% de latência".
-  - **Problema:** os 9,5% são o custo total do registro, de 790,3 para 865,2 µs. O `auto_explain`
-    sozinho acrescenta 5,3%, de 821,9 para 865,2 µs. O custo grande dele é o volume de log: de
-    539 para 10.079 bytes por comando, 19 vezes mais
-    (`results/ambiente/bench_auto_explain__n1000x5_seed20260302.md`).
-  - **Custo:** 0.
-- [ ] **8. O p95 da latência ficou de fora.**
-  - **Onde:** `04-desenvolvimento.tex:98`, que cita só a mediana.
-  - **Problema:** na configuração adotada, o p95 sobe 34%, de 2.235,6 para 2.995,4 µs, e a média
-    sobe 19,5%, de 900,7 para 1.076,4 µs.
-  - **Custo:** 0 a 1 linha.
-- [ ] **9. Tamanho da janela.**
-  - **Onde:** `04-desenvolvimento.tex:690` a `:693`.
-  - **Problema:** na validação, a janela de 15 minutos teve F1 maior que a de 5 (68,8 contra
-    61,0; sensibilidade da v2 em `docs/decisoes.md`), e o texto não menciona isso.
-  - **Sugestão:** explicar que o F1 por janela não é comparável entre tamanhos de janela, porque
-    a unidade e a prevalência mudam.
-  - **Custo:** 1 linha.
-- [ ] **10. Média de três simulações × agregado.**
-  - **Problema:** os dois aparecem rotulados, mas é fácil confundir:
-    - 67,2 ± 1,6 é a média das três simulações (`:694`), e 67,3% é o agregado das janelas
-      (`:719`);
-    - na cobertura da combinação, 86,2% é só a simulação de referência, e 85,9% é o agregado
-      (`:721`).
-  - **Custo:** 0.
-- [ ] **11. "Oito simulações" sem explicação.**
-  - **Onde:** `04-desenvolvimento.tex:772`.
-  - **Problema:** são as 3 de desenvolvimento mais as 5 confirmatórias, e o texto não diz.
-  - **Custo:** 0.
-- [ ] **12. Limiar por semente.**
-  - **Onde:** `04-desenvolvimento.tex:585`.
-  - **Problema:** o texto diz que cada semente "usa o limiar escolhido na validação", como se
-    houvesse um só. O parágrafo do desvio-padrão diz que cada semente tem o seu.
-  - **Custo:** 0.
-- [ ] **13. Regra da explicação.**
-  - **Onde:** `04-desenvolvimento.tex:378`, que diz "fração abaixo de 5%".
-  - **Problema:** o código usa "no máximo 5%" e exige também valor acima da mediana do
-    histórico do usuário (`src/sacla/explain.py:92` a `:95`). O Quadro 7 está certo.
-  - **Custo:** 0.
-- [ ] **14. "Os resultados aparecem na ordem em que foram obtidos".**
-  - **Onde:** `04-desenvolvimento.tex:573`.
-  - **Problema:** não é verdade: a v1, mais antiga, aparece depois da v2.
-  - **Sugestão:** remover a frase.
-  - **Custo:** libera 1 linha.
-- [ ] **15. Deriva: o pico de movimento ficou de fora.**
-  - **Onde:** `04-desenvolvimento.tex:801` a `:807`, que dá as taxas de alarme falso das outras
-    mudanças.
-  - **Problema:** falta a do pico de movimento. É a maior taxa do IF (11,0%) e a segunda das
-    regras (10,0%, depois dos 32,5% da troca de turno); na combinação, 14,9%.
-  - **Também:** o catálogo tem sete mudanças, mas as férias não geram janelas, porque o usuário
-    não acessa o banco.
-  - **Custo:** 1 linha.
-- [ ] **16. "Cerca de 11 pontos a mais".**
-  - **Onde:** `05-consideracoes-finais.tex:21`.
-  - **Problema:** 11 pontos é o ganho da validação confirmatória (+10,9). Na simulação de
-    referência, o ganho foi de 13,1 pontos (86,2 contra 73,1).
-  - **Sugestão:** "de 11 a 13 pontos".
-  - **Custo:** 0.
+#### ABNT e diagramação
 
-#### ABNT e diagramação (pendentes)
-
-- [ ] **17. Siglas que ainda faltam na lista.**
-  - **Quais:** UTC, CERT, HTML, CSV, YAML, WSL, RAM, SSD e NVMe, todas usadas no texto.
-  - **Limite:** a página de siglas comporta mais 4 itens. Com 5, a lista passa para uma segunda
-    página, e o PDF fica com 36 (teste numa cópia, com duas passadas do pdflatex).
-  - **Escolha, com o orientador:**
-    - as 4 mais importantes (sugestão: UTC e CERT, que o leitor pode não conhecer, e YAML e
-      CSV);
-    - escrever por extenso as outras no texto, sem sigla;
-    - ou reduzir o espaço entre os itens da lista, o que mexe no modelo.
-- [ ] **18. Folha de aprovação:** faltam o nome do membro da banca e a data
-  (`docs/artigo/main.tex:147` e `:148`).
-- [ ] **19. Saito e Rehmsmeier (2015):** o `.bib` tem `pages = {e0118432}`, que sai como "p.
-  e0118432". Os outros artigos com número de artigo usam "art." no campo `number`, como diz o
-  cabeçalho do `.bib`.
-- [ ] **20. Declaração de IA:** a linha 19 diz "pelo autor" e a 27, "pelos autores". Pode ser
-  de propósito (as decisões são suas; a responsabilidade é dos dois autores do artigo): confira.
-- [ ] **21. Lugar:** a nota de rodapé do autor escreve "Santa Rosa-RS" (`docs/artigo/main.tex:138`);
-  a capa, "Santa Rosa/RS".
+| # | Problema | O que mudou | Onde |
+|---|---|---|---|
+| 17 | Siglas usadas no texto e fora da lista | Entraram CERT, CSV, HTML, IA, NVMe, RAM, SSD, UTC, WSL e YAML (31 no total). Para caber em uma página, o espaço entre os itens passou de 0,2 cm (o do texto) para 0,1 cm; as linhas continuam com espaçamento 1,5. **Com você:** confirme com o orientador que esse espaço é aceito | `main.tex:329` a `:367` |
+| 18 | Folha de aprovação incompleta | **Com você:** nome do membro da banca e data | `main.tex:147` e `:148` |
+| 19 | Saito e Rehmsmeier (2015) saía como "p. e0118432" | `number = {3, art. e0118432}`, sem `pages`; sai "n. 3, art. e0118432". O mesmo em Goldstein e Uchida (2016), que não é citado | `referencias.bib` |
+| 20 | Declaração: "pelo autor" × "pelos autores" | **Não mudou.** A leitura é que as decisões são suas e a responsabilidade é dos dois autores. **Com você:** confira | `declaracoes/declaracao-uso-ia.tex:19` e `:27` |
+| 21 | "Santa Rosa-RS" na nota do autor | "Santa Rosa/RS" e "Ijuí/RS", como na capa | `main.tex:138` e `:141` |
 
 #### Pontos de melhoria
 
-- [ ] **22. Endereço do repositório.**
-  - **Problema:** o texto manda o leitor ao repositório umas seis vezes, mas nunca dá o
-    endereço. Sem ele, não dá para verificar a reprodutibilidade.
-  - **Sugestão:** o remoto configurado é `github.com/danielhennig/TCC-0.1`. Se ele for público,
-    uma linha na Apresentação resolve.
-  - **Custo:** nenhum no total, porque a Apresentação tem página própria.
-- [ ] **23. Por que o Isolation Forest.**
-  - **Problema:** no corte para 35 páginas saiu a frase sobre Goldstein e Uchida (2016), a única
-    justificativa comparativa da escolha do algoritmo (está em `git show 32e73e9`).
-  - **Sugestão:** voltar com ela; a referência volta sozinha à lista quando for citada.
-  - **Custo:** cerca de 2 linhas.
-- [ ] **24. Trabalhos relacionados param em 2017.**
-  - **Problema:** a banca pode perguntar o que mudou desde então.
-  - **Sugestão:** acrescentar um ou dois trabalhos de 2019 a 2025.
-  - **Custo:** 2 a 4 linhas, mais as referências.
-- [ ] **25. Modelo de ameaça.**
-  - **Problema:** o texto não diz que o SACLA supõe que o log é íntegro. Um superusuário pode
-    mudar a configuração de log ou apagar os arquivos.
-  - **Sugestão:** uma frase nas ameaças à validade.
-  - **Custo:** 1 linha.
-- [ ] **26. LGPD do próprio log.**
-  - **Problema:** com todos os comandos registrados, o jsonlog guarda o texto completo de cada
-    comando, inclusive dados pessoais escritos nele, e o SACLA processa o comportamento dos
-    funcionários. A Introdução usa a LGPD como motivação, e o assunto fica aberto.
-  - **Sugestão:** uma frase sobre retenção e acesso ao log.
-  - **Custo:** 1 linha.
-- [ ] **27. Prevalência.**
-  - **Problema:** o teste tem 7,2% de janelas anômalas; na prática, a proporção é muito menor.
-  - **Estimativa do assistente, que não está nos resultados:** com o *recall* e a taxa de alarmes
-    falsos médios da Tabela 2 e prevalência de 0,72%, a precisão do IF cairia de 76,5% para
-    cerca de 23%, e a das regras, de 96,7% para cerca de 73%.
-  - **Sugestão:** é um argumento forte a favor das regras e da triagem humana. Se for usar,
-    gere o número com um script versionado.
-  - **Custo:** 1 a 2 linhas.
-- [ ] **28. Imagem pgvector sem explicação.**
-  - **Problema:** ela aparece no Quadro 5, num trabalho que diz não usar extensões.
-  - **Explicação:** pela D1, ela só existe porque o schema da Pagila cria a extensão `vector`;
-    o SACLA não a usa.
-  - **Custo:** 0 a 1 linha.
-- [ ] **29. Nome do contêiner.**
-  - **Onde:** `04-desenvolvimento.tex:266`.
-  - **Problema:** o contêiner `sacla` executa o simulador, e o SACLA roda no `analise`. Isso
-    confunde quem lê.
-  - **Custo:** 0.
-- [ ] **30. A ferramenta não implementa a configuração recomendada.**
-  - **Problema:** a Discussão recomenda IF ∪ regras, mas as regras existem só na avaliação.
-  - **Sugestão:** dizer isso com clareza, nas limitações ou nos trabalhos futuros.
-  - **Custo:** 1 linha.
-- [ ] **31. Classificação da pesquisa.**
-  - **Problema:** com hipóteses pré-registradas e testes estatísticos, a pesquisa não é só
-    "exploratória e descritiva".
-  - **Custo:** 0.
-- [ ] **32. Volume de log.**
-  - **Problema:** o benchmark dá cerca de 10 KB por comando, mas a simulação gerou 427 MB para
-    107.909 comandos, cerca de 4 KB por comando.
-  - **Sugestão:** mostrar o número real ou explicar a diferença.
-  - **Custo:** 0 a 1 linha.
+| # | Problema | O que mudou | Onde |
+|---|---|---|---|
+| 22 | O texto citava o repositório sem dar o endereço | Endereço na Apresentação: `github.com/danielhennig/SACLA-Sistema-de-Analise-Comportamental-de-Logs-de-Acesso` (o repositório é público; o nome antigo, `TCC-0.1`, redireciona). **Com você:** a `master` pública está no commit 8aaa99f, sem a Fase 11; publique a Fase 11 antes de entregar, para o leitor achar o que o artigo descreve | `main.tex:165` a `:168` |
+| 23 | Faltava uma justificativa comparativa para o IF | **Não feito.** A frase sobre Goldstein e Uchida (2016) que saiu no corte (`git show 32e73e9`) comparava algoritmos, mas não justificava a escolha do IF, e a conclusão que ela atribuía ao artigo não foi conferida no original. A referência continua no `.bib`, sem citação | — |
+| 24 | Os trabalhos relacionados paravam em 2017 | **Parcial.** Entrou Sallam e Bertino (2019), capítulo de revisão sobre detecção de anomalias em bancos de dados (DOI 10.1007/978-3-030-17277-0_7, conferido no Crossref e na Springer). Le e Zincir-Heywood (2021), sobre ameaça interna com conjuntos não supervisionados (DOI 10.1109/TNSM.2021.3071928), foi conferido e está no `.bib`, mas não coube | `capitulos/03-referencial-teorico.tex:134` a `:136` |
+| 25 | Faltava o modelo de ameaça | "O SACLA supõe que o log é íntegro, embora um superusuário possa alterá-lo", nas limitações da conclusão (nas ameaças à validade não coube) | `capitulos/05-consideracoes-finais.tex:32` e `:33` |
+| 26 | LGPD do próprio log | "o log, com o texto de cada comando, guarda dados pessoais e exige controle de acesso e prazo de retenção, como pede a LGPD" | `capitulos/05-consideracoes-finais.tex:33` e `:34` |
+| 27 | A prevalência do teste é alta | Na validade externa: "com um décimo da prevalência do teste (7,2%) e as mesmas taxas de acerto e de alarme falso, a precisão cairia para cerca de 24% no IF e 73% nas regras". **Correção:** a estimativa anterior deste arquivo dizia 23%; a média por semente dá 23,8% (com as médias da Tabela 2, 23,0%). A conta está na D58 | `capitulos/04-desenvolvimento.tex:851` a `:853` |
+| 28 | Imagem pgvector sem explicação | "porque o *schema* da Pagila cria a extensão `vector`, que o SACLA não usa" | `capitulos/04-desenvolvimento.tex:244` e `:245` |
+| 29 | O contêiner `sacla` executa o simulador | "O contêiner `sacla`, apesar do nome, executa o simulador" | `capitulos/04-desenvolvimento.tex:266` |
+| 30 | A ferramenta não implementa a combinação recomendada | Nas limitações: "e a ferramenta, que alerta só pelo IF"; nos trabalhos futuros já estava "alertar pela combinação do modelo com as regras" | `capitulos/05-consideracoes-finais.tex:32` e `:38` |
+| 31 | A pesquisa não era só exploratória e descritiva | "descritiva, ao medir com que precisão e cobertura isso acontece, e explicativa, ao testar hipóteses registradas antes dos dados" | `capitulos/02-metodologia.tex:11` e `:12` |
+| 32 | O benchmark dá 10 KB por comando, e a simulação, 4 KB | "gera cerca de 10 KB de log por comando nessa carga, contra cerca de 4 KB na simulação de referência" (427 MB para 107.909 comandos) | `capitulos/04-desenvolvimento.tex:98` e `:99` |
 
-Os itens 14, 16 e os de custo 0 podem ser feitos sem risco para o limite de páginas. Os itens 1,
-2, 4, 5 e 6 são os que mais importam para a banca, e cada um acrescenta uma ou duas linhas.
+#### Outros ajustes de diagramação
+
+- **Fonte dos códigos:** passou de `\small` para `\footnotesize`, o mesmo corpo da fonte reduzida
+  dos quadros e tabelas (`main.tex:87`).
+- **Quebra antes dos títulos:** o memoir põe uma penalidade negativa antes de cada título, e,
+  com o pé da página sem esticar, o LaTeX preferia quebrar a página antes de um título, deixando
+  em branco o fim da anterior (era o caso da página 26). Com `\@secpenalty=0` (`main.tex:250`),
+  a página é preenchida, e o título continua sem poder ficar sozinho no pé.
+
+#### O que saiu para caber
+
+- Desenvolvimento: a frase de roteiro de "Modelagem e arquitetura" ("As subseções seguintes
+  descrevem..."), a frase sobre o custo de processamento ("O custo de processamento é
+  pequeno..."), "Todo o experimento é reproduzível pelos comandos descritos no repositório" (o
+  endereço está agora na Apresentação), "qualquer administrador as entende" e "não perda de
+  detecção".
+- Terceira decisão (`capitulos/04-desenvolvimento.tex:516` a `:518`): saiu a explicação de que o
+  pacote do SACLA não importa o simulador nem a avaliação; fica "garantida por um teste de
+  arquitetura".
+- Ferramenta de apoio (`:825` a `:828`): saíram "acessível só na própria máquina" e "nenhum
+  número deste trabalho vem dessa ferramenta", resumidos em "Fora da avaliação, e sem alterar o
+  modelo".
+- Considerações finais: o parágrafo dos objetivos e o das contribuições, que eram listas, viraram
+  uma frase cada.
+
+#### Texto novo ou condensado nesta rodada (reescreva com suas palavras)
+
+Toda a coluna "O que mudou" das tabelas acima foi redigida pelo assistente, e também:
+
+- `capitulos/04-desenvolvimento.tex:516` a `:518` (terceira decisão), `:825` a `:828`
+  (ferramenta de apoio) e `:832` a `:841` (discussão, com "são a melhor escolha" no lugar de
+  "imbatíveis");
+- `capitulos/05-consideracoes-finais.tex:8` a `:34`: abertura, resposta ao problema, objetivos,
+  contribuições e limitações.
+
+A folga é de 2 linhas: quem reescrever com mais palavras precisa cortar no mesmo trecho.
+
+#### O que ainda depende de você
+
+- [ ] Modelo de termo de uso de IA da coordenação, se houver (recomendação 1).
+- [ ] Reescrever os trechos das seções 2 e 7 e os desta seção (recomendação 2).
+- [ ] Folha de aprovação: nome do membro da banca e data (item 18).
+- [ ] Conferir a declaração de IA, "pelo autor" e "pelos autores" (item 20).
+- [ ] Confirmar com o orientador o espaço de 0,1 cm na lista de siglas (item 17) e os pontos de
+  ABNT da seção 6.
+- [ ] Decidir se os itens 9, 23 e 24 entram; cada um custa de 1 a 3 linhas.
+- [ ] Publicar a Fase 11 no repositório público e enviar o pacote novo ao Overleaf (abaixo).
 
 ## Overleaf
 
@@ -474,3 +382,7 @@ O pacote para o Overleaf é gerado de novo por `python tasks.py artigo`, em
   enviar o pacote novo.
 - Senão, o pacote novo as apaga.
 - Depois de enviar, confira no Overleaf se o PDF tem 35 páginas.
+
+O artigo agora dá o endereço do repositório público. Para que ele mostre o que o artigo
+descreve, a branch `fase-11-correcoes-banca` precisa ser publicada e juntada à `master` (a
+`master` pública está no commit 8aaa99f).
