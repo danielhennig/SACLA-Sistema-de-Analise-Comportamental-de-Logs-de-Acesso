@@ -330,7 +330,7 @@
     \item[JSON] \textit{JavaScript Object Notation}
     \item[LGPD] Lei Geral de Proteção de Dados Pessoais
     \item[MAD] Desvio absoluto mediano (\textit{Median Absolute Deviation})
-    \item[p.p.] Pontos percentuais
+    \item[PCA] Análise de componentes principais (\textit{Principal Component Analysis})
     \item[PR-AUC] Área sob a curva precisão--\textit{recall}
     \item[RBAC] Controle de acesso baseado em papéis (\textit{Role-Based Access Control})
     \item[ROC] \textit{Receiver Operating Characteristic}
@@ -355,6 +355,14 @@
 \newpage
 
 % --- Página de Resumo e Abstract ---
+% O modelo põe o abstract logo abaixo do resumo; quando sobra pouco espaço, o título ABSTRACT fica
+% sozinho no pé da página. O \needspace (do memoir) passa o abstract para a página seguinte só
+% quando faltam linhas, sem alterar o unijui.sty.
+\patchcmd{\imprimirpaginaresumos}
+    {\begin{otherlanguage*}{english}}
+    {\needspace{6\baselineskip}\begin{otherlanguage*}{english}}
+    {}
+    {\PackageWarning{main}{nao foi possivel ajustar a quebra antes do abstract}}
 \imprimirpaginaresumos
 
 

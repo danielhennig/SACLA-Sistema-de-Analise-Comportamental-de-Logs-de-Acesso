@@ -1498,6 +1498,28 @@ nova consulta ao teste: os números novos foram lidos de resultados já versiona
    - **O que não mudou:** nenhum número, resultado ou conclusão. Não houve simulação, treino
      nem nova consulta ao teste. Os trechos condensados pelo assistente estão listados em
      `docs/REVISAO-BANCA.md` (seção 7), para o autor reescrever.
+8. **Correções mecânicas da revisão completa.** Uma releitura do artigo inteiro encontrou 32
+   pontos, listados em `docs/REVISAO-BANCA.md` (seção 8). Quatro são de forma e foram aplicados;
+   os outros mexem na redação e ficaram com o autor.
+   - **Letras do ano na lista de referências.** As duas páginas da documentação do PostgreSQL
+     têm o mesmo autor e o mesmo ano. O `abntex2-alf.bst` (v-1.9.7, TeX Live 2022) põe a letra só
+     no rótulo da citação: `format.date` imprime o campo `year` como está, e a letra
+     (`extra.label`) só entra em `label` e `year.label`. A NBR 6023 pede a letra também na lista.
+     Com `year = {2025a}` e `{2025b}` no `.bib`, a lista imprime as letras. O estilo não
+     acrescenta uma segunda letra, porque os rótulos de ano já diferem.
+   - **Siglas.** "p.p." saiu da lista, porque não aparece no texto. PCA entrou (Quadro 1), e o
+     Referencial passou a indicar a sigla ao lado de "análise de componentes principais". Outras
+     siglas usadas no texto não entraram: a página de siglas comporta mais 4 itens. Com 5, a
+     lista passa para uma segunda página, e o PDF teria 36 (teste numa cópia, com duas passadas
+     do pdflatex).
+   - **Título ABSTRACT sozinho no pé da página.** O `\imprimirpaginaresumos` do `unijui.sty` põe
+     o *abstract* logo abaixo do resumo. Em vez de alterar o modelo, o `main.tex` insere, com
+     `\patchcmd`, um `\needspace{6\baselineskip}` (do memoir) antes do resumo em inglês. O
+     *abstract* vai para a página seguinte só quando faltam linhas, e o total de páginas não
+     muda, porque o capítulo 1 já começava em página nova. Se o ajuste falhar, o LaTeX emite
+     um aviso.
+   - **Equação 4.** "max(1,4826 · MAD; 1)": ponto e vírgula entre os argumentos, porque a vírgula
+     decimal confundia a leitura.
 
 Evidência:
 - `python tasks.py artigo` gera 49 páginas (eram 41 antes do item 6), com um único aviso, o
@@ -1509,4 +1531,13 @@ Evidência:
   - a página 35 com folga de cerca de 4 linhas;
 - o texto extraído do PDF tem citações com ";", nenhum "Citado", nenhum `<http` e nenhuma
   referência quebrada ("??");
+- depois do item 8, o PDF continua com 35 páginas, com o mesmo aviso único da capa e sem
+  "??". No texto extraído:
+  - "2025a" aparece 4 vezes (3 citações e a referência) e "2025b", 2 vezes (1 citação e a
+    referência), sem "2025aa";
+  - a lista de siglas tem PCA e não tem "p.p.";
+  - a Equação 4 sai como "max(1,4826 · MADu ; 1)".
+
+  Nas páginas renderizadas, a página 10 termina no resumo e a 11 traz o título ABSTRACT e o
+  *abstract* inteiro;
 - `python tasks.py lint`: ruff e mypy sem problemas.
