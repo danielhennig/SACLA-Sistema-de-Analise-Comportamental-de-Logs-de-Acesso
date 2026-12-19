@@ -1579,6 +1579,25 @@ nova consulta ao teste: os números novos foram lidos de resultados já versiona
      e a ferramenta de apoio foram condensadas, e as Considerações finais também. A lista está na
      seção 8 de `docs/REVISAO-BANCA.md`. Nenhum número, resultado ou conclusão mudou, a não ser os
      que os itens corrigem.
+10. **Redação, banca e limite (decisões do autor, 19/12/2026).**
+    - **Membro da banca:** Prof. Gerson Battisti, na folha de aprovação. A data da banca não foi
+      informada e continua como marcador.
+    - **Trechos com marcas de texto gerado.** O autor pediu que o assistente os reescrevesse na
+      sua voz. Isso substitui a decisão do item 9 de deixar a reescrita com o autor. Saíram, no
+      artigo inteiro:
+      - as enumerações anunciadas ("três partes", "cinco módulos", "A primeira... A segunda...",
+        "são cinco");
+      - os contrastes prontos ("não X, mas Y");
+      - os dois-pontos que entregavam a conclusão;
+      - os adjetivos de efeito ("imbatíveis", "degrada de forma mais suave", "compram").
+
+      Números, remissões, citações e conclusões ficaram iguais.
+    - **Declaração de IA.** Na voz do autor, sem a nota de conferência. Continua declarando as
+      mesmas etapas: implementação, execução dos comandos, verificação das referências, e redação e
+      revisão do texto. "Versões preliminares" virou "redação e revisão", porque o texto final
+      também passou pela ferramenta. Continua dizendo que as decisões de projeto são do autor.
+    - **Limite de 35 páginas.** O autor confirmou a leitura do item 7: 35 páginas no total do
+      PDF.
 
 Evidência:
 - `python tasks.py artigo` gera 49 páginas (eram 41 antes do item 6), com um único aviso, o
@@ -1615,4 +1634,10 @@ Evidência:
 - o `.bib` tem 29 entradas, 27 delas citadas (`brasil2018` com `\cite[art.~46]`); `goldstein2016`
   e `le2021` ficam sem citação e fora da lista;
 - `python tasks.py lint`: ruff e mypy sem problemas; `python tasks.py test`: 206 testes
-  passaram.
+  passaram;
+- depois do item 10, o PDF continua com 35 páginas, com o mesmo aviso único da capa, sem "??" e
+  com folga de cerca de 44 pt na última página. Nas páginas renderizadas, a folha de aprovação
+  (página 3) traz "Prof. Gerson Battisti / Membro da Banca", e a declaração (página 33) sai com
+  o texto novo. A busca por "justamente", "imbatíve", "mais suave", "são cinco", "três
+  elementos" e "A primeira/segunda/terceira" no texto corrido não acha mais nada; "A segunda"
+  só aparece no Quadro 8 ("A segunda janela do cenário").

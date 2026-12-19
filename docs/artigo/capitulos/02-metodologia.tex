@@ -5,21 +5,21 @@
 \section{Metodologia}
 \label{sec:metodologia}
 
-Esta pesquisa é de natureza aplicada, com abordagem quantitativa e procedimento experimental:
-um sistema é construído e avaliado em laboratório, com dados gerados de forma controlada e
-métricas definidas antes da análise. Quanto aos objetivos, é exploratória, ao investigar se o
-log nativo basta para detectar acessos anômalos, descritiva, ao medir com que precisão e
-cobertura isso acontece, e explicativa, ao testar hipóteses registradas antes dos dados. Uma pesquisa bibliográfica sustenta a fundamentação e a comparação
-com os trabalhos relacionados.
+Esta pesquisa é de natureza aplicada, com abordagem quantitativa e procedimento experimental,
+pois o sistema é construído e avaliado em laboratório, com dados gerados de forma controlada e
+métricas definidas antes da análise. Quanto aos objetivos, é exploratória, porque investiga se o
+log nativo basta para detectar acessos anômalos; descritiva, porque mede a precisão e a
+cobertura da detecção; e explicativa, porque testa hipóteses registradas antes de gerar os
+dados. A fundamentação e a comparação com os trabalhos relacionados vêm de pesquisa
+bibliográfica.
 
-A escolha do experimento em laboratório decorre de uma restrição prática: não existem bases
-públicas rotuladas de acessos a bancos de dados com anomalias conhecidas, e rótulos confiáveis
-são indispensáveis para medir o desempenho de um detector. Por isso, todo acesso avaliado é
-gerado por um simulador, executado de verdade em um servidor PostgreSQL e registrado pelo
-próprio servidor, e os rótulos das anomalias ficam em um manifesto à parte, que o sistema
-avaliado nunca lê.
+O experimento foi feito em laboratório porque não existem bases públicas rotuladas de acessos a
+bancos de dados com anomalias conhecidas, e sem rótulos confiáveis não há como medir o
+desempenho de um detector. Por isso, todo acesso avaliado é gerado por um simulador, executado
+de verdade em um servidor PostgreSQL e registrado pelo próprio servidor, e os rótulos das
+anomalias ficam em um manifesto à parte, que o sistema avaliado nunca lê.
 
-O trabalho seguiu sete etapas, cada uma concluída com uma revisão antes da seguinte: revisão
+O trabalho foi dividido em sete etapas, e cada uma foi revisada antes de começar a seguinte: revisão
 bibliográfica; laboratório e instrumentação do log, com a medição do seu custo; simulação de
 usuários com rotinas e ruído legítimo e de anomalias em várias intensidades; desenvolvimento do
 SACLA; avaliação experimental, com divisão temporal em treino, validação e teste, ajuste só na

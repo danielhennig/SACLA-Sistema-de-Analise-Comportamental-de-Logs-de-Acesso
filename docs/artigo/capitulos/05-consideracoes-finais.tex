@@ -5,12 +5,12 @@
 \section{Considerações finais}
 \label{sec:consideracoes}
 
-Este trabalho apresentou o SACLA, que aponta no log nativo do PostgreSQL, com explicação e com
-o \iforest{}, janelas de cinco minutos em que um usuário foge do próprio histórico.
-O problema de pesquisa perguntava se isso é possível com desempenho comparável ao de regras de
-especialista e com alertas interpretáveis. Sozinho, o modelo fica cerca de 12 pontos de F1
-abaixo das regras; combinado com elas, tem o mesmo F1 e detecta mais cenários. Os alertas vêm
-explicados, mas a sua utilidade para um analista não foi avaliada com usuários reais.
+Este trabalho apresentou o SACLA, que usa o \iforest{} para apontar, no log nativo do
+PostgreSQL, janelas de cinco minutos em que um usuário foge do próprio histórico, e explica cada
+alerta. O problema de pesquisa perguntava se isso é possível com desempenho comparável ao de
+regras de especialista e com alertas interpretáveis. Sozinho, o modelo fica cerca de 12 pontos de
+F1 abaixo das regras; junto com elas, chega ao mesmo F1 e detecta mais cenários. Os alertas saem
+explicados, mas a utilidade das explicações para um analista não foi testada com usuários reais.
 
 Os objetivos específicos foram cumpridos. O registro de log custa cerca de 10\% de latência
 mediana. O laboratório reproduz quatro semanas de acessos de dez usuários, com os rótulos fora
@@ -19,11 +19,12 @@ de 66,3\% em cinco simulações confirmatórias, e as regras, perto de 80\%. A c
 de 84\% a 86\% dos cenários, de 11 a 13 pontos acima das regras, com confirmação estatística.
 Com mudanças legítimas de rotina, as regras perdem 15,9 pontos de F1, e o \iforest{}, 1,7.
 
-O trabalho contribui com um detector que usa só o log nativo, com custo medido; com atributos
-relativos ao histórico calculados no treino deixando um dia de fora, sem o que a novidade não
-tem efeito no modelo; com alertas explicados e agrupados em episódios; com um laboratório
-reprodutível, com ruído, um tipo inédito e mudanças de rotina; e com uma avaliação com
-linha de base, teste fora do ajuste, réplicas, pré-registro e relato do que não se confirmou.
+Como contribuição, o trabalho deixa um detector que usa só o log nativo e tem o custo medido, e
+mostra que os atributos relativos ao histórico precisam ser calculados no treino deixando um dia
+de fora, ou a novidade não tem efeito no modelo. Deixa ainda alertas explicados e agrupados em
+episódios, um laboratório reprodutível, com ruído, um tipo inédito e mudanças de rotina, e uma
+avaliação com linha de base, teste fora do ajuste, réplicas, pré-registro e relato do que não se
+confirmou.
 
 As principais limitações são os dados sintéticos, desenhados pelo mesmo autor das regras e do
 catálogo de mudanças; a base pequena, com um único SGBD; o custo de latência do registro de

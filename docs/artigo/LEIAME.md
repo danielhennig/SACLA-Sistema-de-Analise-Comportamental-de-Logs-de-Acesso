@@ -54,16 +54,11 @@ O artigo deve ter **no máximo 35 páginas** (orientação recebida na Fase 11; 
 
 ## O que falta preencher
 
-Os campos entre colchetes são do autor e não estão no repositório:
-
-- `main.tex`:
-  - `\orientador`, o segundo nome em `\autoresartigo` e a titulação do(a) orientador(a);
-  - os e-mails institucionais;
-  - `\professordabanca` e `\datadabanca`.
+- `main.tex`: `\datadabanca` (dia, mês e ano da banca).
 - `main.tex`, texto de apresentação: conferir com o(a) orientador(a).
-- `declaracoes/declaracao-uso-ia.tex`: conferir se a descrição corresponde ao uso feito e, se
-  a coordenação tiver um modelo próprio de termo, usá-lo (recomendação da banca).
-- Correções da banca ainda abertas: `docs/REVISAO-BANCA.md`.
+- `declaracoes/declaracao-uso-ia.tex`: se a coordenação tiver um modelo próprio de termo,
+  usá-lo (recomendação da banca).
+- O que falta para a entrega: seção 9 de `docs/REVISAO-BANCA.md`.
 
 ## Convenções
 

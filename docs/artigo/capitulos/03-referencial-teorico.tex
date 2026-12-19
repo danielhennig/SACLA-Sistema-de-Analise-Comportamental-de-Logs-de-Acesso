@@ -22,7 +22,7 @@ texto do comando; com \texttt{log\_min\_duration\_statement = 0}, todo comando c
 registrado; \texttt{log\_connections} e \texttt{log\_disconnections} registram conexões, e as
 falhas de autenticação são sempre registradas. O log nativo, porém, não informa quantas linhas
 um comando retornou ou alterou. Essa informação vem do módulo \texttt{auto\_explain}, que
-registra automaticamente os planos de execução \cite{postgresql2025b}: com
+registra automaticamente os planos de execução \cite{postgresql2025b}. Com
 \texttt{log\_analyze}, o plano traz a contagem real de linhas de cada nó e o nome das tabelas
 acessadas.
 
@@ -32,7 +32,7 @@ acessadas.
 \citeonline{chandola2009} definem anomalias como padrões que não estão de acordo com uma noção
 bem definida de comportamento normal, e distinguem anomalias pontuais, contextuais e coletivas.
 Um acesso às três da manhã é normal para uma rotina noturna e atípico para um atendente de
-balcão: é uma anomalia contextual, tratada neste trabalho ao comparar cada usuário com o próprio
+balcão. É uma anomalia contextual, que este trabalho trata ao comparar cada usuário com o próprio
 histórico. Como rótulos de acessos indevidos são escassos e cobrem só ataques já conhecidos, a
 abordagem não supervisionada é a mais natural. Ela enfrenta, porém, o desbalanceamento entre
 classes, a deriva do comportamento normal ao longo do tempo \cite{gama2014} e a distância entre
@@ -90,9 +90,9 @@ anomalias que geraram alerta; e o F1, a média harmônica dos dois:
 \textit{recall}, quanto das anomalias chega até essa pessoa. A média harmônica fica próxima do
 menor dos dois valores, de modo que o F1 só é alto quando ambos são altos. Por exemplo, se 7\% dos
 casos forem anomalias, um detector que alerta em todos eles tem \textit{recall} de 100\% e
-precisão de 7\%: a média aritmética seria de 53,5\%, e o F1 é de 13\%. Pelo mesmo motivo, a
-acurácia, fração dos casos classificados corretamente, não serve quando as anomalias são raras: um
-detector que nunca alerta teria 93\% de acurácia e F1 igual a zero. O F1 não usa os verdadeiros
+precisão de 7\%. A média aritmética daria 53,5\%, e o F1 fica em 13\%. Pelo mesmo motivo, a
+acurácia, fração dos casos classificados corretamente, não serve quando as anomalias são raras,
+já que um detector que nunca alerta teria 93\% de acurácia e F1 igual a zero. O F1 não usa os verdadeiros
 negativos, que são a grande maioria dos casos nessa situação. Quando o detector produz um escore,
 as áreas sob as curvas ROC e precisão--\textit{recall} (PR-AUC) o avaliam sem fixar um limiar; com
 classes desbalanceadas, a curva precisão--\textit{recall} é mais informativa \cite{saito2015}.
@@ -112,7 +112,7 @@ geração de hipóteses do seu teste e evita que a pergunta mude depois de vista
 \label{sec:trabalhos-relacionados}
 
 \textbf{Perfis por papel a partir da sintaxe.} \citeonline{kamra2008} mineram as consultas SQL
-do log de auditoria para construir perfis de acesso normal: com controle de acesso por papéis,
+do log de auditoria para construir perfis de acesso normal. Com controle de acesso por papéis,
 um classificador aponta o usuário cujas consultas não se parecem com as do seu papel; sem
 papéis, as consultas são agrupadas e os grupos fazem o papel dos perfis.
 \citeonline{shebaro2013} levam essa ideia para dentro do PostgreSQL, com atributos da árvore

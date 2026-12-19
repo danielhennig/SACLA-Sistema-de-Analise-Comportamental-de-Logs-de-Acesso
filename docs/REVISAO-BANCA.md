@@ -6,25 +6,30 @@ fica fora de `docs/artigo/` para não entrar no pacote do Overleaf.
 
 | # | Recomendação da banca | Situação |
 |---|---|---|
-| 1 | Incluir termo de uso de IA conforme orientação da coordenação | **Parcial.** Declaração refeita pela orientação do modelo da UNIJUÍ (ferramenta, versão, finalidade e etapas) e incluída no sumário; a Metodologia nomeia a ferramenta. **Falta:** o modelo de termo da coordenação, se houver. |
-| 2 | Rever o uso da IA em "partes" do texto | **Com você.** Os trechos estão listados abaixo. Não foram reescritos pelo assistente: o objetivo é que o texto seja seu. Na seção 8, três deles mudaram porque o conteúdo estava errado ou para caber nas 35 páginas, e a redação nova também é do assistente. |
+| 1 | Incluir termo de uso de IA conforme orientação da coordenação | **Feito.** Declaração no formato do modelo da UNIJUÍ (ferramenta, versão, finalidade e etapas), na voz do autor, e incluída no sumário; a Metodologia nomeia a ferramenta. Se a coordenação tiver um modelo próprio de termo, ele substitui o texto. |
+| 2 | Rever o uso da IA em "partes" do texto | **Feito** (19/12/2026, a pedido do autor). Os trechos da seção 2 e as outras marcas de texto gerado (enumerações anunciadas, contrastes prontos, dois-pontos com a conclusão, adjetivos de efeito) foram reescritos no artigo inteiro, com os mesmos números (seção 9). |
 | 3 | Incorporar a arquitetura usada nos testes | **Feito.** Subseção "Arquitetura do ambiente de testes", com o Quadro 5 (hardware e versões) e a Figura 1 (contêineres, redes e volumes). |
 | 4 | Explicar como foi calculado o desvio-padrão da Tabela 2 | **Feito.** Parágrafo após a Tabela 2, com a Equação 6, a nota da tabela atualizada e os dez valores do F1, um por semente. |
-| 5 | Incorporar as perguntas não respondidas na banca | **Feito, para revisar.** As seis perguntas da sua lista entraram no texto (seção 5 abaixo). O texto novo foi redigido com o assistente e precisa da sua reescrita. |
+| 5 | Incorporar as perguntas não respondidas na banca | **Feito.** As seis perguntas da sua lista entraram no texto (seção 5 abaixo), com a redação revista na seção 9. |
 | 6 | Usar ABNT na formatação | **Feito no que depende do autor.** Detalhes e pendências abaixo. |
 
 Depois das correções, o artigo foi reduzido a **35 páginas** (orientação recebida depois da
 banca). O que saiu e o que foi condensado está na seção 7. A seção 8 traz a revisão completa do
-artigo, o que foi corrigido e o que ainda depende de você.
+artigo e o que foi corrigido. A seção 9 traz a revisão da redação e o que falta para a entrega.
 
 ## 1. Termo de uso de IA
 
-- A declaração é **sua**: confira se as etapas e o período (outubro a dezembro de 2026)
-  correspondem ao que você fez. Arquivo: `docs/artigo/declaracoes/declaracao-uso-ia.tex`.
+- A declaração (`docs/artigo/declaracoes/declaracao-uso-ia.tex`) está na voz do autor: a
+  ferramenta foi usada como apoio, a partir dos requisitos e das decisões do autor, na
+  implementação, na execução dos comandos, na verificação das referências e na redação e
+  revisão do texto, e o conteúdo foi revisado e validado pelos autores.
 - Se a coordenação tiver um modelo próprio de termo (formulário, texto padrão ou local no
   trabalho), ele substitui ou complementa essa declaração.
 
-## 2. Trechos para reescrever com suas palavras
+## 2. Trechos com marcas de texto gerado por IA
+
+Reescritos em 19/12/2026 (seção 9). As linhas abaixo são as da versão anterior e ficam como
+registro.
 
 ### O que costuma denunciar texto gerado por IA
 
@@ -53,7 +58,7 @@ artigo, o que foi corrigido e o que ainda depende de você.
 
 ### Texto novo desta revisão, também redigido com o assistente
 
-Leia e reescreva com suas palavras. Mantenha os números, as remissões e as citações.
+Revisto na seção 9, com os números, as remissões e as citações mantidos.
 
 Das recomendações 3, 4 e 6:
 
@@ -188,9 +193,8 @@ Esses números foram medidos só nas janelas de treino; o conjunto de teste não
 
 ## 7. Limite de 35 páginas
 
-O PDF tinha 49 páginas e agora tem 35. O limite foi lido como o **total do PDF**, contando as
-11 páginas pré-textuais fixas do modelo e as referências. Se o limite não contar os apêndices ou
-os elementos pré-textuais, parte do que saiu pode voltar: pergunte ao orientador.
+O PDF tinha 49 páginas e agora tem 35. O limite é o **total do PDF**, contando as 11 páginas
+pré-textuais fixas do modelo e as referências (confirmado pelo autor em 19/12/2026).
 
 ### O que saiu do PDF (continua no repositório)
 
@@ -304,9 +308,9 @@ texto). O registro técnico está no item 9 da D58. Os caminhos são relativos a
 | # | Problema | O que mudou | Onde |
 |---|---|---|---|
 | 17 | Siglas usadas no texto e fora da lista | Entraram CERT, CSV, HTML, IA, NVMe, RAM, SSD, UTC, WSL e YAML (31 no total). Para caber em uma página, o espaço entre os itens passou de 0,2 cm (o do texto) para 0,1 cm; as linhas continuam com espaçamento 1,5. **Com você:** confirme com o orientador que esse espaço é aceito | `main.tex:329` a `:367` |
-| 18 | Folha de aprovação incompleta | **Com você:** nome do membro da banca e data | `main.tex:147` e `:148` |
+| 18 | Folha de aprovação incompleta | Nome preenchido na seção 9 (Prof. Gerson Battisti). **Falta:** a data | `main.tex:147` e `:148` |
 | 19 | Saito e Rehmsmeier (2015) saía como "p. e0118432" | `number = {3, art. e0118432}`, sem `pages`; sai "n. 3, art. e0118432". O mesmo em Goldstein e Uchida (2016), que não é citado | `referencias.bib` |
-| 20 | Declaração: "pelo autor" × "pelos autores" | **Não mudou.** A leitura é que as decisões são suas e a responsabilidade é dos dois autores. **Com você:** confira | `declaracoes/declaracao-uso-ia.tex:19` e `:27` |
+| 20 | Declaração: "pelo autor" × "pelos autores" | **Mantido de propósito** na declaração reescrita (seção 9): as decisões são do autor, e a responsabilidade, dos dois autores do artigo | `declaracoes/declaracao-uso-ia.tex:19` e `:27` |
 | 21 | "Santa Rosa-RS" na nota do autor | "Santa Rosa/RS" e "Ijuí/RS", como na capa | `main.tex:138` e `:141` |
 
 #### Pontos de melhoria
@@ -350,7 +354,7 @@ texto). O registro técnico está no item 9 da D58. Os caminhos são relativos a
 - Considerações finais: o parágrafo dos objetivos e o das contribuições, que eram listas, viraram
   uma frase cada.
 
-#### Texto novo ou condensado nesta rodada (reescreva com suas palavras)
+#### Texto novo ou condensado nesta rodada (revisto na seção 9)
 
 Toda a coluna "O que mudou" das tabelas acima foi redigida pelo assistente, e também:
 
@@ -362,16 +366,50 @@ Toda a coluna "O que mudou" das tabelas acima foi redigida pelo assistente, e ta
 
 A folga é de 2 linhas: quem reescrever com mais palavras precisa cortar no mesmo trecho.
 
-#### O que ainda depende de você
+## 9. Revisão da redação e entrega (19/12/2026)
 
-- [ ] Modelo de termo de uso de IA da coordenação, se houver (recomendação 1).
-- [ ] Reescrever os trechos das seções 2 e 7 e os desta seção (recomendação 2).
-- [ ] Folha de aprovação: nome do membro da banca e data (item 18).
-- [ ] Conferir a declaração de IA, "pelo autor" e "pelos autores" (item 20).
-- [ ] Confirmar com o orientador o espaço de 0,1 cm na lista de siglas (item 17) e os pontos de
-  ABNT da seção 6.
-- [ ] Decidir se os itens 9, 23 e 24 entram; cada um custa de 1 a 3 linhas.
-- [ ] Publicar a Fase 11 no repositório público e enviar o pacote novo ao Overleaf (abaixo).
+A pedido do autor, o assistente reescreveu os trechos com marcas de texto gerado por IA. Os
+números, as remissões e as citações não mudaram, e o PDF continua com 35 páginas (folga de cerca
+de 44 pt na última). O registro técnico está no item 10 da D58.
+
+- **Resumo e *abstract*:** "não substitui regras simples, mas as complementa e degrada de forma
+  mais suave" virou "funciona melhor junto com regras simples do que no lugar delas e perde
+  menos desempenho quando a rotina muda".
+- **Introdução:** a abertura retórica ("Esse limite importa"), o contraste do desvio de rotina,
+  os dois-pontos da frase do jsonlog e do "auxilia", e a enumeração do diferencial.
+- **Metodologia:** a classificação da pesquisa e a justificativa do laboratório, em frases
+  diretas.
+- **Referencial:** dois-pontos que encadeavam explicações (anomalia contextual, exemplo do F1,
+  acurácia, `auto_explain`, Kamra et al.).
+- **Desenvolvimento:**
+  - "O fluxo completo tem três partes", "O processamento segue cinco módulos" e "Três decisões...
+    A primeira... A segunda... A terceira" viraram texto corrido;
+  - os contrastes prontos (o IF sem rótulos, a explicação, a Discussão) e os dois-pontos com a
+    conclusão (regras, combinação, acurácia, sensibilidade, H2, H5, troca de turno);
+  - "compram, portanto,... justamente" na ablação e "imbatíveis"/"degrada de forma mais suave"
+    na Discussão;
+  - as ameaças à validade deixaram de ser anunciadas como "cinco".
+- **Considerações finais:** a abertura e as contribuições, que eram uma enumeração com "com...
+  com... com...".
+- **Declaração de IA:** na voz do autor, sem a nota de conferência; o conteúdo é o mesmo.
+
+**Nome da banca:** Prof. Gerson Battisti, na folha de aprovação (`docs/artigo/main.tex:147`). O
+título acadêmico (Me. ou Dr.) não foi informado; se houver, acrescente-o como no orientador.
+
+**Limite:** 35 páginas no total do PDF, confirmado pelo autor.
+
+### O que falta para entregar
+
+- [ ] **Data da banca** na folha de aprovação (`docs/artigo/main.tex:148`, hoje
+  "XX de XXX de XXXX").
+- [ ] Modelo de termo de IA da coordenação, se houver.
+- [ ] Ler o PDF final (`data/artigo/SACLA-artigo.pdf`) e mudar o que não soar como você. A folga
+  é de 2 linhas: se um trecho crescer, corte no mesmo parágrafo.
+- [ ] Com o orientador: o espaço de 0,1 cm na lista de siglas e os pontos de ABNT que vêm do
+  modelo (seção 6).
+- [ ] Enviar o pacote novo ao Overleaf e conferir as 35 páginas lá (abaixo).
+- [ ] Publicar a Fase 11 no repositório público, para o endereço da Apresentação mostrar o que o
+  artigo descreve.
 
 ## Overleaf
 
