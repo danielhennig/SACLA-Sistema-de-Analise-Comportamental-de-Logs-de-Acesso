@@ -1598,6 +1598,10 @@ nova consulta ao teste: os números novos foram lidos de resultados já versiona
       também passou pela ferramenta. Continua dizendo que as decisões de projeto são do autor.
     - **Limite de 35 páginas.** O autor confirmou a leitura do item 7: 35 páginas no total do
       PDF.
+    - **Sigla no resumo.** A NBR 6028 pede que a sigla seja definida na primeira vez que aparece
+      no resumo, que é lido sozinho. O resumo passou a trazer "SACLA (Sistema de Análise
+      Comportamental de Logs de Acesso)". O *abstract* traz o nome em português, em itálico, com
+      a tradução. O resumo continua inteiro na página 10, e o *abstract*, na 11.
 
 Evidência:
 - `python tasks.py artigo` gera 49 páginas (eram 41 antes do item 6), com um único aviso, o

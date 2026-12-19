@@ -171,8 +171,9 @@
 % --- Resumo e Abstract ---
 \resumoemportugues{%
    Muitos acessos indevidos a bancos de dados são feitos por quem já tem credenciais
-   válidas, o que limita o alcance do controle de acesso. Este trabalho apresenta o SACLA,
-   um sistema que lê o log nativo do PostgreSQL e aponta, com explicação, janelas de cinco
+   válidas, o que limita o alcance do controle de acesso. Este trabalho apresenta o SACLA
+   (Sistema de Análise Comportamental de Logs de Acesso), que lê o log nativo do PostgreSQL
+   e aponta, com explicação, janelas de cinco
    minutos em que um usuário se comporta de forma atípica em relação ao próprio histórico,
    usando o \textit{Isolation Forest}, um algoritmo de aprendizado de máquina não supervisionado. A
    avaliação foi feita em um laboratório reprodutível, com PostgreSQL 18, a base Pagila,
@@ -194,8 +195,9 @@
 
 \resumoemingles{
    Many improper database accesses are made by people who already hold valid credentials,
-   which limits what access control can achieve. This work presents SACLA, a system that
-   reads the native PostgreSQL log and points out, with an explanation, five-minute windows
+   which limits what access control can achieve. This work presents SACLA (\textit{Sistema de
+   Análise Comportamental de Logs de Acesso}, or Behavioral Analysis System for Access Logs),
+   which reads the native PostgreSQL log and points out, with an explanation, five-minute windows
    in which a user behaves unusually compared with their own history, using Isolation
    Forest, an unsupervised machine learning algorithm. The evaluation was carried out in a
    reproducible laboratory, with PostgreSQL 18, the Pagila database, ten simulated users and

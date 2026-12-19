@@ -398,6 +398,9 @@ título acadêmico (Me. ou Dr.) não foi informado; se houver, acrescente-o como
 
 **Limite:** 35 páginas no total do PDF, confirmado pelo autor.
 
+**Sigla SACLA:** além da Introdução e da lista de siglas, agora também vem por extenso no resumo e
+no *abstract* (NBR 6028: siglas do resumo definidas na primeira vez que aparecem).
+
 ### O que falta para entregar
 
 - [x] **Data da banca** na folha de aprovação (`docs/artigo/main.tex:148`): 16 de dezembro de
