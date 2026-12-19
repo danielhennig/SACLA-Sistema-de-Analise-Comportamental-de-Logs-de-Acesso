@@ -5,9 +5,7 @@
 \section{Desenvolvimento}
 \label{sec:desenvolvimento}
 
-Esta seção descreve o objeto do estudo: os requisitos do SACLA e a instrumentação do log, a
-arquitetura do laboratório e do sistema, as decisões de implementação e os resultados da
-avaliação. As decisões técnicas, com fonte e evidência, estão registradas no repositório do
+As decisões técnicas desta seção, com fonte e evidência, estão registradas no repositório do
 projeto, no arquivo \texttt{docs/decisoes.md}.
 
 %-------------------------------------------------------------------------------
@@ -17,9 +15,7 @@ projeto, no arquivo \texttt{docs/decisoes.md}.
 \label{sec:analise-e-requisitos}
 
 O problema de pesquisa impõe requisitos ao sistema e à forma de avaliá-lo, resumidos no
-\autoref{qdr:requisitos}. Os dois primeiros delimitam a fonte de dados e a unidade de análise;
-os três seguintes, o uso real, em que não há rótulos e a decisão cabe a uma pessoa; os dois
-últimos, a validade da avaliação.
+\autoref{qdr:requisitos}.
 
 \begin{quadro}[htb]
     \centering
@@ -64,14 +60,12 @@ O servidor é o PostgreSQL 18.6, em Docker, a partir de uma imagem fixada por
 desde a versão 15, entrega campos tipados sem expressões regulares sobre texto livre
 \cite{postgresql2025a}. A base de dados é a Pagila, uma adaptação da base de exemplo Sakila que
 modela uma locadora de filmes, com 15 tabelas, entre elas 51.805 locações e 999 clientes
-\cite{pagila2026}. O SACLA é escrito em Python 3.13, com pandas 3.0 e scikit-learn 1.9.1
-\cite{pedregosa2011}, e todo o processamento roda em contêineres com as dependências
-congeladas.
+\cite{pagila2026}.
 
 O registro de log adotado usa os parâmetros descritos no Referencial Teórico, com
 \texttt{log\_timezone = 'UTC'}, \texttt{compute\_query\_id = on}, que dá a cada comando um
 identificador do seu formato, e o \texttt{auto\_explain} com \texttt{log\_analyze = on},
-\texttt{log\_timing = off} e saída em JSON; a configuração completa está no Apêndice A. Do plano
+\texttt{log\_timing = off} e saída em JSON; a configuração completa está no repositório. Do plano
 saem as linhas retornadas, as linhas afetadas por \texttt{INSERT}, \texttt{UPDATE} e
 \texttt{DELETE} e as tabelas acessadas. A conferência com o cliente mostrou contagens idênticas,
 por exemplo 51.805 linhas no plano e no cliente para uma leitura completa da tabela de
@@ -102,8 +96,7 @@ repetida cinco vezes em ordem rotativa para cada configuração (\autoref{tab:cu
 \end{table}
 
 A configuração adotada custa cerca de 10\% na latência mediana e gera cerca de 10~KB de log por
-comando. Medições anteriores variaram alguns pontos percentuais, então os valores devem ser
-lidos como ordem de grandeza. O JSON foi preferido ao texto, apesar do volume maior, porque
+comando. O JSON foi preferido ao texto, apesar do volume maior, porque
 entrega tabelas e contagens como campos; esse custo é a principal limitação prática do registro
 de linhas, e a ablação, adiante, mede o que se perde sem ele.
 
@@ -113,33 +106,19 @@ de linhas, e a ablação, adiante, mede o que se perde sem ele.
 \subsection{Modelagem e arquitetura}
 \label{sec:modelagem-e-arquitetura}
 
-A \autoref{fig:fluxo} mostra o fluxo completo, que tem três partes. O laboratório gera a agenda de
-acessos de usuários e anomalias, executa os comandos em um servidor PostgreSQL real e guarda os
-rótulos em um manifesto à parte. O servidor grava o \textit{jsonlog}, que é a única entrada do
-SACLA. A avaliação compara os alertas do SACLA com o manifesto, que só ela lê. As subseções
-seguintes descrevem o laboratório, o ambiente em que os testes rodaram e a arquitetura do SACLA.
-
-\begin{figure}[htb]
-    \centering
-    \begin{minipage}{\textwidth}
-        \caption{\label{fig:fluxo}Fluxo do experimento: do simulador ao relatório}
-        \includegraphics[width=\textwidth]{figuras/04-desenvolvimento/fluxo.png}
-        \par
-        \legend{Fonte: Própria do autor (2026).}
-    \end{minipage}
-\end{figure}
+O fluxo completo tem três partes. O laboratório gera a agenda de acessos de usuários e
+anomalias, executa os comandos em um servidor PostgreSQL real e guarda os rótulos em um
+manifesto à parte. O servidor grava o \textit{jsonlog}, que é a única entrada do SACLA. A
+avaliação compara os alertas do SACLA com o manifesto, que só ela lê. As subseções seguintes
+descrevem o laboratório, o ambiente em que os testes rodaram e a arquitetura do SACLA.
 
 \subsubsection{Laboratório de simulação}
 
 O laboratório tem 10 usuários em 5 papéis, cada um com privilégios mínimos concedidos por
 \texttt{GRANT} (\autoref{qdr:perfis}). As ações de cada usuário chegam como um processo de
 Poisson, com taxa que varia de um dia para outro, e cada ação se traduz em um ou mais comandos
-SQL sorteados de um catálogo de consultas realistas sobre a Pagila. Cada usuário tem um gerador
-aleatório próprio, derivado da semente da simulação e do seu nome, de modo que mudar um usuário
-não altera o tráfego dos demais. A origem varia porque o contêiner que executa a simulação está
-em três redes Docker (local, de aplicação e externa), e cada conexão escolhe a rede de acordo
-com o perfil. Para que nenhuma anomalia fosse separável por um único atributo trivial, o tráfego
-normal inclui ruído legítimo: erros de digitação, senhas digitadas errado, tentativas
+SQL sorteados de um catálogo de consultas realistas sobre a Pagila. Para que nenhuma anomalia
+fosse separável por um único atributo trivial, o tráfego normal inclui ruído legítimo: erros de digitação, senhas digitadas errado, tentativas
 ocasionais em tabelas sem permissão, hora extra, uma extração semanal grande dos analistas e a
 rotina noturna volumosa do serviço \textit{batch}.
 
@@ -213,75 +192,37 @@ mais 12 do tipo inédito.
     \end{minipage}
 \end{quadro}
 
-Quatro semanas de atividade não podem ser executadas em tempo real. Por isso, a agenda é gerada
-em tempo simulado e executada depois, em sequência. O comando \texttt{simulate} faz as seis etapas
-abaixo; os números são os da simulação de referência (semente 42, 28 dias):
+Quatro semanas de atividade não podem ser executadas em tempo real. Por isso, o comando
+\texttt{simulate} gera a agenda em tempo simulado e a executa depois, em sequência, em seis
+etapas (números da simulação de referência, semente 42, 28 dias):
 
 \begin{enumerate}[label=\alph*)]
-    \item \textbf{agenda normal}: para cada usuário interativo e cada dia, o simulador sorteia o
-          horário de início e de fim do turno, a divisão em sessões, a rede de origem e a taxa de
-          ações do dia; dentro de cada sessão, as ações chegam como um processo de Poisson
-          (\autoref{lst:poisson}). O serviço web tem conexões recicladas a cada hora, e o serviço
-          \textit{batch}, uma rotina diária. Cada ação vira um ou mais comandos do catálogo, com
-          parâmetros sorteados entre identificadores válidos da Pagila;
-    \item \textbf{anomalias}: os 266 cenários são encaixados na agenda dentro do período a que
-          pertencem (treino, validação ou teste), no horário que o tipo pede (dentro de uma
-          sessão normal, fora do horário do usuário ou a qualquer hora) e longe de outros
-          cenários do mesmo usuário. O manifesto registra, para cada cenário, usuário, tipo,
-          intensidade, rede, início, fim e número de comandos. A agenda completa tem 110.738
-          eventos: 107.909 comandos, 1.048 conexões, 1.048 desconexões e 733 falhas de
-          \textit{login};
-    \item \textbf{execução}: o executor abre uma conexão real para cada sessão, como o usuário
-          simulado e pela rede Docker do seu perfil, e envia cada comando precedido de um
-          comentário \texttt{/* simlab:e=<id> */} com um identificador opaco do evento, no mesmo
-          formato para tráfego normal e anômalo; as falhas de \textit{login} usam uma senha
-          errada. Os eventos rodaram em 100,6 segundos, cerca de 1.100 por segundo, e os únicos
-          erros foram os previstos: 324 de permissão e 127 de sintaxe;
-    \item \textbf{coleta}: o trecho do \textit{jsonlog} gravado durante a execução, com 427 MB
-          (21 MB comprimido), é copiado para a pasta da execução;
-    \item \textbf{remapeamento}: cada linha recebe o horário simulado do seu evento. O evento é
-          encontrado pelo comentário, que é então removido, pela sessão, nas linhas de conexão e
-          desconexão, ou pela ordem de execução, nas falhas de \textit{login}. O log remapeado tem
-          exatamente o formato do \textit{jsonlog} original;
+    \item \textbf{agenda normal}: para cada usuário e dia, o simulador sorteia o turno, as
+          sessões, a rede de origem e a taxa de ações; dentro de cada sessão, as ações chegam
+          como um processo de Poisson, e cada uma vira comandos do catálogo, com parâmetros
+          válidos da Pagila;
+    \item \textbf{anomalias}: os 266 cenários são encaixados no período e no horário que o
+          tipo pede e registrados no manifesto; a agenda completa tem 110.738 eventos, 107.909
+          deles comandos;
+    \item \textbf{execução}: cada sessão abre uma conexão real, como o usuário simulado e pela
+          rede do seu perfil, e cada comando leva o comentário \texttt{/* simlab:e=<id> */},
+          com um identificador opaco do evento; a execução levou 100,6 segundos, e os únicos
+          erros foram os previstos;
+    \item \textbf{coleta}: o trecho do \textit{jsonlog} gravado na execução (427 MB) é copiado
+          para a pasta da execução;
+    \item \textbf{remapeamento}: cada linha recebe o horário simulado do seu evento e perde o
+          comentário, mantendo o formato do \textit{jsonlog} original;
     \item \textbf{verificação}: nenhuma das 207.769 linhas de cliente ficou sem evento, a ordem
-          cronológica foi preservada, os 266 cenários do manifesto são coerentes com o log, e as
-          contagens de linhas dos planos coincidiram com as recebidas pelo cliente em 94.174
-          comparações.
+          foi preservada, e os 266 cenários do manifesto são coerentes com o log.
 \end{enumerate}
-
-\begin{blococodigo}[htb]
-\begin{lstlisting}[language=Python, caption={Ações de uma sessão como processo de Poisson (laboratório, behavior.py)}, label={lst:poisson}]
-def _poisson_actions(self, session, rate_per_hour):
-    """Ações em processo de Poisson não homogêneo."""
-    # maior taxa da sessão, avaliada a cada 15 minutos
-    peak = max(rate_per_hour(t) for t in range(
-        session.start_ms, session.end_ms, MS_PER_HOUR // 4))
-    if peak <= 0:
-        return
-    t = float(session.start_ms)
-    while True:
-        # intervalo exponencial até a próxima ação candidata
-        t += self.rng.expovariate(peak / MS_PER_HOUR)
-        if t >= session.end_ms:
-            return
-        # afinamento: aceita com probabilidade taxa(t) / pico
-        if self.rng.random() <= rate_per_hour(int(t)) / peak:
-            self._action(session, int(t),
-                         pick_weighted(self.rng, self.b.actions))
-\end{lstlisting}
-\vspace{-0.5\baselineskip}
-\legend{Fonte: Própria do autor (2026).}
-\end{blococodigo}
 
 \subsubsection{Arquitetura do ambiente de testes}
 \label{sec:ambiente-testes}
 
 Todos os testes rodaram em um único computador, descrito no \autoref{qdr:ambiente}. O ambiente é
 definido por um arquivo do Docker Compose no repositório do projeto, com cada imagem fixada por
-versão e por resumo criptográfico (\textit{digest}), e pode ser recriado pelos comandos do
-Apêndice B. No Windows, o Docker Desktop executa os contêineres em uma máquina virtual Linux do
-WSL 2, com a configuração padrão: os 16 processadores lógicos do computador e cerca de metade da
-memória.
+versão e por resumo criptográfico (\textit{digest}), e pode ser recriado pelos comandos descritos
+nele.
 
 \begin{quadro}[htb]
     \centering
@@ -320,8 +261,8 @@ memória.
 \end{quadro}
 
 A \autoref{fig:arquitetura-testes} mostra os três contêineres que participam do experimento. O
-contêiner \texttt{db} executa o PostgreSQL com a base Pagila e a configuração de log do
-Apêndice A; ele grava o \textit{jsonlog} no volume \texttt{pglogs} e os dados no volume
+contêiner \texttt{db} executa o PostgreSQL com a base Pagila e a configuração de log adotada;
+ele grava o \textit{jsonlog} no volume \texttt{pglogs} e os dados no volume
 \texttt{pgdata}. O contêiner \texttt{sacla} executa o simulador: conecta-se ao banco como cada
 usuário simulado, pela rede Docker que o perfil do usuário indica (local, de aplicação ou
 externa), e por isso o IP de origem registrado no log varia como em uma rede real. Esse
@@ -329,12 +270,11 @@ contêiner também lê o \textit{jsonlog}, só para leitura, remapeia os horári
 execução na pasta do projeto: o log remapeado, única entrada do SACLA, e o manifesto com os
 rótulos. O contêiner \texttt{analise} usa a mesma imagem Python, mas não tem acesso ao banco: lê o
 log remapeado e o manifesto, executa o SACLA e a avaliação e grava os resultados, que são
-versionados no repositório junto com o \textit{commit} que os gerou. Os contêineres do monitor,
-do painel e da geração dos documentos não participam da avaliação.
+versionados no repositório junto com o \textit{commit} que os gerou.
 
 \begin{figure}[htb]
     \centering
-    \begin{minipage}{\textwidth}
+    \begin{minipage}{0.85\textwidth}
         \caption{\label{fig:arquitetura-testes}Arquitetura do ambiente de testes: computador,
         máquina virtual, contêineres, redes e volumes}
         \includegraphics[width=\textwidth]{figuras/04-desenvolvimento/arquitetura_testes.png}
@@ -361,14 +301,12 @@ O sistema é usado em dois passos, pelos comandos \texttt{sacla fit} e \texttt{s
 modelo, define o limiar e grava tudo em um único arquivo, o detector. O \texttt{score} lê um
 período novo, calcula os atributos das suas janelas contra os históricos gravados, aplica o modelo
 e o limiar e gera o relatório. A avaliação chama esses mesmos módulos. As dependências de código
-têm um só sentido: os pacotes do laboratório,
-da avaliação e do painel importam o \texttt{sacla}, e o \texttt{sacla} não importa nenhum deles.
-Assim, o sistema não tem como usar os rótulos ou a agenda da simulação, que não existiriam em um
-log real.
+têm um só sentido: os outros pacotes importam o \texttt{sacla}, que não importa nenhum deles e,
+assim, não tem como usar os rótulos ou a agenda da simulação.
 
 \begin{figure}[htb]
     \centering
-    \begin{minipage}{\textwidth}
+    \begin{minipage}{0.85\textwidth}
         \caption{\label{fig:arquitetura-sacla}Arquitetura do SACLA: pacotes, módulos e arquivos}
         \includegraphics[width=\textwidth]{figuras/04-desenvolvimento/arquitetura_sacla.png}
         \par
@@ -437,10 +375,9 @@ com a transformação $\ln(1+x)$ nas contagens. O escore é o oposto de \texttt{
 modo que valores maiores indicam janelas mais atípicas, e uma janela gera alerta quando o escore
 passa de um limiar explícito. Cada alerta é explicado pelos atributos mais raros para aquele
 usuário: para cada atributo, mede-se a fração das janelas do histórico com valor maior ou igual
-ao da janela, e entram até três atributos com essa fração abaixo de 5\%. O texto é escrito para
-quem analisa, por exemplo ``linhas retornadas (soma): 112.507 (acima do máximo do histórico;
-mediana 61, máximo 10.072)''. A explicação descreve o que mais foge do normal do usuário, e não a
-atribuição interna do modelo; quando nenhum atributo isolado é raro, o alerta informa que a
+ao da janela, e entram até três atributos com essa fração abaixo de 5\%, em texto escrito para
+quem analisa (\autoref{qdr:exemplo}). A explicação descreve o que mais foge do normal do
+usuário, e não a atribuição interna do modelo; quando nenhum atributo isolado é raro, o alerta informa que a
 combinação de valores é que é incomum. Alertas seguidos do mesmo usuário, separados por no
 máximo uma janela, formam um \textbf{episódio}, que é a unidade examinada pelo analista.
 
@@ -463,15 +400,12 @@ resumido, o código que treina o modelo, define o limiar e pontua um período no
             \textbf{Item} & \textbf{Descrição} \\
             \hline
             Entrada & arquivos do \textit{jsonlog} do PostgreSQL (\texttt{.json} ou
-            \texttt{.json.gz}), com a configuração de log do Apêndice A \\
+            \texttt{.json.gz}), com a configuração de log adotada \\
             \hline
             Saída & relatório em HTML e tabelas CSV de alertas, episódios e usuários \\
             \hline
             Comandos & \texttt{sacla fit}, que aprende com um período normal; \texttt{sacla score},
             que analisa um período novo; e \texttt{sacla monitor}, da ferramenta de apoio \\
-            \hline
-            Janelas e atributos & 5 minutos por usuário, alinhadas ao relógio; 28 atributos
-            (\autoref{qdr:atributos}) \\
             \hline
             Modelo & \iforest{} do scikit-learn, com 200 árvores, 1.024 janelas por árvore, 50\%
             dos atributos por árvore e $\ln(1+x)$ nas contagens \\
@@ -479,11 +413,9 @@ resumido, o código que treina o modelo, define o limiar e pontua um período no
             Limiar & na avaliação, o de maior F1 na validação (0,5332 na semente 0); no uso real,
             o que deixa 2,13\% das janelas do histórico acima dele \\
             \hline
-            Explicação e episódios & até 3 atributos acima da mediana do usuário e atingidos por
-            no máximo 5\% das janelas do seu histórico; alertas do mesmo usuário separados por até
-            uma janela formam um episódio \\
-            \hline
-            Configuração & arquivo \texttt{config/sacla.yaml} \\
+            Explicação e episódios & até 3 atributos acima da mediana e atingidos por no máximo 5\%
+            das janelas do histórico do usuário; alertas separados por até uma janela formam um
+            episódio \\
             \hline
             Código & Python 3.13; 3.029 linhas: leitura (189), eventos (393), atributos (348),
             modelo (138), explicação e relatório (513), orquestração, comandos e configuração
@@ -493,7 +425,8 @@ resumido, o código que treina o modelo, define o limiar e pontua um período no
             formatação automática \\
             \hline
             Desempenho & 4 semanas de log, com 207.769 linhas de cliente, em cerca de 10 segundos
-            no ambiente do \autoref{qdr:ambiente} \\
+            no ambiente do \autoref{qdr:ambiente} (5,7~s de leitura, 3,5~s de agregação, 0,17~s
+            de treino e 0,6~s de relatório) \\
             \hline
         \end{tabular}
         \legend{Fonte: Própria do autor (2026).}
@@ -508,29 +441,22 @@ forest = IsolationForest(
     n_estimators=params.n_estimators,  # 200 árvores
     max_samples=params.max_samples,    # 1024 janelas por árvore
     max_features=params.max_features,  # 50% dos atributos
-    contamination="auto",
-    random_state=seed,
-)
+    contamination="auto", random_state=seed)
 forest.fit(feature_matrix(train, params.log1p, log1p_features))
-
 # model.py: escore de cada janela (maior = mais atípica)
 def score(self, frame):
     matrix = feature_matrix(frame, self.params.log1p,
                             self.log1p_features)
     return -self.forest.score_samples(matrix)
-
 # pipeline.py, sacla fit: limiar que deixa 2,13% das janelas
 # do histórico acima dele
 train_scores = np.sort(model.score(train))
 threshold = float(np.quantile(
     train_scores, 1 - detector_settings.train_alert_rate))
-
 # pipeline.py, sacla score: período novo contra os históricos
 windows = features_with_baselines(events, settings,
                                   detector.baselines)
 scores = detector.model.score(windows)
-return build_report(windows, scores,
-                    detector.model.threshold, ...)
 \end{lstlisting}
 \vspace{-0.5\baselineskip}
 \legend{Fonte: Própria do autor (2026).}
@@ -539,9 +465,7 @@ return build_report(windows, scores,
 Três decisões de implementação têm efeito direto nos resultados. A primeira é o limiar. Na
 avaliação, ele é o de melhor F1 na validação; no uso real, sem rótulos, é o escore acima do qual
 fica uma fração fixa das janelas do próprio histórico, ou seja, o analista diz quantos alertas
-aceita receber em um período normal. Na configuração avaliada, essa fração é de 2,13\%. Os
-comandos \texttt{sacla fit} e \texttt{sacla score} aplicam esse fluxo a qualquer
-\textit{jsonlog}, sem rótulos e sem o laboratório.
+aceita receber em um período normal. Na configuração avaliada, essa fração é de 2,13\%.
 
 A segunda decisão é a mais importante, e veio de um defeito. Na primeira versão (v1), os
 atributos relativos das janelas de treino eram calculados contra o histórico inteiro, que
@@ -563,9 +487,8 @@ das 77 janelas desse dia ainda encontraria o IP nas outras 76 e não teria nada 
 todas têm IP inédito, como teriam se esse dia estivesse no teste. Em todo o treino, deixar só a
 janela de fora daria uma única janela com IP inédito; deixar o dia de fora dá 83. O dia é a menor
 unidade que separa essas janelas, já que os turnos dos usuários interativos terminam antes da
-meia-noite; deixar mais tempo de fora reduziria o histórico, que no treino tem só 14 dias. Além
-dos IPs, 13 janelas de treino passaram a ter formato de consulta inédito e 2, tabela inédita, e
-forçar cada fração a 1 muda o escore em até 0,076. A regra vale para os seis atributos relativos:
+meia-noite; deixar mais tempo de fora reduziria o histórico, que no treino tem só 14 dias. Com
+a correção, forçar cada fração a 1 muda o escore em até 0,076. A regra vale para os seis atributos relativos:
 na v1, o $z$ robusto e a raridade da hora das janelas de treino também eram menores do que seriam
 para uma janela nova, porque a própria janela entrava no cálculo.
 
@@ -591,9 +514,7 @@ def out_of_day_relative(history, settings):
 A terceira decisão é a separação entre o sistema e o laboratório. O pacote do SACLA não importa o
 simulador nem a avaliação, e um teste de arquitetura falha se isso acontecer; os rótulos vêm só
 do manifesto, e os eventos extraídos são conferidos, usuário por usuário, com o que o executor
-fez. O código tem 206 testes automatizados, verificação estática de tipos e formatação
-automática, e todo o experimento é reproduzível pelos comandos do Apêndice B. Outros trechos do
-código estão no Apêndice D.
+fez. Todo o experimento é reproduzível pelos comandos descritos no repositório.
 
 O \autoref{qdr:exemplo} acompanha uma janela real por todas as etapas, do log ao alerta. A janela
 é da semana de teste da simulação de referência, analisada pelo modelo da semente 0, e contém o
@@ -674,8 +595,8 @@ a sinaliza. As regras foram escritas conhecendo os seis tipos de anomalia, o que
 
 \subsubsection{Teste na simulação de referência}
 
-A \autoref{tab:teste} e a \autoref{fig:comparacao} mostram os quatro detectores na semana de
-teste da simulação de referência, na versão corrigida (v2).
+A \autoref{tab:teste} mostra os quatro detectores na semana de teste da simulação de
+referência, na versão corrigida (v2).
 
 \begin{table}[htb]
     \centering
@@ -696,22 +617,11 @@ teste da simulação de referência, na versão corrigida (v2).
         \end{tabular*}
         \legend{Fonte: Própria do autor (2026).}
         \legend{Nota: média $\pm$ desvio-padrão amostral nas dez sementes do modelo
-        (\autoref{eq:desvio}; valores por semente no Apêndice C); as regras são determinísticas.
+        (\autoref{eq:desvio}); as regras são determinísticas.
         FP: média de falsos positivos, em janelas. A prevalência de janelas anômalas, 7,2\%, é a
         PR-AUC de um detector aleatório.}
     \end{minipage}
 \end{table}
-
-\begin{figure}[htb]
-    \centering
-    \begin{minipage}{0.85\textwidth}
-        \caption{\label{fig:comparacao}Desempenho dos detectores no teste da simulação de
-        referência}
-        \includegraphics[width=\textwidth]{figuras/04-desenvolvimento/comparacao_detectores.png}
-        \par
-        \legend{Fonte: Própria do autor (2026).}
-    \end{minipage}
-\end{figure}
 
 O \iforest{} ajustado obteve F1 de 68,1\%, com PR-AUC de 0,700, quase dez vezes a prevalência.
 As regras tiveram F1 maior, 80,2\%, sustentado por uma precisão de 96,7\%: apenas oito falsos
@@ -744,12 +654,11 @@ mostra a média $\bar{x}$ e o desvio-padrão amostral $s$:
     \label{eq:desvio}
 \end{equation}
 
-\noindent No F1, os dez valores vão de 63,6\% (semente 7) a 70,5\% (semente 2), com média de
-68,1\% e $s = 2{,}0$ pontos percentuais; os valores de cada semente estão no Apêndice C
-(\autoref{tab:sementes}). O divisor $n-1$ (correção de Bessel) evita subestimar a variância com
-uma amostra pequena; com divisor $n$, o desvio do F1 seria de 1,9 ponto. O IF sem rótulos segue o
-mesmo cálculo, também com dez sementes. Na combinação, cada semente une os alertas do seu
-\iforest{} aos das regras; como as regras são determinísticas, todo o desvio vem do modelo. As
+\noindent No F1, os valores das sementes 0 a 9 foram 67,4; 68,3; 70,5; 68,7; 67,6; 68,0; 69,8;
+63,6; 70,0 e 67,2\%, com média de 68,1\% e $s = 2{,}0$ pontos percentuais. O divisor $n-1$
+(correção de Bessel) evita subestimar a variância com uma amostra pequena; com divisor $n$, o
+desvio do F1 seria de 1,9 ponto. O IF sem rótulos segue o mesmo cálculo; na combinação, cada
+semente une os alertas do seu \iforest{} aos das regras; como as regras são determinísticas, todo o desvio vem do modelo. As
 colunas FP, ROC-AUC e PR-AUC mostram só a média; no IF ajustado, os desvios são de 16,0 janelas
 (de 32 a 87 falsos positivos), 0,003 e 0,017. Esse desvio não mede a variação entre conjuntos de
 dados, que aparece na reavaliação em três simulações e na validação confirmatória, com cinco
@@ -757,8 +666,8 @@ simulações novas.
 
 \subsubsection{Desempenho por tipo de anomalia}
 
-A \autoref{fig:tipo-intensidade} detalha a fração de cenários detectados por tipo e
-intensidade. O \iforest{} detecta bem o que é volumoso ou foge da rotina: acessos fora do
+A fração de cenários detectados depende do tipo e da intensidade. O \iforest{} detecta bem o
+que é volumoso ou foge da rotina: acessos fora do
 horário (91\% a 100\% dos cenários), rajadas médias e altas (82,5\% a 87,5\%) e volume alto
 médio e alto (94\% a 100\%). As intensidades baixas, desenhadas para ficar na faixa do ruído
 normal, são as mais difíceis; a rajada baixa, de três vezes a taxa normal, quase não é detectada
@@ -766,36 +675,13 @@ por nenhum detector. As regras são imbatíveis quando um único evento já é s
 falhas de autenticação e erros de permissão. No tipo inédito, o \iforest{} detectou 37,5\%,
 40\% e 87,5\% dos cenários de intensidade baixa, média e alta, e a combinação, de 50\% a 92,5\%.
 
-\begin{figure}[htb]
-    \centering
-    \begin{minipage}{0.8\textwidth}
-        \caption{\label{fig:tipo-intensidade}Cenários detectados no teste, por tipo e
-        intensidade}
-        \includegraphics[width=\textwidth]{figuras/04-desenvolvimento/deteccao_tipo_intensidade.png}
-        \par
-        \legend{Fonte: Própria do autor (2026).}
-    \end{minipage}
-\end{figure}
-
-A \autoref{fig:if-regras} classifica cada cenário de teste conforme quem o detectou. Os que só
-o \iforest{} detecta concentram-se em rajadas (8), acessos fora do horário (4), volume alto (4)
-e no tipo inédito (4); os que só as regras detectam, em falhas de autenticação (6), DML incomum
+Entre os cenários de teste, os que só o \iforest{} detecta concentram-se em rajadas (8), acessos
+fora do horário (4), volume alto (4) e no tipo inédito (4); os que só as regras detectam, em falhas de autenticação (6), DML incomum
 (4) e erros de permissão (4). Os dois detectores acertam em lugares diferentes, o que explica o
 ganho da combinação. Parte da vantagem das regras vem da limitação do \iforest{} citada no
 Referencial Teórico: os cortes ficam dentro da faixa de valores do treino, e uma janela com 300
 comandos, quando o máximo do treino era 8, percorre as árvores como uma janela de 8 comandos.
 As regras comparam diretamente com o máximo do usuário e não têm esse limite.
-
-\begin{figure}[htb]
-    \centering
-    \begin{minipage}{0.9\textwidth}
-        \caption{\label{fig:if-regras}Cenários de teste detectados pelo \iforest{}, pelas regras,
-        por ambos ou por nenhum}
-        \includegraphics[width=\textwidth]{figuras/04-desenvolvimento/cenarios_if_regras.png}
-        \par
-        \legend{Fonte: Própria do autor (2026).}
-    \end{minipage}
-\end{figure}
 
 \subsubsection{Sensibilidade, robustez, custo e a correção dos atributos}
 
@@ -807,15 +693,13 @@ detectados e 422 alertas; com 5 minutos, 70,2\% e 191; com 15 minutos, 67,8\% e 
 5 minutos foi mantida como equilíbrio. Reavaliada em duas simulações novas, com outras sementes,
 a configuração congelada teve, nas três simulações, F1 de 67,2 $\pm$ 1,6 para o \iforest{} e de
 78,8 $\pm$ 4,2 para as regras (média e desvio-padrão amostral dos três resultados, cada um já
-resumido pela média das dez sementes): o modelo depende menos da simulação. O SACLA processa as quatro
-semanas de log, com 207.769 linhas de cliente, em cerca de 10 segundos (5,7~s de leitura, 3,5~s
-de agregação, 0,17~s de treino e 0,6~s de relatório); o custo relevante é o do registro de log
-no servidor.
+resumido pela média das dez sementes): o modelo depende menos da simulação. O custo de
+processamento é pequeno (\autoref{qdr:ficha}); o relevante é o do registro de log no servidor.
 
 A correção dos atributos relativos elevou o F1 do \iforest{} no teste de 63,8\% para 68,1\% e a
 cobertura de 69,8\% para 75,5\%; nas três simulações, o F1 passou de 62,4\% para 67,2\%. O maior
-ganho foi no tipo inédito de intensidade alta, de 55\% para 87,5\% dos cenários. As regras não
-mudaram, porque usam só atributos absolutos e horas. O defeito foi encontrado sem olhar o
+ganho foi no tipo inédito de intensidade alta, de 55\% para 87,5\% dos cenários. O defeito foi
+encontrado sem olhar o
 desempenho e o protocolo não mudou, mas a v2 usou o teste da simulação de referência pela
 segunda vez. A validação confirmatória responde a esse uso duplo.
 
@@ -828,38 +712,15 @@ de Holm, no agregado das cinco semanas de teste; um cenário conta como detectad
 quando o é em ao menos metade das dez sementes do modelo. Os intervalos de 95\% vêm de
 \textit{bootstrap} percentil com 2.000 reamostragens, estratificado por simulação, com blocos
 usuário--dia para as métricas por janela e cenários para a cobertura; a permutação usa os mesmos
-blocos e 10.000 permutações. As simulações de desenvolvimento, reavaliadas pelo mesmo código,
-reproduziram os números publicados, com diferença máxima de $5{,}6 \times 10^{-17}$.
+blocos e 10.000 permutações.
 
-\begin{table}[htb]
-    \centering
-    \ABNTEXfontereduzida
-    \setlength{\tabcolsep}{3pt}
-    \begin{minipage}{\textwidth}
-        \caption{\label{tab:confirmatorio}Desempenho no agregado das simulações confirmatórias}
-        \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr}
-            \toprule
-            \textbf{Detector} & \textbf{Precisão} & \textbf{\textit{Recall}} & \textbf{F1} &
-            \textbf{Cenários} & \textbf{Tipo inédito} \\
-            \midrule
-            IF ajustado      & 74,6 [71,4; 78,0] & 59,6 [56,2; 62,8] & 66,3 [63,4; 68,9] & 69,0 [65,9; 71,9] & 50,7 [39,3; 62,0] \\
-            IF sem rótulos   & 71,7 [66,8; 76,7] & 30,9 [28,0; 34,1] & 43,2 [39,9; 46,6] & 37,5 [34,6; 40,6] & 19,3 [12,3; 26,7] \\
-            Regras           & 94,7 [93,0; 96,2] & 67,9 [63,9; 71,6] & 79,1 [76,3; 81,7] & 73,5 [70,4; 76,5] & 41,7 [30,0; 53,3] \\
-            IF $\cup$ regras & 78,8 [75,9; 81,6] & 79,3 [76,5; 82,1] & 79,0 [76,9; 81,2] & 84,4 [81,9; 86,7] & 76,7 [68,0; 85,3] \\
-            \bottomrule
-        \end{tabular*}
-        \legend{Fonte: Própria do autor (2026).}
-        \legend{Nota: entre colchetes, intervalo de confiança de 95\% por \textit{bootstrap}
-        estratificado por simulação.}
-    \end{minipage}
-\end{table}
-
-Os resultados de desenvolvimento se repetiram em dados novos (\autoref{tab:confirmatorio}): o F1
-do \iforest{} foi de 66,3\%, contra 67,3\% no agregado das simulações de desenvolvimento, e a
-combinação detectou 84,4\% dos cenários, contra 85,9\%. A \autoref{tab:hipoteses} reúne o
+Os resultados de desenvolvimento se repetiram em dados novos. No agregado das cinco simulações
+confirmatórias, com intervalos de 95\% por \textit{bootstrap}, o F1 do \iforest{} foi de 66,3\%
+[63,4; 68,9], contra 67,3\% no agregado das simulações de desenvolvimento; o das regras, de
+79,1\% [76,3; 81,7]; e o do IF sem rótulos, de 43,2\% [39,9; 46,6]. A combinação detectou
+84,4\% [81,9; 86,7] dos cenários, contra 85,9\% no desenvolvimento. A \autoref{tab:hipoteses} reúne o
 resultado das hipóteses pré-registradas, inclusive as duas do tráfego não estacionário,
-apresentadas adiante, e a \autoref{fig:confirmatorio-diferencas} mostra as diferenças entre
-detectores.
+apresentadas adiante.
 
 \begin{table}[htb]
     \centering
@@ -893,20 +754,6 @@ detectores.
     \end{minipage}
 \end{table}
 
-\begin{figure}[htb]
-    \centering
-    \begin{minipage}{0.9\textwidth}
-        \caption{\label{fig:confirmatorio-diferencas}Diferenças entre detectores no agregado
-        confirmatório}
-        \includegraphics[width=\textwidth]{figuras/04-desenvolvimento/confirmatorio_diferencas.png}
-        \par
-        \legend{Fonte: Própria do autor (2026).}
-        \legend{Nota: em pontos percentuais, com intervalo de 95\% por \textit{bootstrap}
-        pareado. Pontos cheios: hipóteses pré-registradas, com o p ajustado por Holm; vazios:
-        diferenças só descritivas.}
-    \end{minipage}
-\end{figure}
-
 \textbf{H1 foi confirmada.} Em 87 dos 780 cenários, só a combinação detectou; em nenhum, só as
 regras. A combinação nunca perde um cenário das regras, por construção; o teste mostra que o
 ganho não é acaso, e o intervalo dá o seu tamanho, cerca de 11 pontos. \textbf{H2 não mostrou
@@ -921,45 +768,17 @@ sustenta é a complementaridade, já que a combinação detectou 76,7\% dos cen�
 \subsubsection{Ablação de atributos}
 
 Para medir a contribuição de cada grupo de atributos, cada grupo foi retirado do modelo, um de
-cada vez, com os hiperparâmetros congelados. A análise é exploratória e usa só o treino e a
-validação das oito simulações disponíveis; o teste nunca é usado. Com todos os atributos, o F1 de
-validação é de 64,9\% e a cobertura, de 73,0\% (\autoref{tab:ablacao}).
-
-\begin{table}[htb]
-    \centering
-    \ABNTEXfontereduzida
-    \setlength{\tabcolsep}{4pt}
-    \begin{minipage}{\textwidth}
-        \caption{\label{tab:ablacao}Variação ao retirar cada grupo de atributos do \iforest{}
-        (validação)}
-        \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrr}
-            \toprule
-            \textbf{Grupo retirado} & \textbf{$\Delta$ F1} & \textbf{$\Delta$ PR-AUC} &
-            \textbf{$\Delta$ cenários} & \textbf{F1 pior em} \\
-            \midrule
-            relativos ao histórico & $-$17,0 [$-$19,4; $-$14,7] & $-$0,201 & $-$4,8 [$-$8,5; $-$1,2] & 8 de 8 \\
-            horário                & $-$10,9 [$-$12,7; $-$9,1]  & $-$0,129 & $-$1,6 [$-$5,4; +2,3]  & 8 de 8 \\
-            novidade               & $-$2,6 [$-$4,2; $-$1,0]    & $-$0,029 & $-$4,0 [$-$5,2; $-$2,9] & 8 de 8 \\
-            origem                 & $-$0,9 [$-$2,6; +0,9]      & $-$0,012 & $-$2,2 [$-$4,8; +0,4]  & 6 de 8 \\
-            dependentes do \texttt{auto\_explain} & +0,1 [$-$1,3; +1,5] & +0,017 & $-$9,6 [$-$12,7; $-$6,6] & 5 de 8 \\
-            \bottomrule
-        \end{tabular*}
-        \legend{Fonte: Própria do autor (2026).}
-        \legend{Nota: $\Delta$ = variante $-$ completo, em pontos percentuais (PR-AUC em
-        unidades); entre colchetes, intervalo $t$ de 95\% entre as oito simulações.}
-    \end{minipage}
-\end{table}
-
-Os atributos relativos ao histórico são o núcleo do modelo: sem eles, o F1 cai 17 pontos, em
-todas as simulações, o que sustenta a decisão de comparar cada usuário consigo mesmo. O horário
-vem em seguida; a novidade contribui pouco, mas sempre; e a origem não tem efeito mensurável, o
-que se explica pela pouca variação que três redes simuladas produzem. Sem os atributos que
-dependem do \texttt{auto\_explain}, o F1 do modelo não muda, mas a cobertura cai. No sistema
-inteiro, em que as regras também perdem as duas regras de linhas, a combinação passa de 85,3\%
-para 70,2\% dos cenários detectados, com a perda concentrada em volume alto (de 89,0\% para
-35,5\%) e DML incomum (de 69,5\% para 32,5\%). Os cerca de 10\% de latência do
-\texttt{auto\_explain} compram, portanto, cerca de 15 pontos de cobertura, justamente nos casos
-de extração de dados e de alteração em massa.
+cada vez, com os hiperparâmetros congelados, em uma análise exploratória que usa só o treino e
+a validação das oito simulações. Com todos os atributos, o F1 de validação é de 64,9\%. Os atributos relativos ao histórico são o núcleo do modelo: sem eles,
+o F1 cai 17,0 pontos, em todas as oito simulações, o que sustenta a decisão de comparar cada
+usuário consigo mesmo. O horário vem em seguida, com queda de 10,9 pontos; a novidade contribui pouco, 2,6 pontos, mas sempre; e a
+origem não tem efeito mensurável, o que se explica pela pouca variação que três redes simuladas
+produzem. Sem os atributos que dependem do \texttt{auto\_explain}, o F1 do modelo não muda, mas
+a cobertura cai 9,6 pontos. No sistema inteiro, em que as regras também perdem as duas regras de
+linhas, a combinação passa de 85,3\% para 70,2\% dos cenários detectados, com a perda
+concentrada em volume alto (de 89,0\% para 35,5\%) e DML incomum (de 69,5\% para 32,5\%). Os
+cerca de 10\% de latência do \texttt{auto\_explain} compram, portanto, cerca de 15 pontos de
+cobertura, justamente nos casos de extração de dados e de alteração em massa.
 
 \subsubsection{Tráfego não estacionário}
 
@@ -967,51 +786,17 @@ A principal ameaça à validade de dados sintéticos são usuários regulares de
 pré-registro fixou, antes de qualquer simulação, um catálogo de sete mudanças legítimas de
 rotina: troca de turno, férias, pico de movimento, crescimento gradual do serviço web, trabalho
 remoto (\textit{home office}), uma nova rotina de relatório em tabelas nunca usadas e um plantão
-de fim de semana. O registro indicou, para cada mudança, o detector que ela deveria afetar,
-inclusive algumas que só o \iforest{} enxerga. As janelas afetadas continuam rotuladas como
-normais, e o plano sorteado fica em um arquivo à parte, usado só na análise. Dez sementes foram
-simuladas sem e com as mudanças.
+de fim de semana. O registro indicou, para cada mudança, o detector que ela deveria afetar. As
+janelas afetadas continuam rotuladas como normais. Dez sementes foram simuladas sem e com as mudanças.
 
-\begin{table}[htb]
-    \centering
-    \ABNTEXfontereduzida
-    \setlength{\tabcolsep}{4pt}
-    \begin{minipage}{\textwidth}
-        \caption{\label{tab:deriva}Desempenho sem e com mudanças legítimas de rotina}
-        \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrr}
-            \toprule
-            \textbf{Detector} & \textbf{F1 sem $\rightarrow$ com} & \textbf{Perda de F1 [IC 95\%]} &
-            \textbf{Precisão sem $\rightarrow$ com} & \textbf{Cenários sem $\rightarrow$ com} \\
-            \midrule
-            IF ajustado      & 66,2 $\rightarrow$ 64,5 & $-$1,7 [$-$4,1; +0,7]   & 75,6 $\rightarrow$ 72,1 & 70,0 $\rightarrow$ 71,0 \\
-            IF sem rótulos   & 41,2 $\rightarrow$ 37,8 & $-$3,4 [$-$6,8; $-$0,0] & 70,0 $\rightarrow$ 64,6 & 36,8 $\rightarrow$ 36,1 \\
-            Regras           & 80,0 $\rightarrow$ 64,1 & $-$15,9 [$-$23,7; $-$8,1] & 94,0 $\rightarrow$ 61,7 & 74,7 $\rightarrow$ 74,4 \\
-            IF $\cup$ regras & 79,6 $\rightarrow$ 65,3 & $-$14,2 [$-$21,5; $-$7,0] & 79,2 $\rightarrow$ 56,7 & 85,4 $\rightarrow$ 86,1 \\
-            \bottomrule
-        \end{tabular*}
-        \legend{Fonte: Própria do autor (2026).}
-        \legend{Nota: média nas dez sementes de simulação; intervalo $t$ de 95\%.}
-    \end{minipage}
-\end{table}
-
-\textbf{H4 foi confirmada} (\autoref{tab:deriva}). O \iforest{} perdeu 1,7 ponto de F1, com
-intervalo que inclui zero, e as regras perderam 15,9; a diferença das diferenças foi de +14,2
-pontos. Com as mudanças, o F1 das regras (64,1\%) cai ao nível do \iforest{} (64,5\%).
+\textbf{H4 foi confirmada} (\autoref{tab:hipoteses}). Com as mudanças, o F1 do \iforest{}
+passou de 66,2\% para 64,5\%, uma perda de 1,7 ponto com intervalo $t$ de 95\% que inclui zero
+($-$4,1 a +0,7), e o das regras, de 80,0\% para 64,1\%, uma perda de 15,9 pontos ($-$23,7 a
+$-$8,1), porque a sua precisão caiu de 94,0\% para 61,7\%; a diferença das diferenças foi de
++14,2 pontos.
 \textbf{H5 também foi confirmada}: a combinação continua detectando cerca de 12 pontos a mais de
 cenários que as regras. Nenhum detector perdeu cobertura; as mudanças geram alarmes falsos, e
-não perda de detecção. A \autoref{fig:deriva-alarmes} mostra onde estão esses alarmes.
-
-\begin{figure}[htb]
-    \centering
-    \begin{minipage}{0.9\textwidth}
-        \caption{\label{fig:deriva-alarmes}Alarmes falsos nas janelas de teste afetadas por cada
-        mudança de rotina}
-        \includegraphics[width=\textwidth]{figuras/04-desenvolvimento/deriva_alarmes.png}
-        \par
-        \legend{Fonte: Própria do autor (2026).}
-        \legend{Nota: nas férias o usuário não acessa o banco, então não há janelas afetadas.}
-    \end{minipage}
-\end{figure}
+não perda de detecção.
 
 A perda das regras vem quase toda de uma única mudança. Na troca de turno, a regra de hora nunca
 vista dispara em toda janela de um horário que o usuário não tinha no treino: 32,5\% das janelas
@@ -1031,36 +816,15 @@ foi medido. Os seis episódios de maior escore são a rotina noturna legítima d
 \textit{batch}, um por noite. A explicação mostra o motivo: o lote passou a ler entre 4.290 e
 4.619 linhas, acima do máximo do histórico (4.014), porque as tabelas de locações e pagamentos
 crescem ao longo da simulação. É uma deriva lenta dos dados, não uma anomalia de acesso, e a
-explicação permite descartá-la rapidamente (\autoref{fig:relatorio}).
-
-\begin{figure}[htb]
-    \centering
-    \begin{minipage}{0.62\textwidth}
-        \caption{\label{fig:relatorio}Trecho do relatório de anomalias em HTML}
-        \includegraphics[width=\textwidth]{figuras/04-desenvolvimento/relatorio.png}
-        \par
-        \legend{Fonte: Própria do autor (2026).}
-    \end{minipage}
-\end{figure}
+explicação permite descartá-la rapidamente.
 
 Fora da avaliação, foi construída uma ferramenta de apoio: um monitor que aplica o mesmo
 detector às janelas de cinco minutos assim que elas fecham, em lotes, e um painel local,
-acessível só na própria máquina, com os alertas explicados e a triagem de cada um (em análise,
-suspeito confirmado ou falso positivo), mostrado na \autoref{fig:painel}. Nenhum número deste
-trabalho vem dessa ferramenta, e ela não altera o modelo avaliado. Na semana de teste
+acessível só na própria máquina, com os alertas explicados e a triagem de cada um. Nenhum
+número deste trabalho vem dessa ferramenta, e ela não altera o modelo avaliado. Na semana de teste
 reproduzida, o monitor gerou exatamente os mesmos alertas que o \texttt{sacla score} em lote:
 296 janelas, uma a mais que o relatório da avaliação, porque no uso real o limiar é definido sem
 rótulos.
-
-\begin{figure}[htb]
-    \centering
-    \begin{minipage}{0.9\textwidth}
-        \caption{\label{fig:painel}Tela de alertas do painel local}
-        \includegraphics[width=\textwidth]{figuras/04-desenvolvimento/painel.png}
-        \par
-        \legend{Fonte: Própria do autor (2026).}
-    \end{minipage}
-\end{figure}
 
 \subsubsection{Discussão e ameaças à validade}
 
@@ -1077,23 +841,15 @@ autenticação, que não aparecem no texto de uma consulta; em contrapartida, n�
 consulta é típica do papel, o que esses trabalhos fazem. Os números não são diretamente
 comparáveis, porque cada trabalho usa dados e anomalias próprios.
 
-As principais ameaças à validade são as seguintes:
-
-\begin{enumerate}[label=\alph*)]
-    \item \textbf{dados sintéticos}: usuários reais variam mais, o que tende a reduzir a
-          precisão de qualquer detector; o cenário com mudanças confirmou isso para as regras,
-          mas o catálogo de mudanças também foi escrito pelo autor;
-    \item \textbf{mesmo autor nos dois lados}: anomalias, atributos e regras foram desenhados
-          pela mesma pessoa; o tipo inédito e as expectativas registradas antes dos dados
-          mitigam, mas não eliminam, esse viés, que favorece as regras;
-    \item \textbf{execução sequencial}: não há concorrência real entre sessões, e as durações
-          são medidas sem contenção;
-    \item \textbf{validade externa}: uma base pequena, um único SGBD e dez usuários;
-          organizações reais têm centenas de usuários, credenciais compartilhadas por aplicações
-          e padrões sazonais mais longos que quatro semanas;
-    \item \textbf{validade de conclusão}: os intervalos por \textit{bootstrap} tratam as
-          simulações como estratos fixos e medem a incerteza das janelas e dos cenários; a
-          variação entre simulações entra no teste $t$ de H4. No tipo inédito, só 35
-          discordantes não permitem distinguir uma diferença de nove pontos do acaso, e a
-          ausência de significância não prova que os detectores sejam iguais.
-\end{enumerate}
+As principais ameaças à validade são cinco. Os \textbf{dados sintéticos}: usuários reais variam
+mais, o que tende a reduzir a precisão de qualquer detector; o cenário com mudanças confirmou
+isso para as regras, mas o catálogo de mudanças também foi escrito pelo autor. O \textbf{mesmo
+autor nos dois lados}: anomalias, atributos e regras foram desenhados pela mesma pessoa; o tipo
+inédito e as expectativas registradas antes dos dados mitigam, mas não eliminam, esse viés, que
+favorece as regras. A \textbf{execução sequencial}: não há concorrência real entre sessões, e as
+durações são medidas sem contenção. A \textbf{validade externa}: uma base pequena, um único SGBD
+e dez usuários, enquanto organizações reais têm centenas de usuários, credenciais compartilhadas
+por aplicações e padrões sazonais mais longos que quatro semanas. E a \textbf{validade de
+conclusão}: os intervalos por \textit{bootstrap} tratam as simulações como estratos fixos; no
+tipo inédito, só 35 discordantes não permitem distinguir uma diferença de nove pontos do acaso,
+e a ausência de significância não prova que os detectores sejam iguais.

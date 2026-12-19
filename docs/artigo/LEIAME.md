@@ -27,12 +27,29 @@ NBR 10520:2023 (ver Convenções e a D58 de `docs/decisoes.md`). O conteúdo é 
 |---|---|
 | `main.tex` | dados do trabalho, resumo, abstract, siglas e a ordem dos capítulos |
 | `capitulos/01-introducao.tex` a `05-consideracoes-finais.tex` | texto, na estrutura do modelo |
-| `apendices/apendice-a.tex` a `apendice-d.tex` | configuração de log, reprodução do experimento, resultados por semente e trechos do código do SACLA |
+| `apendices/apendice-a.tex` a `apendice-d.tex` | configuração de log, reprodução do experimento, resultados por semente e trechos do código do SACLA; **fora do PDF desta versão** (ver Limite de páginas) |
 | `declaracoes/declaracao-uso-ia.tex` | declaração sobre o uso de IA generativa |
-| `referencias.bib` | 27 referências, conferidas na fonte, e a opção de citação `sacla-cite-style` |
-| `figuras/04-desenvolvimento/` | figuras do Desenvolvimento, copiadas de `results/` e de `docs/monografia/figuras/` |
+| `referencias.bib` | 27 referências, conferidas na fonte, e a opção de citação `sacla-cite-style`; 26 citadas no texto (`goldstein2016` ficou sem citação no corte da D58 e o BibTeX não a lista) |
+| `figuras/04-desenvolvimento/` | figuras do Desenvolvimento, copiadas de `results/` e de `docs/monografia/figuras/`; o texto usa só `arquitetura_testes.png` e `arquitetura_sacla.png`, e as outras ficam para recolocar |
 
 Os números do texto vêm de `results/` (os mesmos da monografia).
+
+## Limite de páginas
+
+O artigo deve ter **no máximo 35 páginas** (orientação recebida na Fase 11; D58 de
+`docs/decisoes.md`). O limite foi lido como o total do PDF, com os elementos pré-textuais
+(11 páginas fixas do modelo) e as referências.
+- Para caber, saíram os quatro apêndices (com os códigos do Apêndice D), oito figuras, três
+  tabelas e o código do processo de Poisson, e o texto foi condensado. Tudo continua no
+  repositório; a lista está em `docs/REVISAO-BANCA.md`.
+- `python tasks.py artigo` avisa ("ATENÇÃO: N páginas") quando o PDF passa de 35. Na compilação
+  da D58, a última página tinha folga de cerca de 4 linhas.
+- O Overleaf usa um TeX Live mais novo que o do contêiner (2022), e as quebras de linha podem
+  mudar um pouco: confira o total de páginas lá depois de enviar o .zip e depois de cada
+  reescrita.
+- **Para recolocar um apêndice** (se o limite não contar os pós-textuais): descomente, no
+  `main.tex`, o bloco `apendicesenv` e a linha do apêndice; as remissões a ele no texto também
+  precisam voltar.
 
 ## O que falta preencher
 
@@ -62,8 +79,9 @@ Os campos entre colchetes são do autor e não estão no repositório:
 - Códigos (`lstlisting`) com o título na própria listagem ("Código N", acima) e
   `\legend{Fonte: ...}` abaixo, dentro do float `blococodigo` (definido em `main.tex` com o
   `\newfloat` do memoir), para a listagem e a fonte não se separarem entre páginas. Esse float
-  não leva `\caption`. No Apêndice D, sem texto corrido entre os códigos, cada um fica numa
-  `minipage`. Linhas de código com até cerca de 64 caracteres, para não quebrarem.
+  não leva `\caption`. No Apêndice D (fora do PDF desta versão), sem texto corrido entre os
+  códigos, cada um fica numa `minipage`. Linhas de código com até cerca de 64 caracteres, para
+  não quebrarem.
 - `\iforest` escreve *Isolation Forest* em itálico.
 - Autores institucionais no `.bib` usam `{\relax Nome}`, que deixa a referência em maiúsculas e
   a citação em caixa mista (NBR 6023 e NBR 10520).

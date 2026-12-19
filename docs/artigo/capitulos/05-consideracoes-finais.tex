@@ -23,30 +23,23 @@ teste estatístico em hipóteses registradas antes dos dados. Quando a rotina do
 de forma legítima, as regras perdem 15,9 pontos de F1, quase todos por causa de trocas de turno,
 e o \iforest{} perde 1,7.
 
-As contribuições do trabalho são cinco. A primeira é um detector que usa só o log nativo, sem
-extensões de auditoria nem alterações no SGBD, com o custo da instrumentação medido. A segunda
-são os atributos relativos ao histórico de cada usuário, com um cuidado metodológico que se
-mostrou decisivo: calcular os atributos das janelas de treino deixando um dia de fora, sem o que
-as frações de novidade não têm efeito no modelo. A terceira são os alertas explicados pelos
-atributos mais raros para o usuário e agrupados em episódios, o que tornou rápido descartar
-alarmes falsos como o da rotina \textit{batch}. A quarta é um laboratório reprodutível, com
-ruído legítimo, anomalias em três intensidades, um tipo inédito, mudanças de rotina e
-verificações automáticas entre o que foi executado e o que foi registrado. A quinta é uma
-avaliação com linha de base explícita, teste usado uma vez, réplicas, pré-registro, correção
-para comparações múltiplas e relato dos resultados que não se confirmaram.
+As contribuições do trabalho são cinco: um detector que usa só o log nativo, sem extensões de
+auditoria nem alterações no SGBD, com o custo da instrumentação medido; os atributos relativos ao
+histórico de cada usuário, calculados no treino deixando um dia de fora, sem o que as frações de
+novidade não têm efeito no modelo; os alertas explicados pelos atributos mais raros para o
+usuário e agrupados em episódios, o que tornou rápido descartar alarmes falsos como o da rotina
+\textit{batch}; um laboratório reprodutível, com ruído legítimo, anomalias em três intensidades,
+um tipo inédito e mudanças de rotina; e uma avaliação com linha de base explícita, teste usado
+uma vez, réplicas, pré-registro e relato dos resultados que não se confirmaram.
 
-As principais limitações são o uso de dados sintéticos, desenhados pelo mesmo autor que escreveu
-as regras e o catálogo de mudanças; uma base pequena e um único SGBD; o custo de latência do
-registro de linhas; e a saturação do escore do \iforest{} para valores muito acima dos observados
-no treino.
+As principais limitações são os dados sintéticos, desenhados pelo mesmo autor das regras e do
+catálogo de mudanças; a base pequena, com um único SGBD; o custo de latência do registro de
+linhas; e a saturação do escore do \iforest{} acima dos valores do treino.
 
 Como trabalhos futuros, o passo mais importante para a validade externa é aplicar o SACLA ao log
 de um servidor em produção, mesmo sem rótulos, e analisar os alertas com quem conhece o sistema.
-Outros caminhos são levar as regras para dentro do SACLA e alertar pela combinação dos dois
-detectores, com as regras de horário reaprendidas após mudanças confirmadas na triagem;
-reajustar o modelo periodicamente com uma janela móvel de histórico, o que trataria a deriva
-lenta dos dados e as mudanças permanentes de rotina; avaliar o \texttt{auto\_explain} com
-amostragem de comandos, medindo quanto de cobertura se preserva com menos custo; e acrescentar
-atributos que expressem a distância de cada valor ao máximo do histórico do usuário, além de
-avaliar variantes do algoritmo com cortes de inclinação aleatória, que reduzem os artefatos do
-escore em regiões sem dados \cite{hariri2021}.
+Outros caminhos são alertar pela combinação do modelo com as regras, com as regras de horário
+reaprendidas após mudanças confirmadas na triagem; reajustar o modelo periodicamente com uma
+janela móvel de histórico, o que trataria a deriva lenta dos dados; avaliar o
+\texttt{auto\_explain} com amostragem de comandos; e avaliar variantes do algoritmo com cortes de
+inclinação aleatória, que reduzem os artefatos do escore em regiões sem dados \cite{hariri2021}.

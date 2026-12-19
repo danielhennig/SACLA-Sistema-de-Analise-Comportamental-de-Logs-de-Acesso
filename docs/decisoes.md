@@ -1467,10 +1467,46 @@ nova consulta ao teste: os números novos foram lidos de resultados já versiona
      cenário de treino 243 e 1 do cenário de treino 78. Para tabelas, 2 nos dois modos. A rede de
      um usuário interativo é sorteada uma vez por dia (`interactive_day` em
      `simlab/behavior.py`), e os turnos terminam antes da meia-noite (`config/profiles.yaml`).
+7. **Limite de 35 páginas.** Orientação recebida depois da banca: o artigo não pode passar de
+   35 páginas. Com os itens 1 a 6, o PDF tinha 49.
+   - **Interpretação:** total do PDF, com as 11 páginas pré-textuais fixas do modelo e as
+     referências. É a leitura mais segura. Nem o modelo do curso (README, `main.tex`,
+     `template-tutorial.pdf`) nem o repositório dele trazem limite de páginas.
+   - **Corte:**
+     - os quatro apêndices saíram do PDF. O bloco `apendicesenv` está comentado no `main.tex`, e
+       os arquivos continuam em `apendices/`. O conteúdo está no repositório:
+       `docker/postgres/sacla.conf`, a seção "Reproduzir o experimento" do `README.md`,
+       `tables/test_seeds.csv` e `src/`;
+     - saíram também oito figuras (fluxo, comparação dos detectores, cenários IF × regras,
+       detecção por tipo e intensidade, diferenças confirmatórias, alarmes na deriva, relatório
+       e painel);
+     - três tabelas (confirmatório, ablação e deriva), com os números principais passados para o
+       texto;
+     - o código do processo de Poisson;
+     - frases de transição e detalhes.
+   - **Renumeração:** as Figuras 2 e 3 dos itens 3 e 6 passaram a ser as Figuras 1 e 2, e os
+     Códigos 2 e 3 viraram os Códigos 1 e 2.
+     - Os dez valores do F1 por semente (item 2) passaram do Apêndice C para o parágrafo do
+       desvio-padrão.
+     - O diagrama do ambiente não cita mais o Apêndice A: a caixa do banco diz "jsonlog e
+       auto_explain".
+   - **Referências:** `goldstein2016` ficou sem citação e o BibTeX não a lista. São 26
+     referências no PDF, de 27 entradas no `.bib`.
+   - **Verificação contínua:** o `docker/latex/compilar.sh` imprime "ATENÇÃO: N páginas, acima
+     do limite de 35" quando o PDF passa do limite. Com limite 30, a mensagem saiu, como
+     esperado.
+   - **O que não mudou:** nenhum número, resultado ou conclusão. Não houve simulação, treino
+     nem nova consulta ao teste. Os trechos condensados pelo assistente estão listados em
+     `docs/REVISAO-BANCA.md` (seção 7), para o autor reescrever.
 
 Evidência:
 - `python tasks.py artigo` gera 49 páginas (eram 41 antes do item 6), com um único aviso, o
   esperado da capa;
+- depois do item 7, gera 35 páginas, com o mesmo aviso único e sem a mensagem de ATENÇÃO. No
+  texto extraído do PDF:
+  - nenhum "??" e nenhuma menção a apêndice;
+  - Figuras 1 e 2, Quadros 1 a 8, Tabelas 1 a 3, Códigos 1 e 2 e Equações 3 e 6 citados;
+  - a página 35 com folga de cerca de 4 linhas;
 - o texto extraído do PDF tem citações com ";", nenhum "Citado", nenhum `<http` e nenhuma
   referência quebrada ("??");
 - `python tasks.py lint`: ruff e mypy sem problemas.

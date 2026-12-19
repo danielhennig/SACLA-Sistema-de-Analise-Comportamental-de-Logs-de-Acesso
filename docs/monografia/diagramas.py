@@ -12,6 +12,7 @@ Uso (serviço `analise`): python docs/monografia/diagramas.py
 
 from __future__ import annotations
 
+import itertools
 from pathlib import Path
 
 import matplotlib
@@ -129,7 +130,7 @@ ARCH_BOXES = {
     "sacla": ((0.055, 0.62, 0.305, 0.835), LAB_FILL, "Contêiner sacla",
               "simulador e executor\nPython 3.13.17\nIPs 172.30.{10,20,30}.50"),
     "db": ((0.695, 0.62, 0.945, 0.835), LAB_FILL, "Contêiner db",
-           "PostgreSQL 18.6 e Pagila\nlog jsonlog (Apêndice A)\nIPs 172.30.{10,20,30}.10"),
+           "PostgreSQL 18.6 e Pagila\njsonlog e auto_explain\nIPs 172.30.{10,20,30}.10"),
     "analise": ((0.055, 0.355, 0.305, 0.545), SACLA_FILL, "Contêiner analise",
                 "SACLA e avaliação\nsem rede fixa e\nsem acesso ao banco"),
     "pglogs": ((0.395, 0.385, 0.605, 0.525), VOLUME_FILL, "Volume pglogs",
@@ -325,7 +326,7 @@ def arquitetura_sacla() -> None:
     for key in SACLA_BOXES:
         sacla_box(ax, key)
     # Cadeia de módulos, de cima para baixo.
-    for upper, lower in zip(CHAIN, CHAIN[1:], strict=False):
+    for upper, lower in itertools.pairwise(CHAIN):
         arrow(ax, sacla_edge(upper, "bottom"), sacla_edge(lower, "top"))
     # Arquivos (setas cheias).
     arrow(ax, sacla_edge("simlab", "bottom"), sacla_edge("jsonlog", "top"))

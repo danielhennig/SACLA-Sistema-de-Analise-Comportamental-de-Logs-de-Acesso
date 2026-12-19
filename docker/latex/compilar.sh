@@ -36,4 +36,10 @@ grep -E 'undefined|Citation .* undefined|Reference .* undefined|There were' main
 grep -i 'warning' bibtex.out || true
 echo "== saída =="
 pdfinfo "$OUT/SACLA-artigo.pdf" | grep -E '^Pages'
+# Limite de páginas do artigo (orientação recebida na Fase 11, D58).
+LIMITE=35
+PAGINAS=$(pdfinfo "$OUT/SACLA-artigo.pdf" | awk '/^Pages/ {print $2}')
+if [ "$PAGINAS" -gt "$LIMITE" ]; then
+    echo "ATENÇÃO: $PAGINAS páginas, acima do limite de $LIMITE"
+fi
 ls -l "$OUT"

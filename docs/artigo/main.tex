@@ -162,8 +162,8 @@
 \textoapresentacao{
     O presente trabalho é apresentado no formato de artigo científico, conforme o modelo
     do curso de Ciência da Computação da UNIJUÍ. O código-fonte, a configuração e os
-    resultados de todos os experimentos estão disponíveis no repositório do projeto, e o
-    Apêndice B descreve como reproduzi-los.
+    resultados de todos os experimentos estão disponíveis no repositório do projeto, com os
+    comandos para reproduzi-los.
 }
 
 % --- Resumo e Abstract ---
@@ -387,22 +387,24 @@
 % --- Anexos (este trabalho não tem anexos) ---
 
 % --- Apêndices ---
-\begin{apendicesenv}
-    % NBR 6027: no sumário, o apêndice aparece como no texto, "APÊNDICE A -- TÍTULO"
-    % (o modelo esconde os números no sumário redefinindo \numberline; aqui ele volta
-    % a escrever "Apêndice" e a letra).
-    \addtocontents{toc}{\protect\renewcommand{\protect\numberline}{\protect\apendicenumberline}}
-    % %Imprime uma página indicando o início dos apêndices
-    % \partapendices
-
-    \input{apendices/apendice-a}
-    \newpage
-    \input{apendices/apendice-b}
-    \newpage
-    \input{apendices/apendice-c}
-    \newpage
-    \input{apendices/apendice-d}
-\end{apendicesenv}
+% Fora desta versão para o artigo caber em 35 páginas (Fase 11, D58). O conteúdo continua no
+% repositório: a configuração de log em docker/postgres/sacla.conf, a reprodução no README, os
+% valores por semente em tables/test_seeds.csv do experimento e o código em src/. Os arquivos
+% apendices/apendice-a.tex a apendice-d.tex ficam prontos: para recolocar um apêndice,
+% descomente o bloco abaixo e a linha dele.
+% \begin{apendicesenv}
+%     % NBR 6027: no sumário, o apêndice aparece como no texto, "APÊNDICE A -- TÍTULO"
+%     % (o modelo esconde os números no sumário redefinindo \numberline; aqui ele volta
+%     % a escrever "Apêndice" e a letra).
+%     \addtocontents{toc}{\protect\renewcommand{\protect\numberline}{\protect\apendicenumberline}}
+%     \input{apendices/apendice-a}
+%     \newpage
+%     \input{apendices/apendice-b}
+%     \newpage
+%     \input{apendices/apendice-c}
+%     \newpage
+%     \input{apendices/apendice-d}
+% \end{apendicesenv}
 
 % --- Índice remissivo (opcional) ---
 % \phantompart

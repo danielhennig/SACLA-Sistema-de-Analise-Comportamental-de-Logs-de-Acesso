@@ -8,10 +8,13 @@ fica fora de `docs/artigo/` para não entrar no pacote do Overleaf.
 |---|---|---|
 | 1 | Incluir termo de uso de IA conforme orientação da coordenação | **Parcial.** Declaração refeita pela orientação do modelo da UNIJUÍ (ferramenta, versão, finalidade e etapas) e incluída no sumário; a Metodologia nomeia a ferramenta. **Falta:** o modelo de termo da coordenação, se houver. |
 | 2 | Rever o uso da IA em "partes" do texto | **Com você.** Os trechos estão listados abaixo. Não foram reescritos pelo assistente: o objetivo é que o texto seja seu. |
-| 3 | Incorporar a arquitetura usada nos testes | **Feito.** Nova subseção "Arquitetura do ambiente de testes", com o Quadro 5 (hardware e versões) e a Figura 2 (contêineres, redes e volumes). |
-| 4 | Explicar como foi calculado o desvio-padrão da Tabela 2 | **Feito.** Parágrafo após a Tabela 2, com a Equação 6, nota da tabela atualizada e Apêndice C com os valores de cada semente. |
+| 3 | Incorporar a arquitetura usada nos testes | **Feito.** Subseção "Arquitetura do ambiente de testes", com o Quadro 5 (hardware e versões) e a Figura 1 (contêineres, redes e volumes). |
+| 4 | Explicar como foi calculado o desvio-padrão da Tabela 2 | **Feito.** Parágrafo após a Tabela 2, com a Equação 6, a nota da tabela atualizada e os dez valores do F1, um por semente. |
 | 5 | Incorporar as perguntas não respondidas na banca | **Feito, para revisar.** As seis perguntas da sua lista entraram no texto (seção 5 abaixo). O texto novo foi redigido com o assistente e precisa da sua reescrita. |
 | 6 | Usar ABNT na formatação | **Feito no que depende do autor.** Detalhes e pendências abaixo. |
+
+Depois das correções, o artigo foi reduzido a **35 páginas** (orientação recebida depois da
+banca). O que saiu e o que foi condensado está na seção 7.
 
 ## 1. Termo de uso de IA
 
@@ -39,11 +42,13 @@ fica fora de `docs/artigo/` para não entrar no pacote do Overleaf.
 | `docs/artigo/capitulos/01-introducao.tex:26` | "não prova um ataque, mas é o tipo de sinal que merece a atenção" | contraste pronto |
 | `docs/artigo/capitulos/01-introducao.tex:42` | "Ele **auxilia** a identificação...: um alerta indica..." | dois-pontos com a conclusão |
 | `docs/artigo/capitulos/01-introducao.tex:54` | "O diferencial do trabalho está na combinação de três elementos:" | enumeração anunciada |
-| `docs/artigo/capitulos/04-desenvolvimento.tex:539` | "Três decisões de implementação... A primeira... A segunda... A terceira" | enumeração anunciada |
-| `docs/artigo/capitulos/04-desenvolvimento.tex:720` | "mas não por ordenar mal as janelas" | contraste pronto |
-| `docs/artigo/capitulos/04-desenvolvimento.tex:765` e `:1068` | "As regras são imbatíveis..." | adjetivo de efeito |
-| `docs/artigo/capitulos/04-desenvolvimento.tex:1071` | "degrada de forma mais suave" | adjetivo de efeito |
-| `docs/artigo/capitulos/05-consideracoes-finais.tex:26` | "As contribuições do trabalho são cinco. A primeira... A segunda..." | enumeração anunciada |
+| `docs/artigo/capitulos/04-desenvolvimento.tex:465` | "Três decisões de implementação... A primeira... A segunda... A terceira" | enumeração anunciada |
+| `docs/artigo/capitulos/04-desenvolvimento.tex:630` | "mas não por ordenar mal as janelas" | contraste pronto |
+| `docs/artigo/capitulos/04-desenvolvimento.tex:674` e `:832` | "As regras são imbatíveis..." | adjetivo de efeito |
+| `docs/artigo/capitulos/04-desenvolvimento.tex:836` | "degrada de forma mais suave" | adjetivo de efeito |
+| `docs/artigo/capitulos/04-desenvolvimento.tex:844` | "As principais ameaças à validade são cinco." (condensado na seção 7) | enumeração anunciada |
+| `docs/artigo/capitulos/05-consideracoes-finais.tex:12` | "o modelo não supera as regras sozinho, mas as complementa" | contraste pronto |
+| `docs/artigo/capitulos/05-consideracoes-finais.tex:26` | "As contribuições do trabalho são cinco:" (condensado na seção 7) | enumeração anunciada |
 
 ### Texto novo desta revisão, também redigido com o assistente
 
@@ -51,34 +56,35 @@ Leia e reescreva com suas palavras. Mantenha os números, as remissões e as cit
 
 Das recomendações 3, 4 e 6:
 
-- `docs/artigo/capitulos/04-desenvolvimento.tex:276` a `:344`: subseção "Arquitetura do ambiente de testes".
-- `docs/artigo/capitulos/04-desenvolvimento.tex:731` a `:756`: parágrafo do desvio-padrão, com a Equação 6.
-- `docs/artigo/apendices/apendice-c.tex`: parágrafo de abertura do Apêndice C.
-- `docs/artigo/capitulos/02-metodologia.tex`, último parágrafo: a ferramenta de IA e o ambiente de testes.
+- `docs/artigo/capitulos/04-desenvolvimento.tex:219` a `:284`: subseção "Arquitetura do ambiente
+  de testes", com o Quadro 5 e a Figura 1.
+- `docs/artigo/capitulos/04-desenvolvimento.tex:641` a `:665`: parágrafo do desvio-padrão, com a
+  Equação 6 e os valores de cada semente.
+- `docs/artigo/capitulos/02-metodologia.tex:34` a `:44`: último parágrafo, com a ferramenta de IA
+  e o ambiente de testes.
 - `docs/artigo/declaracoes/declaracao-uso-ia.tex`: a declaração inteira.
 
 Da recomendação 5 (perguntas da banca):
 
-- `docs/artigo/capitulos/03-referencial-teorico.tex:82` a `:106`: matriz de confusão, Equação 3
+- `docs/artigo/capitulos/03-referencial-teorico.tex:74` a `:98`: matriz de confusão, Equação 3
   (precisão, *recall* e F1) e por que F1 e não acurácia.
-- `docs/artigo/capitulos/04-desenvolvimento.tex:116` a `:120`: abertura de "Modelagem e
+- `docs/artigo/capitulos/04-desenvolvimento.tex:109` a `:113`: abertura de "Modelagem e
   arquitetura" (as três partes).
-- `docs/artigo/capitulos/04-desenvolvimento.tex:216` a `:274`: as seis etapas do laboratório e o
-  Código 1 (processo de Poisson).
-- `docs/artigo/capitulos/04-desenvolvimento.tex:348` a `:379`: os cinco módulos, os comandos
-  `fit` e `score`, o sentido das dependências e a Figura 3.
-- `docs/artigo/capitulos/04-desenvolvimento.tex:453` a `:537`: abertura da Implementação, Quadro 7
-  (ficha técnica) e Código 2 (treino, limiar e pontuação).
-- `docs/artigo/capitulos/04-desenvolvimento.tex:555` a `:570`: por que deixar o dia de fora.
-- `docs/artigo/capitulos/04-desenvolvimento.tex:595` a `:644`: remissão ao Apêndice D, exemplo do
-  log ao alerta e Quadro 8.
-- `docs/artigo/capitulos/04-desenvolvimento.tex:723` a `:729`: o F1 da Tabela 2 calculado com os
+- `docs/artigo/capitulos/04-desenvolvimento.tex:195` a `:217`: as seis etapas do laboratório.
+- `docs/artigo/capitulos/04-desenvolvimento.tex:286` a `:317`: os cinco módulos, os comandos
+  `fit` e `score`, o sentido das dependências e a Figura 2.
+- `docs/artigo/capitulos/04-desenvolvimento.tex:390` a `:463`: abertura da Implementação,
+  Quadro 7 (ficha técnica) e Código 1 (treino, limiar e pontuação).
+- `docs/artigo/capitulos/04-desenvolvimento.tex:479` a `:493`: por que deixar o dia de fora.
+- `docs/artigo/capitulos/04-desenvolvimento.tex:519` a `:565`: exemplo do log ao alerta e
+  Quadro 8.
+- `docs/artigo/capitulos/04-desenvolvimento.tex:633` a `:639`: o F1 da Tabela 2 calculado com os
   números da semente 0 e das regras.
-- `docs/artigo/apendices/apendice-d.tex`: parágrafo de abertura e comentários dos códigos.
 - `docs/artigo/main.tex`: siglas FN, FP, VN e VP.
 
-Depois de reescrever, gere o PDF com `python tasks.py artigo` e confira os números com a
-Tabela 2 e os Apêndices C e D.
+Depois de reescrever, gere o PDF com `python tasks.py artigo`, confira os números com a
+Tabela 2 e com `results/experimentos/sim-s42-28d__w5m__ne200-ms1024-mf0.5-log1/tables/test_seeds.csv`
+e veja se o total continua em 35 páginas (seção 7).
 
 ## 4. Como o desvio-padrão foi calculado (para responder, se perguntarem)
 
@@ -119,7 +125,7 @@ Tabela 2 e os Apêndices C e D.
 - **Estrangeirismo.** *recall* em itálico em todo o texto.
 - **Sumário (NBR 6027).**
   - A declaração de IA passou a constar.
-  - Os apêndices aparecem como no texto: "APÊNDICE A – ...".
+  - Os apêndices aparecem como no texto, "APÊNDICE A – ...", quando voltarem ao PDF (seção 7).
 
 ### O que não mudou (decidir com o orientador)
 
@@ -143,12 +149,12 @@ ficou um dia de fora".
 | Pergunta | Onde a resposta entrou |
 |---|---|
 | F1 | Referencial, "Avaliação de detectores": Equação 3 e um exemplo numérico. Resultados, após a Tabela 2: o F1 calculado com os números reais. |
-| Dados da ferramenta | Implementação: Quadro 7 (ficha técnica). |
-| Partes do código | Códigos 1 e 2 no Desenvolvimento, Código 3 (já existia) e Apêndice D (Códigos 4 a 7). Todos são trechos reais, resumidos. |
-| Como o laboratório funciona | Laboratório de simulação: as seis etapas, com os números da simulação de referência, e o Código 1. |
+| Dados da ferramenta | Implementação: Quadro 7 (ficha técnica), com os tempos de cada etapa. |
+| Partes do código | Códigos 1 (treino, limiar e pontuação) e 2 (deixando um dia de fora), trechos reais resumidos. Os códigos do Apêndice D saíram do PDF com o limite de páginas (seção 7). |
+| Como o laboratório funciona | Laboratório de simulação: as seis etapas, com os números da simulação de referência. |
 | Como o SACLA funciona | Arquitetura do SACLA (módulos e comandos `fit` e `score`) e Quadro 8: uma janela real do teste, do log ao alerta. |
-| Arquitetura | Figura 3 (pacotes, módulos e arquivos) e o sentido das dependências; a Figura 2 já mostrava o ambiente de testes. |
-| Por que um dia de fora | Implementação, parágrafo novo após a segunda decisão. |
+| Arquitetura | Figura 2 (pacotes, módulos e arquivos) e o sentido das dependências; a Figura 1 mostra o ambiente de testes. |
+| Por que um dia de fora | Implementação, parágrafo após a segunda decisão. |
 
 ### Para responder, se perguntarem
 
@@ -167,6 +173,67 @@ têm. No treino inteiro: 1 janela com IP novo contra 83.
 Esses números foram medidos só nas janelas de treino; o conjunto de teste não foi usado
 (registro na D58 de `docs/decisoes.md`).
 
+## 7. Limite de 35 páginas
+
+O PDF tinha 49 páginas e agora tem 35. O limite foi lido como o **total do PDF**, contando as
+11 páginas pré-textuais fixas do modelo e as referências. Se o limite não contar os apêndices ou
+os elementos pré-textuais, parte do que saiu pode voltar: pergunte ao orientador.
+
+### O que saiu do PDF (continua no repositório)
+
+| O que saiu | Onde está agora |
+|---|---|
+| Apêndice A, configuração de log | `docker/postgres/sacla.conf`; o texto cita "a configuração de log adotada" |
+| Apêndice B, reprodução do experimento | `README.md`, seção "Reproduzir o experimento" |
+| Apêndice C, resultados por semente | `tables/test_seeds.csv` do experimento; os dez valores do F1 estão no texto |
+| Apêndice D, trechos do código (Códigos 4 a 7) | `src/sacla/` e `docs/artigo/apendices/apendice-d.tex` |
+| Figura do fluxo do sistema | `figuras/04-desenvolvimento/fluxo.png`; o fluxo é descrito em uma frase |
+| Figuras dos resultados: comparação dos detectores, cenários IF × regras, detecção por tipo e intensidade, diferenças confirmatórias e alarmes na deriva | `figuras/04-desenvolvimento/` e `results/` |
+| Figuras do relatório e do painel | `figuras/04-desenvolvimento/relatorio.png` e `painel.png` |
+| Tabelas da validação confirmatória, da ablação e da deriva | os números principais estão no texto; as tabelas completas, em `results/` |
+| Código do processo de Poisson do laboratório | `src/simlab/` |
+| Frases de transição: o roteiro do artigo na Introdução, a abertura do Referencial, a frase sobre o CERT, a comparação de Goldstein e Uchida (2016), os 206 testes automatizados e detalhes do ambiente (WSL, contêineres do painel) | só no histórico do Git (`git show 32e73e9:docs/artigo/...`) |
+
+Os quatro apêndices estão comentados no `main.tex`, com a explicação; para recolocar um,
+descomente o bloco `apendicesenv` e a linha dele, e volte com as remissões no texto.
+
+### O que foi condensado pelo assistente (reescreva com suas palavras)
+
+Estes trechos foram resumidos para caber. Os números foram mantidos, mas a redação é do
+assistente:
+
+- `docs/artigo/main.tex`, apresentação: última frase (repositório e comandos).
+- `docs/artigo/capitulos/02-metodologia.tex:22` a `:32`: as sete etapas, que eram uma lista, e o
+  parágrafo das métricas.
+- `docs/artigo/capitulos/04-desenvolvimento.tex:5` a `:13`: abertura do Desenvolvimento.
+- `docs/artigo/capitulos/04-desenvolvimento.tex:199` a `:217`: as seis etapas do laboratório,
+  agora curtas.
+- `docs/artigo/capitulos/04-desenvolvimento.tex:393` a `:435`: Quadro 7, com os tempos de cada
+  etapa na linha "Desempenho".
+- `docs/artigo/capitulos/04-desenvolvimento.tex:490` a `:491` e `:514` a `:517`: fim do dia de
+  fora e da terceira decisão.
+- `docs/artigo/capitulos/04-desenvolvimento.tex:667` a `:685`: desempenho por tipo, sem as figuras.
+- `docs/artigo/capitulos/04-desenvolvimento.tex:686` a `:724`: sensibilidade e validação
+  confirmatória, com os números da tabela que saiu.
+- `docs/artigo/capitulos/04-desenvolvimento.tex:768` a `:808`: ablação e deriva, com os números
+  das tabelas que saíram.
+- `docs/artigo/capitulos/04-desenvolvimento.tex:809` a `:828`: relatório e ferramenta, sem as
+  figuras.
+- `docs/artigo/capitulos/04-desenvolvimento.tex:844` ao fim: ameaças à validade, que eram uma
+  lista.
+- `docs/artigo/capitulos/05-consideracoes-finais.tex:26` a `:45`: contribuições, limitações e
+  trabalhos futuros.
+- `docs/artigo/declaracoes/declaracao-uso-ia.tex`: a lista de etapas virou um parágrafo.
+
+### Como manter as 35 páginas
+
+- `python tasks.py artigo` avisa ("ATENÇÃO: N páginas, acima do limite de 35") quando o PDF
+  passa do limite. Na última compilação, a página 35 tinha folga de cerca de 4 linhas.
+- Reescrever um trecho com mais palavras pode empurrar o texto para a página 36. Se isso
+  acontecer, encurte o mesmo trecho.
+- O Overleaf usa um TeX Live mais novo que o do contêiner, e as quebras de linha podem mudar um
+  pouco: confira o total de páginas lá depois de enviar o pacote.
+
 ## Overleaf
 
 O pacote para o Overleaf é gerado de novo por `python tasks.py artigo`, em
@@ -175,3 +242,4 @@ O pacote para o Overleaf é gerado de novo por `python tasks.py artigo`, em
 - Se o projeto no Overleaf tiver edições que não estão no repositório, junte-as à mão antes de
   enviar o pacote novo.
 - Senão, o pacote novo as apaga.
+- Depois de enviar, confira no Overleaf se o PDF tem 35 páginas.
