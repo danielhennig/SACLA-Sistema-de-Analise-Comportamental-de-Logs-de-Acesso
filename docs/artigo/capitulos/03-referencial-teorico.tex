@@ -42,24 +42,26 @@ O \iforest{} parte da ideia de que anomalias são ``poucas e diferentes'' e, por
 de isolar (Liu; Ting; Zhou, \citeyear{liu2008,liu2012}). Cada árvore é construída sobre uma subamostra de $\psi$
 observações: em cada nó, sorteiam-se um atributo e um valor de corte entre o mínimo e o máximo
 desse atributo, até isolar cada observação. Uma observação atípica tende a ser isolada perto da
-raiz, com um caminho curto. O comprimento médio do caminho é normalizado pelo de uma busca
-malsucedida em uma árvore binária com $n$ elementos,
+raiz. O comprimento do caminho $h(x)$ é o número de arestas da raiz até a folha em que $x$
+termina, e a sua média nas árvores é normalizada pelo comprimento médio de uma busca malsucedida
+em uma árvore binária de busca com $\psi$ elementos,
 
 \begin{equation}
-    c(n) = 2H(n-1) - \frac{2(n-1)}{n},
+    c(\psi) = 2H(\psi-1) - \frac{2(\psi-1)}{\psi},
     \label{eq:cn}
 \end{equation}
 
-\noindent em que $H(i)$ é o número harmônico, aproximado por $\ln(i) + 0{,}5772156649$. O escore
-de anomalia de uma observação $x$ é
+\noindent em que $H(i)$ é o número harmônico, aproximado por $\ln(i) + 0{,}5772156649$ (constante
+de Euler--Mascheroni). O escore de anomalia de uma observação $x$ é
 
 \begin{equation}
-    s(x, n) = 2^{-\frac{E(h(x))}{c(n)}},
+    s(x, \psi) = 2^{-\frac{E(h(x))}{c(\psi)}},
     \label{eq:score}
 \end{equation}
 
-\noindent em que $E(h(x))$ é a média do comprimento do caminho de $x$ nas árvores. Escores
-próximos de 1 indicam anomalias; escores bem abaixo de 0,5, observações normais. O algoritmo
+\noindent em que $E(h(x))$ é a média de $h(x)$ nas árvores. Se $E(h(x))$ se aproxima de zero,
+$s$ tende a 1, o que indica anomalia; se $E(h(x)) = c(\psi)$, $s = 0{,}5$; e escores bem abaixo
+de 0,5 indicam observações normais. O algoritmo
 não usa distância nem densidade, tem custo proporcional a $t\,\psi \log \psi$ para $t$ árvores e
 funciona bem com subamostras pequenas \cite{liu2012}. A implementação usada é a da biblioteca
 scikit-learn \cite{pedregosa2011}, em que o método \texttt{score\_samples} devolve o oposto do

@@ -401,6 +401,17 @@ título acadêmico (Me. ou Dr.) não foi informado; se houver, acrescente-o como
 **Sigla SACLA:** além da Introdução e da lista de siglas, agora também vem por extenso no resumo e
 no *abstract* (NBR 6028: siglas do resumo definidas na primeira vez que aparecem).
 
+**Fórmulas (20/12/2026):** todos os símbolos das Equações 1, 2, 4 e 5 agora têm definição no
+texto:
+- $\psi$, $h(x)$, $c(\psi)$, $H(i)$ e $E(h(x))$;
+- a mediana e o MAD do usuário, o fator 1,4826 e o piso de 1;
+- $n_u(j)$, $N_u$ e a suavização de Laplace.
+
+O texto também diz que o escore do SACLA é o $s(x, \psi)$ da Eq. 2, com $\psi = 1.024$. A
+estimativa de precisão com um décimo da prevalência mostra a fórmula. A hora passou a ser $j$,
+para não se confundir com o $h(x)$ das árvores. Pequenos cortes de redação no fim do capítulo 4
+e nas Considerações Finais mantiveram as 35 páginas (D58, item 11).
+
 ### O que falta para entregar
 
 - [x] **Data da banca** na folha de aprovação (`docs/artigo/main.tex:148`): 16 de dezembro de
@@ -411,8 +422,8 @@ no *abstract* (NBR 6028: siglas do resumo definidas na primeira vez que aparecem
 - [ ] Com o orientador: o espaço de 0,1 cm na lista de siglas e os pontos de ABNT que vêm do
   modelo (seção 6).
 - [ ] Enviar o pacote novo ao Overleaf e conferir as 35 páginas lá (abaixo).
-- [ ] Publicar a Fase 11 no repositório público, para o endereço da Apresentação mostrar o que o
-  artigo descreve.
+- [x] Publicar a Fase 11 no repositório público, para o endereço da Apresentação mostrar o que o
+  artigo descreve (a `master` pública acompanha cada correção).
 
 ## Overleaf
 

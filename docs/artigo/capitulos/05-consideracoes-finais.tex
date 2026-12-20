@@ -10,14 +10,14 @@ PostgreSQL, janelas de cinco minutos em que um usuário foge do próprio histór
 alerta. O problema de pesquisa perguntava se isso é possível com desempenho comparável ao de
 regras de especialista e com alertas interpretáveis. Sozinho, o modelo fica cerca de 12 pontos de
 F1 abaixo das regras; junto com elas, chega ao mesmo F1 e detecta mais cenários. Os alertas saem
-explicados, mas a utilidade das explicações para um analista não foi testada com usuários reais.
+explicados, mas a utilidade das explicações não foi testada com analistas.
 
 Os objetivos específicos foram cumpridos. O registro de log custa cerca de 10\% de latência
-mediana. O laboratório reproduz quatro semanas de acessos de dez usuários, com os rótulos fora
-do log. O \iforest{}, ajustado só na validação, obteve F1 de 68,1\% na simulação de referência e
-de 66,3\% em cinco simulações confirmatórias, e as regras, perto de 80\%. A combinação detectou
-de 84\% a 86\% dos cenários, de 11 a 13 pontos acima das regras, com confirmação estatística.
-Com mudanças legítimas de rotina, as regras perdem 15,9 pontos de F1, e o \iforest{}, 1,7.
+mediana. O laboratório reproduz quatro semanas de acessos de dez usuários, com rótulos fora do
+log. O IF, ajustado só na validação, obteve F1 de 68,1\% na simulação de referência e de 66,3\%
+nas cinco confirmatórias, e as regras, perto de 80\%. A combinação detectou de 84\% a 86\% dos
+cenários, de 11 a 13 pontos acima das regras, com confirmação estatística. Com mudanças
+legítimas de rotina, as regras perdem 15,9 pontos de F1, e o IF, 1,7.
 
 Como contribuição, o trabalho deixa um detector que usa só o log nativo e tem o custo medido, e
 mostra que os atributos relativos ao histórico precisam ser calculados no treino deixando um dia

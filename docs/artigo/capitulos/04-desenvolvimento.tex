@@ -356,24 +356,29 @@ do próprio usuário $u$. O $z$ robusto de comandos de uma janela com $x$ comand
     \label{eq:zrobusto}
 \end{equation}
 
-\noindent em que $\mathrm{med}_u$ e $\mathrm{MAD}_u$ são a mediana e o desvio absoluto mediano
-do usuário; o de linhas usa $\ln(1 + \text{linhas retornadas})$. A raridade da hora $h$ é
+\noindent em que $\mathrm{med}_u$ é a mediana dos comandos nas janelas do histórico do usuário, e
+$\mathrm{MAD}_u$, a mediana de $|x_i - \mathrm{med}_u|$ nessas janelas. O fator 1,4826 torna o
+MAD comparável ao desvio-padrão quando os dados seguem a distribuição normal, e o piso de 1 evita
+dividir por quase zero em usuários muito regulares. O de linhas usa $\ln(1 + \text{linhas
+retornadas})$ no lugar de $x$. A raridade da hora local $j \in \{0, \dots, 23\}$ em que a janela
+começa é
 
 \begin{equation}
-    r_u(h) = -\ln \frac{n_u(h) + 1}{N_u + 24},
+    r_u(j) = -\ln \frac{n_u(j) + 1}{N_u + 24},
     \label{eq:raridade}
 \end{equation}
 
-\noindent em que $n_u(h)$ é o número de janelas do histórico do usuário na hora $h$ e $N_u$ o
-total, com suavização de Laplace. As frações de novidade são as frações de tabelas, de endereços
+\noindent em que $n_u(j)$ é o número de janelas do histórico do usuário na hora $j$ e $N_u$, o
+total. A suavização de Laplace (o 1 e o 24) dá a uma hora nunca vista o valor máximo,
+$\ln(N_u + 24)$, em vez de infinito. As frações de novidade são as frações de tabelas, de endereços
 IP e de formatos de consulta (pelo \texttt{query\_id}) da janela que nunca apareceram no
 histórico do usuário. O histórico usa apenas janelas do período de treino, o que é verificado por
 testes automatizados, e um usuário sem histórico recebe uma referência neutra.
 
 O modelo é o \iforest{} do scikit-learn, treinado com todas as janelas do treino, sem rótulos,
-com a transformação $\ln(1+x)$ nas contagens. O escore é o oposto de \texttt{score\_samples}, de
-modo que valores maiores indicam janelas mais atípicas, e uma janela gera alerta quando o escore
-passa de um limiar explícito. Cada alerta é explicado pelos atributos mais raros para aquele
+com a transformação $\ln(1+x)$ nas contagens. O escore é o oposto de \texttt{score\_samples}, ou
+seja, o $s(x, \psi)$ da \autoref{eq:score}, com $\psi = 1.024$, e uma janela gera alerta quando o
+escore passa de um limiar explícito. Cada alerta é explicado pelos atributos mais raros para aquele
 usuário. Para cada atributo, mede-se a fração das janelas do histórico com valor maior ou igual
 ao da janela, e entram até três atributos acima da mediana do usuário e com essa fração de no
 máximo 5\%, em texto escrito para quem analisa (\autoref{qdr:exemplo}). A explicação mostra o
@@ -767,7 +772,7 @@ manteve foi a complementaridade, e a combinação detectou 76,7\% dos cenários 
 
 \subsubsection{Ablação de atributos}
 
-Para medir a contribuição de cada grupo de atributos, cada grupo foi retirado do modelo, um de
+Para medir a contribuição de cada grupo de atributos, eles foram retirados do modelo um de
 cada vez, com os hiperparâmetros congelados, em uma análise exploratória que usa só o treino e
 a validação das oito simulações (as três de desenvolvimento e as cinco confirmatórias). Com
 todos os atributos, o F1 de validação é de 64,9\%. Os atributos relativos ao histórico são os que
@@ -776,11 +781,10 @@ a decisão de comparar cada usuário consigo mesmo. O horário vem em seguida, c
 pontos; a novidade contribui pouco, 2,6 pontos, mas em todas as simulações; e a origem não tem
 efeito mensurável, o que se explica pela pouca variação que três redes simuladas produzem. Sem os atributos que dependem do \texttt{auto\_explain}, o F1 do modelo não muda, mas
 a cobertura cai 9,6 pontos. No sistema inteiro, em que as regras também perdem as duas regras de
-linhas, a combinação passa de 85,3\% para 70,2\% dos cenários detectados, com a perda
-concentrada em volume alto (de 89,0\% para 35,5\%) e DML incomum (de 69,5\% para 32,5\%). Em
-troca dos cerca de 5\% de latência mediana do \texttt{auto\_explain} (\autoref{tab:custo}) e de um
-log 19 vezes maior, ganham-se cerca de 15 pontos de cobertura, nos casos de extração de dados e
-de alteração em massa.
+linhas, a combinação passa de 85,3\% para 70,2\% dos cenários detectados, com a perda em volume
+alto (de 89,0\% para 35,5\%) e DML incomum (de 69,5\% para 32,5\%). Em troca dos cerca de 5\% de
+latência mediana do \texttt{auto\_explain} (\autoref{tab:custo}) e de um log 19 vezes maior,
+ganham-se cerca de 15 pontos de cobertura em extração de dados e alteração em massa.
 
 \subsubsection{Tráfego não estacionário}
 
@@ -807,8 +811,8 @@ afetadas viram alarmes falsos, que respondem por 91\% dos alarmes falsos das reg
 mudanças, as regras são tão ou mais robustas que o \iforest{}, abaixo de 0,5\% em crescimento,
 \textit{home office}, nova rotina e plantão. O \iforest{} sofre um pouco mais nas mudanças que só
 ele enxerga, como previsto no pré-registro, mas com taxas de 0,8\% a 4,3\%, próximas da sua taxa
-de base de 1,9\%. A exceção é o pico de movimento: 11,0\% de alarmes falsos no \iforest{},
-10,0\% nas regras e 14,9\% na combinação. As férias não geram janelas.
+de base de 1,9\%. A exceção é o pico de movimento: 11,0\% de alarmes falsos no IF, 10,0\% nas
+regras e 14,9\% na combinação. Férias não geram janelas.
 
 \subsubsection{Relatório explicado e ferramenta de apoio}
 
@@ -833,8 +837,7 @@ Os resultados indicam que vale mais combinar regras simples e aprendizado de má
 trocar uma abordagem pela outra. Para sinais claros, como falhas de autenticação em série e
 tentativas sem permissão, regras de limiar fixo custam pouco e quase não erram. O \iforest{} pega
 o que as regras não foram escritas para ver, como rajadas moderadas, leituras fora do padrão e
-combinações incomuns de atributos, e perde menos quando a rotina muda. Uma regra de ``hora nunca vista'' é razoável enquanto os
-horários são estáveis e vira fonte de alarmes falsos assim que a escala muda. Em relação aos
+combinações incomuns de atributos, e perde menos quando a rotina muda. Em relação aos
 trabalhos que modelam o papel a partir da sintaxe das consultas
 \cite{kamra2008,shebaro2013,ronao2016}, o SACLA capta volume, horário, origem e falhas de
 autenticação, mas não verifica se a consulta é típica do papel; os números não são comparáveis,
@@ -848,8 +851,9 @@ dados reduzem esse viés, que favorece as regras, sem eliminá-lo. A \textbf{exe
 sequencial}, sem concorrência real entre sessões, e as durações são medidas sem contenção. Na
 \textbf{validade externa}, a base é pequena, com um único SGBD e dez usuários, enquanto
 organizações reais têm centenas de usuários, credenciais compartilhadas por aplicações e padrões
-sazonais mais longos que quatro semanas. Com um décimo da prevalência do teste (7,2\%) e as
-mesmas taxas de acerto e de alarme falso, a precisão cairia para cerca de 24\% no \iforest{} e
+sazonais mais longos que quatro semanas. Com um décimo da prevalência do teste, $\pi = 0{,}72\%$,
+e os mesmos \textit{recall} $R$ e taxa de falsos positivos $f = \mathrm{FP}/(\mathrm{FP} +
+\mathrm{VN})$, a precisão, $R\pi/[R\pi + f(1 - \pi)]$, cairia para cerca de 24\% no IF e
 73\% nas regras. Na \textbf{validade de conclusão}, os intervalos por \textit{bootstrap} tratam as
-simulações como estratos fixos, e, no tipo inédito, 35 discordantes não bastam para distinguir
-do acaso uma diferença de nove pontos; a falta de significância não prova que sejam iguais.
+simulações como estratos fixos, e, no tipo inédito, 35 discordantes não bastam para separar do
+acaso uma diferença de nove pontos, sem que isso prove que sejam iguais.

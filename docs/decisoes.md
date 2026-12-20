@@ -1602,6 +1602,42 @@ nova consulta ao teste: os números novos foram lidos de resultados já versiona
       no resumo, que é lido sozinho. O resumo passou a trazer "SACLA (Sistema de Análise
       Comportamental de Logs de Acesso)". O *abstract* traz o nome em português, em itálico, com
       a tradução. O resumo continua inteiro na página 10, e o *abstract*, na 11.
+11. **Fórmulas explicadas (pedido do autor, 20/12/2026).** Uma releitura das equações achou
+    símbolos sem definição. A F1 (Eq. 3) e o desvio (Eq. 6) já estavam bem explicados.
+    - **Eqs. 1 e 2 (Referencial).** O tamanho da subamostra passou de $n$ para $\psi$, a notação
+      de Liu, Ting e Zhou, para não se confundir com o número de janelas. Também ficaram
+      definidos:
+      - $h(x)$, como o número de arestas da raiz até a folha;
+      - $c(\psi)$, como o caminho médio de uma busca malsucedida;
+      - $H(i)$, com a aproximação $\ln(i) + 0{,}5772156649$;
+      - $E(h(x))$, como a média nas árvores.
+
+      Os três casos do escore ficaram explícitos: perto de 1, igual a 0,5 e bem abaixo de 0,5.
+    - **Eq. 4 (desvio robusto).** Ganharam definição $\mathrm{med}_u$ e $\mathrm{MAD}_u$, ambos
+      calculados nas janelas do histórico do usuário. Também foram explicados:
+      - o fator 1,4826, que torna o MAD comparável ao desvio-padrão sob normalidade
+        (`MAD_TO_SIGMA` em `src/sacla/features.py:41`);
+      - o piso de 1 (`robust_scale_floor: 1.0`);
+      - o uso de $\ln(1 + \text{linhas})$ no atributo de linhas (`np.log1p` em `_baseline`).
+    - **Eq. 5 (raridade da hora).** A hora virou $j \in \{0, \dots, 23\}$, para não colidir com o
+      $h(x)$ das árvores. Ficaram definidos $n_u(j)$ e $N_u$. A suavização de Laplace foi
+      explicada (`hour_smoothing: 1.0`; `log((h + alpha)/(soma + 24*alpha))` e sinal negativo em
+      `_baseline` e no cálculo da surpresa): com ela, uma hora nunca vista vale
+      $\ln(N_u + 24)$, em vez de infinito.
+    - **Escore do modelo.** O escore do SACLA é o oposto de `score_samples`, ou seja, o
+      $s(x, \psi)$ da Eq. 2, com $\psi = 1.024$ (`max_samples: 1024` em `config/sacla.yaml`).
+    - **Precisão com prevalência menor.** A estimativa de "um décimo da prevalência" ganhou a
+      fórmula $R\pi/[R\pi + f(1 - \pi)]$, com $\pi = 0{,}72\%$ e $f = \mathrm{FP}/(\mathrm{FP} +
+      \mathrm{VN})$. Os números do texto, cerca de 24% e 73%, não mudaram.
+    - **Compensação das páginas.** O texto novo levou o PDF a 36 páginas. Para voltar a 35 com
+      folga, foram cortadas palavras nos parágrafos depois da Tabela 3 e nas Considerações
+      Finais, sem tirar nenhum número:
+      - a frase da Discussão sobre a regra de "hora nunca vista", que repete o que o Tráfego não
+        estacionário já mostra;
+      - redundâncias de redação na ablação, no tráfego, na validade de conclusão e na abertura e
+        nos objetivos das Considerações Finais;
+      - "IF" no lugar de *Isolation Forest* em quatro pontos (a sigla já está na lista e é usada
+        no capítulo 4).
 
 Evidência:
 - `python tasks.py artigo` gera 49 páginas (eram 41 antes do item 6), com um único aviso, o
@@ -1644,4 +1680,13 @@ Evidência:
   (página 3) traz "Prof. Gerson Battisti / Membro da Banca", e a declaração (página 33) sai com
   o texto novo. A busca por "justamente", "imbatíve", "mais suave", "são cinco", "três
   elementos" e "A primeira/segunda/terceira" no texto corrido não acha mais nada; "A segunda"
-  só aparece no Quadro 8 ("A segunda janela do cenário").
+  só aparece no Quadro 8 ("A segunda janela do cenário");
+- depois do item 11, o PDF tem 35 páginas (o primeiro build com as fórmulas deu 36), com o
+  mesmo aviso único da capa, sem "??" e com folga de cerca de 42 pt na última página. Nas
+  páginas renderizadas:
+  - a página 15 mostra a Eq. 1 como $c(\psi) = 2H(\psi-1) - 2(\psi-1)/\psi$ e a Eq. 2 como
+    $s(x, \psi)$, com a constante de Euler–Mascheroni no texto;
+  - a página 23 mostra a Eq. 5, $r_u(j) = -\ln[(n_u(j)+1)/(N_u+24)]$, e "o $s(x, \psi)$ da
+    Equação 2, com $\psi = 1.024$".
+
+  A busca por `hora $h$`, `n_u(h)`, `s(x, n)` e `c(n)` nos `.tex` não acha mais nada.
